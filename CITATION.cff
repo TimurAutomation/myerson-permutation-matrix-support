@@ -6,9 +6,8 @@ authors:
   - family-names: Bakhodirkhodzhaev
     given-names: Timur
     orcid: "https://orcid.org/0009-0009-0068-8582"
-version: "1.0.0"
+version: "1.0.1"
 repository-code: "https://github.com/TimurAutomation/myerson-permutation-matrix-support"
-url: "https://github.com/TimurAutomation/myerson-permutation-matrix-support/tree/v1.0.0"
 license: Apache-2.0
 keywords:
   - semi-magic matrices
@@ -23,6 +22,5 @@ preferred-citation:
       given-names: Timur
       orcid: "https://orcid.org/0009-0009-0068-8582"
   year: 2026
-  version: "1.0.0"
+  version: "1.0.1"
   license: CC-BY-4.0
-  url: "https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/v1.0.0/article.pdf"

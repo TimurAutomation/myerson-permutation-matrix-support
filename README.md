@@ -33,7 +33,7 @@ Resume an interrupted run with the same arguments and `--resume`. Verify that th
 
 ## Attribution and citation
 
-The original problem is due to Gerry Myerson. Mathematical development and Lean formalization were carried out with substantial assistance from GPT-6.2. Manuscript author and repository maintainer: [Timur Bakhodirkhodzhaev](https://orcid.org/0009-0009-0068-8582). [Version 1.0.0](https://github.com/TimurAutomation/myerson-permutation-matrix-support/tree/v1.0.0), dated 3 December 2026. Cite the manuscript using [BibTeX](CITATION.bib) or [Citation File Format](CITATION.cff). The article is a preprint; the complete formal proof is available for independent examination.
+The original problem is due to Gerry Myerson. Mathematical development and Lean formalization were carried out with substantial assistance from GPT-6.2. Manuscript author and repository maintainer: [Timur Bakhodirkhodzhaev](https://orcid.org/0009-0009-0068-8582). Version 1.0.1, dated 3 December 2026; editorial revision of [v1.0.0](https://github.com/TimurAutomation/myerson-permutation-matrix-support/tree/v1.0.0). Three scientific figures explain the rounding network, extremal constructions and complete case coverage. The mathematical theorem and formal proof are unchanged. Cite the manuscript using [BibTeX](CITATION.bib) or [Citation File Format](CITATION.cff). The article is a preprint; the complete formal proof is available for independent examination.
 
 ## Licensing
 

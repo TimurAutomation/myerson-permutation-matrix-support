@@ -20,7 +20,7 @@
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 \title{Sharp permutation-matrix support of semi-magic matrices over the field of three elements}
 \author{Timur Bakhodirkhodzhaev \quad {\small\href{https://orcid.org/0009-0009-0068-8582}{ORCID: 0009-0009-0068-8582}}}
-\date{3 December 2026 --- Version 1.0.0}
+\date{3 December 2026 --- Version 1.0.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -62,8 +62,39 @@ A signed integer lift is a matrix \(B\in\Z^{n\times n}\) reducing to \(A\). If i
 Suppose \(x_{ij}\in[0,1]\) are rational, their row and column sums are integers, and each cell has one of finitely many categories. There is a binary matrix \(X\) with the same line sums such that each category subtotal on each line is either the floor or the ceiling of its fractional subtotal. A cell with \(x_{ij}=0\) or \(1\) retains that value.
 \end{lemma}
 \begin{proof}
-Use a flow network from a source to the row vertices, then to row-category vertices, along one arc for each cell to its column-category vertex, and through column vertices to a sink. Set line arcs to their prescribed integer totals, category arcs to floor/ceiling intervals, and each cell arc to \([0,1]\) or its fixed endpoint. The given rational flow is feasible. A finite network with integral bounds and supplies admits an integral flow whenever it admits a fractional one: the undirected graph of nonintegral arcs has no vertex of degree one, so contains a cycle. Perturb around a cycle in a conservation-preserving direction until an arc first becomes integral. No integral bound is crossed and no integral arc changes. Iterate. The cell arcs of the resulting integral flow give \(X\).
+Use a flow network from a source to the row vertices, then to row-category vertices, along one arc for each cell to its column-category vertex, and through column vertices to a sink. Set line arcs to their prescribed integer totals, category arcs to floor/ceiling intervals, and each cell arc to \([0,1]\) or its fixed endpoint. The given rational flow is feasible. A finite network with integral bounds and supplies admits an integral flow whenever it admits a fractional one: the undirected graph of nonintegral arcs has no vertex of degree one, so contains a cycle. Perturb around a cycle in a conservation-preserving direction until an arc first becomes integral. No integral bound is crossed and no integral arc changes. Iterate. The cell arcs of the resulting integral flow give \(X\). Figure~\ref{fig:rounding} shows the arc types.
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(390,73)
+\put(1,37){\framebox(29,20){$S$}}
+\put(48,37){\framebox(45,20){$R_i$}}
+\put(115,37){\framebox(55,20){$R_{i,a}$}}
+\put(220,37){\framebox(55,20){$C_{j,a}$}}
+\put(297,37){\framebox(45,20){$C_j$}}
+\put(361,37){\framebox(28,20){$T$}}
+\put(30,47){\makebox(18,0){$\rightarrow$}}
+\put(93,47){\makebox(22,0){$\rightarrow$}}
+\put(170,47){\makebox(50,0){$\rightarrow$}}
+\put(275,47){\makebox(22,0){$\rightarrow$}}
+\put(342,47){\makebox(19,0){$\rightarrow$}}
+\put(38,63){\makebox(0,0){\scriptsize fixed}}
+\put(104,63){\makebox(0,0){\scriptsize category}}
+\put(195,63){\makebox(0,0){\scriptsize [0,1]}}
+\put(286,63){\makebox(0,0){\scriptsize category}}
+\put(351,63){\makebox(0,0){\scriptsize fixed}}
+\put(70,23){\makebox(0,0){\scriptsize row}}
+\put(143,23){\makebox(0,0){\scriptsize row category}}
+\put(195,8){\makebox(0,0){\scriptsize cell (i,j) of category a}}
+\put(248,23){\makebox(0,0){\scriptsize column category}}
+\put(320,23){\makebox(0,0){\scriptsize column}}
+\end{picture}
+\caption{A single source-to-sink path in the category-preserving rounding network of Lemma~\ref{lem:round}. In the full network there is one cell arc for every cell; category arcs have floor--ceiling bounds, line arcs have fixed integral totals, and cells already equal to zero or one have fixed flow.}
+\label{fig:rounding}
+\end{figure}
+
 
 \begin{lemma}[Zero common sum]\label{lem:zero}
 If the common sum is zero, then \(\beta(A)\le2\ceil{2n/3}\).
@@ -126,6 +157,175 @@ For \(n=3m+r\) with \(r=1,2\), distinguish an index \(o\). Put ones in row and c
 If \(3(P+Q)\le4n-r\), equality must hold in both. Every individual cell inequality in each nondistinguished column is then saturated. Its entry on row \(o\) satisfies \(p+2q=1\), hence \(p=1,q=0\). There are \(n-1\) such columns, so \(P\ge n-1\). Since equality gives \(2P+Q=2n\), it follows that \(Q\le2\). But the two equalities yield \(Q=(2n-2r)/3>2\), since \(n>r+3\). This contradiction proves \(3(P+Q)>4n-r\), hence \(P+Q\ge4m+2\) for \(r=1\) and \(P+Q\ge4m+3\) for \(r=2\). Use the minimum signed-length equivalence.
 \end{proof}
 
+Figure~\ref{fig:witnesses} illustrates the three families at their first orders.
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(360,123)
+\put(8,119){\makebox(88,0){\small $n=6,\ s=0$}}
+\put(8,79){\framebox(11,11){\scriptsize 1}}
+\put(19,79){\framebox(11,11){\scriptsize 1}}
+\put(30,79){\framebox(11,11){\scriptsize 1}}
+\put(41,79){\framebox(11,11){\scriptsize 1}}
+\put(52,79){\framebox(11,11){\scriptsize 1}}
+\put(63,79){\framebox(11,11){\scriptsize 1}}
+\put(8,68){\framebox(11,11){\scriptsize 2}}
+\put(19,68){\framebox(11,11){\scriptsize 2}}
+\put(30,68){\framebox(11,11){\scriptsize 2}}
+\put(41,68){\framebox(11,11){\scriptsize 2}}
+\put(52,68){\framebox(11,11){\scriptsize 2}}
+\put(63,68){\framebox(11,11){\scriptsize 2}}
+\put(8,57){\framebox(11,11){\scriptsize 0}}
+\put(19,57){\framebox(11,11){\scriptsize 0}}
+\put(30,57){\framebox(11,11){\scriptsize 0}}
+\put(41,57){\framebox(11,11){\scriptsize 0}}
+\put(52,57){\framebox(11,11){\scriptsize 0}}
+\put(63,57){\framebox(11,11){\scriptsize 0}}
+\put(8,46){\framebox(11,11){\scriptsize 0}}
+\put(19,46){\framebox(11,11){\scriptsize 0}}
+\put(30,46){\framebox(11,11){\scriptsize 0}}
+\put(41,46){\framebox(11,11){\scriptsize 0}}
+\put(52,46){\framebox(11,11){\scriptsize 0}}
+\put(63,46){\framebox(11,11){\scriptsize 0}}
+\put(8,35){\framebox(11,11){\scriptsize 0}}
+\put(19,35){\framebox(11,11){\scriptsize 0}}
+\put(30,35){\framebox(11,11){\scriptsize 0}}
+\put(41,35){\framebox(11,11){\scriptsize 0}}
+\put(52,35){\framebox(11,11){\scriptsize 0}}
+\put(63,35){\framebox(11,11){\scriptsize 0}}
+\put(8,24){\framebox(11,11){\scriptsize 0}}
+\put(19,24){\framebox(11,11){\scriptsize 0}}
+\put(30,24){\framebox(11,11){\scriptsize 0}}
+\put(41,24){\framebox(11,11){\scriptsize 0}}
+\put(52,24){\framebox(11,11){\scriptsize 0}}
+\put(63,24){\framebox(11,11){\scriptsize 0}}
+\put(8,24){\framebox(66,66){}}
+\put(8,10){\makebox(88,0){\small $\beta(A)=8$}}
+\put(128,119){\makebox(88,0){\small $n=7,\ s=1$}}
+\put(128,90){\framebox(11,11){\scriptsize 1}}
+\put(139,90){\framebox(11,11){\scriptsize 1}}
+\put(150,90){\framebox(11,11){\scriptsize 1}}
+\put(161,90){\framebox(11,11){\scriptsize 1}}
+\put(172,90){\framebox(11,11){\scriptsize 1}}
+\put(183,90){\framebox(11,11){\scriptsize 1}}
+\put(194,90){\framebox(11,11){\scriptsize 1}}
+\put(128,79){\framebox(11,11){\scriptsize 1}}
+\put(139,79){\framebox(11,11){\scriptsize 2}}
+\put(150,79){\framebox(11,11){\scriptsize 2}}
+\put(161,79){\framebox(11,11){\scriptsize 2}}
+\put(172,79){\framebox(11,11){\scriptsize 2}}
+\put(183,79){\framebox(11,11){\scriptsize 2}}
+\put(194,79){\framebox(11,11){\scriptsize 2}}
+\put(128,68){\framebox(11,11){\scriptsize 1}}
+\put(139,68){\framebox(11,11){\scriptsize 2}}
+\put(150,68){\framebox(11,11){\scriptsize 2}}
+\put(161,68){\framebox(11,11){\scriptsize 2}}
+\put(172,68){\framebox(11,11){\scriptsize 2}}
+\put(183,68){\framebox(11,11){\scriptsize 2}}
+\put(194,68){\framebox(11,11){\scriptsize 2}}
+\put(128,57){\framebox(11,11){\scriptsize 1}}
+\put(139,57){\framebox(11,11){\scriptsize 2}}
+\put(150,57){\framebox(11,11){\scriptsize 2}}
+\put(161,57){\framebox(11,11){\scriptsize 2}}
+\put(172,57){\framebox(11,11){\scriptsize 2}}
+\put(183,57){\framebox(11,11){\scriptsize 2}}
+\put(194,57){\framebox(11,11){\scriptsize 2}}
+\put(128,46){\framebox(11,11){\scriptsize 1}}
+\put(139,46){\framebox(11,11){\scriptsize 2}}
+\put(150,46){\framebox(11,11){\scriptsize 2}}
+\put(161,46){\framebox(11,11){\scriptsize 2}}
+\put(172,46){\framebox(11,11){\scriptsize 2}}
+\put(183,46){\framebox(11,11){\scriptsize 2}}
+\put(194,46){\framebox(11,11){\scriptsize 2}}
+\put(128,35){\framebox(11,11){\scriptsize 1}}
+\put(139,35){\framebox(11,11){\scriptsize 2}}
+\put(150,35){\framebox(11,11){\scriptsize 2}}
+\put(161,35){\framebox(11,11){\scriptsize 2}}
+\put(172,35){\framebox(11,11){\scriptsize 2}}
+\put(183,35){\framebox(11,11){\scriptsize 2}}
+\put(194,35){\framebox(11,11){\scriptsize 2}}
+\put(128,24){\framebox(11,11){\scriptsize 1}}
+\put(139,24){\framebox(11,11){\scriptsize 2}}
+\put(150,24){\framebox(11,11){\scriptsize 2}}
+\put(161,24){\framebox(11,11){\scriptsize 2}}
+\put(172,24){\framebox(11,11){\scriptsize 2}}
+\put(183,24){\framebox(11,11){\scriptsize 2}}
+\put(194,24){\framebox(11,11){\scriptsize 2}}
+\put(128,24){\framebox(77,77){}}
+\put(128,10){\makebox(88,0){\small $\beta(A)=10$}}
+\put(248,119){\makebox(88,0){\small $n=8,\ s=2$}}
+\put(248,101){\framebox(11,11){\scriptsize 1}}
+\put(259,101){\framebox(11,11){\scriptsize 1}}
+\put(270,101){\framebox(11,11){\scriptsize 1}}
+\put(281,101){\framebox(11,11){\scriptsize 1}}
+\put(292,101){\framebox(11,11){\scriptsize 1}}
+\put(303,101){\framebox(11,11){\scriptsize 1}}
+\put(314,101){\framebox(11,11){\scriptsize 1}}
+\put(325,101){\framebox(11,11){\scriptsize 1}}
+\put(248,90){\framebox(11,11){\scriptsize 1}}
+\put(259,90){\framebox(11,11){\scriptsize 1}}
+\put(270,90){\framebox(11,11){\scriptsize 2}}
+\put(281,90){\framebox(11,11){\scriptsize 2}}
+\put(292,90){\framebox(11,11){\scriptsize 2}}
+\put(303,90){\framebox(11,11){\scriptsize 2}}
+\put(314,90){\framebox(11,11){\scriptsize 2}}
+\put(325,90){\framebox(11,11){\scriptsize 2}}
+\put(248,79){\framebox(11,11){\scriptsize 1}}
+\put(259,79){\framebox(11,11){\scriptsize 2}}
+\put(270,79){\framebox(11,11){\scriptsize 1}}
+\put(281,79){\framebox(11,11){\scriptsize 2}}
+\put(292,79){\framebox(11,11){\scriptsize 2}}
+\put(303,79){\framebox(11,11){\scriptsize 2}}
+\put(314,79){\framebox(11,11){\scriptsize 2}}
+\put(325,79){\framebox(11,11){\scriptsize 2}}
+\put(248,68){\framebox(11,11){\scriptsize 1}}
+\put(259,68){\framebox(11,11){\scriptsize 2}}
+\put(270,68){\framebox(11,11){\scriptsize 2}}
+\put(281,68){\framebox(11,11){\scriptsize 1}}
+\put(292,68){\framebox(11,11){\scriptsize 2}}
+\put(303,68){\framebox(11,11){\scriptsize 2}}
+\put(314,68){\framebox(11,11){\scriptsize 2}}
+\put(325,68){\framebox(11,11){\scriptsize 2}}
+\put(248,57){\framebox(11,11){\scriptsize 1}}
+\put(259,57){\framebox(11,11){\scriptsize 2}}
+\put(270,57){\framebox(11,11){\scriptsize 2}}
+\put(281,57){\framebox(11,11){\scriptsize 2}}
+\put(292,57){\framebox(11,11){\scriptsize 1}}
+\put(303,57){\framebox(11,11){\scriptsize 2}}
+\put(314,57){\framebox(11,11){\scriptsize 2}}
+\put(325,57){\framebox(11,11){\scriptsize 2}}
+\put(248,46){\framebox(11,11){\scriptsize 1}}
+\put(259,46){\framebox(11,11){\scriptsize 2}}
+\put(270,46){\framebox(11,11){\scriptsize 2}}
+\put(281,46){\framebox(11,11){\scriptsize 2}}
+\put(292,46){\framebox(11,11){\scriptsize 2}}
+\put(303,46){\framebox(11,11){\scriptsize 1}}
+\put(314,46){\framebox(11,11){\scriptsize 2}}
+\put(325,46){\framebox(11,11){\scriptsize 2}}
+\put(248,35){\framebox(11,11){\scriptsize 1}}
+\put(259,35){\framebox(11,11){\scriptsize 2}}
+\put(270,35){\framebox(11,11){\scriptsize 2}}
+\put(281,35){\framebox(11,11){\scriptsize 2}}
+\put(292,35){\framebox(11,11){\scriptsize 2}}
+\put(303,35){\framebox(11,11){\scriptsize 2}}
+\put(314,35){\framebox(11,11){\scriptsize 1}}
+\put(325,35){\framebox(11,11){\scriptsize 2}}
+\put(248,24){\framebox(11,11){\scriptsize 1}}
+\put(259,24){\framebox(11,11){\scriptsize 2}}
+\put(270,24){\framebox(11,11){\scriptsize 2}}
+\put(281,24){\framebox(11,11){\scriptsize 2}}
+\put(292,24){\framebox(11,11){\scriptsize 2}}
+\put(303,24){\framebox(11,11){\scriptsize 2}}
+\put(314,24){\framebox(11,11){\scriptsize 2}}
+\put(325,24){\framebox(11,11){\scriptsize 1}}
+\put(248,24){\framebox(88,88){}}
+\put(248,10){\makebox(88,0){\small $\beta(A)=11$}}
+\end{picture}
+\caption{Sharp lower-bound matrices of orders six, seven and eight from Proposition~\ref{prop:lower}. Each labelled cell is its residue in $\mathbb F_3$; $s$ is the common row and column sum. The three panels illustrate the constructions for the three residue classes of the order. The exact support values are given by Theorem~\ref{thm:main}.}
+\label{fig:witnesses}
+\end{figure}
+
+\begin{samepage}
 \paragraph{A worked sharp example.}
 For \(n=6\) the first construction has \(\beta(A)=8\). The following table specifies eight distinct permutations in one-line notation, with the indicated signs. The sum of the first four permutation matrices minus the sum of the last four gives the displayed matrix modulo three:
 \[
@@ -150,6 +350,7 @@ For \(n=6\) the first construction has \(\beta(A)=8\). The following table speci
  \end{array}
 \]
 The example exhibits attainment without the general upper-bound machinery.
+\end{samepage}
 
 \section{The upper bound for orders congruent to one}
 \begin{lemma}[Two matchings]\label{lem:match}
@@ -231,11 +432,31 @@ Indeed, the two types of cell arcs have capacities one and two, respectively; th
 \paragraph{Exact formal discharge of the cuts.}
 The following is the logical structure of the accompanying proof. The reductions discharge the orders six and nine, then the forward cuts, backward cuts with all marked entries on \(C\) zero, and backward cuts with a surplus row. Here a surplus row is a marked row with \(F_i>4+2a_i+b_i+T_i\), where \(F_i,T_i\) count ones and twos on \(C\) and \(a_i,b_i\) count ones and twos outside \(C\). The remaining backward cuts split into \(f\ge4\) and \(f=1\), since \(f\equiv1\pmod3\).
 
-In the last branch the precise residual theorem is: for \(m\ge4\), a residue matrix of order \(3m\) with common sum one, a backward weak certificate, \(f=1\), \(h\le3m-4\), at least one nonzero marked entry on \(C\), and no surplus marked row admits \(W_{4m}(A)\). The certificate is the full predicate specified in Appendix~\ref{sec:alignment}, not just the numerical consequences displayed above. The proof chooses at most one outside column to protect: if there is a column with at least two marked zeros, choose it; otherwise a marked row with integer row sum one is handled by the low-zero construction, and if there is none the protection set is empty. With the chosen protection set, the proof splits the remaining one-column configuration into its special-row case and its complement and proves the corresponding cut admissions. Both upper-capacity and lower-demand cuts are checked before rounding. The resulting signed lists are for the original matrix.
+In the last branch the precise residual theorem is: for \(m\ge4\), a residue matrix of order \(3m\) with common sum one, a backward weak certificate, \(f=1\), \(h\le3m-4\), at least one nonzero marked entry on \(C\), and no surplus marked row admits \(W_{4m}(A)\). The full certificate includes the inequalities referenced in Appendix~\ref{sec:alignment}; the displayed numerical consequences alone do not suffice. The proof chooses at most one outside column to protect: if there is a column with at least two marked zeros, choose it; otherwise a marked row with integer row sum one is handled by the low-zero construction, and if there is none the protection set is empty. With the chosen protection set, the proof splits the remaining one-column configuration into its special-row case and its complement and proves the corresponding cut admissions. Both upper-capacity and lower-demand cuts are checked before rounding. The resulting signed lists are for the original matrix.
 
-For reproducibility, the formal reduction proves an equivalence between the universal sharp field statement and this residual theorem; the residual theorem is proved separately by the protected-column construction. Consequently the original field statement follows without a residual hypothesis, and its upper bound implies \(W_{4m}(A)\) by the signed-list equivalence. This use of a verified reduction and its separately verified terminal theorem is the formal component of the proof of Lemma~\ref{lem:modzero}. It does not purport to print the full case-by-case cut derivations.
+The formal reduction proves an equivalence between the universal sharp field statement and this residual theorem; the residual theorem is proved separately by the protected-column construction. Consequently the original field statement follows without a residual hypothesis, and its upper bound implies \(W_{4m}(A)\) by the signed-list equivalence. This use of a verified reduction and its separately verified terminal theorem is the formal component of the proof of Lemma~\ref{lem:modzero}. It does not purport to print the full case-by-case cut derivations.
+
+
+\begin{figure}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{c|c|c|c}
+Order & $s=0$ & $s=1$ or $2$ & Sharp bound\\ \hline
+$3m$ & Zero-sum lift & Directional cuts (F) & $4m$\\
+$3m+1$ & Zero-sum lift & Two matchings & $4m+2$\\
+$3m+2$ & Nested / zero-line cuts (F) & One matching & $4m+3$
+\end{tabular}
+\caption{Coverage of the upper-bound argument for \(m\ge2\).
+Every entry gives a sufficient construction for its case.
+The label (F) marks a branch whose lengthy cut arguments are supplied by the accompanying formal proof.
+Negation exchanges the common sums one and two.
+The lower-bound constructions in Proposition~\ref{prop:lower} attain the rightmost values.}
+\label{fig:coverage}
+\end{figure}
 
 \paragraph{Conclusion of Theorem~\ref{thm:main}.}
+Figure~\ref{fig:coverage} summarizes the coverage of the upper-bound cases.
 For orders congruent to one, apply Proposition~\ref{prop:modone}; for orders congruent to two, apply Lemma~\ref{lem:modtwo}. For \(n=3m\), use Lemma~\ref{lem:zero} for common sum zero, Lemma~\ref{lem:modzero} for common sum one, and negation for common sum two. In every case the bound is \(\ceil{4n/3}\); Proposition~\ref{prop:lower} attains it. The complete formal theorem proves both quantifiers over the original field matrices, with distinct nonzero permutation coefficients. No finite-size extrapolation is used.
 
 \section{The original question in the small orders}\label{sec:small}
@@ -247,7 +468,7 @@ For \(n\ge6\) use the main theorem. For \(n=1,2\) use the single permutation or 
 \end{proof}
 
 \section{Reproducibility}
-The accompanying Lean proof establishes Theorem~\ref{thm:main} over the original field matrices. The two lengthy cut constructions in Section~\ref{sec:formal-cases} are formal proof dependencies; the remaining arguments are given in mathematical prose. The source package includes the independent statement, solution, pinned Lean 4.36.0 and mathlib revision, and reproduction instructions. Lean and independent proof checkers accepted the exact statement; only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} occur in the solution dependency closure. The independent challenge is not imported as a proof assumption. Full verification details and the exact theorem correspondence are supplied with the source.
+The accompanying Lean proof establishes Theorem~\ref{thm:main} over the original field matrices. The two lengthy cut constructions in Section~\ref{sec:formal-cases} are formal proof dependencies; the remaining arguments are given in mathematical prose. The source package includes the independent statement, solution, pinned Lean 4.36.0 and mathlib revision, and reproduction instructions. Lean and independent proof checkers accepted the exact statement; only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} occur in the solution dependency closure. The independent challenge is not imported as a proof assumption. Full verification details and the exact theorem correspondence are supplied with the source. The \href{https://github.com/TimurAutomation/myerson-permutation-matrix-support/tree/438ed52386bffc778b2b5ee731128a8d64275979}{pinned proof repository} contains the unchanged formal proof, toolchain and reproduction instructions.
 
 \paragraph{Acknowledgment.} This work was carried out with substantial assistance from GPT-6.2.
 \noindent\textit{License:} \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0 International}.

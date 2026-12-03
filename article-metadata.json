@@ -21,13 +21,13 @@
   ],
   "language": "en",
   "article_date": "2026-12-03",
-  "publication_status": "preprint",
-  "version": "1.0.0",
+  "publication_status": "preprint manuscript",
+  "version": "1.0.1",
   "arxiv_category": "math.CO",
   "author_orcid": [
     "0009-0009-0068-8582"
   ],
-  "citation_status": "versioned manuscript; DOI not yet assigned",
+  "citation_status": "versioned manuscript; DOI not assigned",
   "original_upper_theorem": "M10.myerson_upper",
   "proof_style": "mathematical exposition with complete formal proof for lengthy cut constructions",
   "authors": [
@@ -41,8 +41,8 @@
   "license": "CC-BY-4.0",
   "doi": null,
   "repository": "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
-  "version_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/tree/v1.0.0",
-  "article_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/v1.0.0/article.pdf",
+  "version_url": null,
+  "article_url": null,
   "original_question": "https://mathoverflow.net/a/499014",
   "theorem": "Myerson.exact_support",
   "statement": "ExactSupportChallengeDev.lean",
@@ -50,5 +50,7 @@
   "article": "article.pdf",
   "source": "article.tex",
   "ai_assistance": "GPT-6.2; substantive mathematical development and formalization",
-  "source_license": "Apache-2.0"
+  "source_license": "Apache-2.0",
+  "previous_version_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/tree/v1.0.0",
+  "proof_commit": "438ed52386bffc778b2b5ee731128a8d64275979"
 }
