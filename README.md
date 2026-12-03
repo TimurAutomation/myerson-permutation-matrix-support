@@ -12,7 +12,7 @@ Leep and Myerson introduced β(n,q) and established β(n,q) ≤ (q−1)n and β(
 - [Exact theorem statement](ExactSupportChallengeDev.lean) · [Complete proof](ExactSupportSolutionDev.lean)
 - [Verification and scope](VERIFICATION.md) · [Bibliographic metadata](article-metadata.json)
 
-The article gives classical arguments for the lower bound and several upper-bound branches. Two lengthy cut-construction branches are presented through explicit reductions to machine-checked statements, not represented as fully printed classical proofs.
+The article gives classical arguments for the lower bound and several upper-bound branches. It includes a worked rounding example, a fixed-profile circulation criterion and a block diagram of the nested cut geometry. Two lengthy cut-construction branches are presented through explicit reductions to machine-checked statements, not represented as fully printed classical proofs.
 
 ## Extremal constructions
 
@@ -41,7 +41,7 @@ Resume an interrupted run with the same arguments and `--resume`. Verify that th
 
 The original problem is due to Gerry Myerson. This work was carried out with substantial assistance from GPT-6.2. Manuscript author and repository maintainer: [Timur Bakhodirkhodzhaev](https://orcid.org/0009-0009-0068-8582).
 
-For scientific citation, use [CITATION.cff](CITATION.cff) for the corresponding published version. All released versions are preserved in the [release archive](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases). See the [research portfolio](https://github.com/TimurAutomation/mathematical-proofs) for related work.
+For scientific citation, use the bibliographic metadata of the corresponding manuscript version. All released versions are preserved in the [release archive](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases). See the [research portfolio](https://github.com/TimurAutomation/mathematical-proofs) for related work.
 
 ## Licensing
 

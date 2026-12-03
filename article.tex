@@ -1,14 +1,17 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage[margin=23mm]{geometry}
+\usepackage[margin=23mm,top=20mm,bottom=20mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Sharp permutation-matrix support of semi-magic matrices over the field of three elements},pdfsubject={Exact worst-case permutation matrix decomposition modulo 3; Myerson's problem},pdfkeywords={semi-magic matrices, permutation matrix decomposition, finite fields, F3, modulo 3, beta(n,3), ceil(4n/3), Myerson},pdfauthor={Timur Bakhodirkhodzhaev}}
+\hypersetup{pdftitle={Sharp permutation-matrix support of semi-magic matrices over the field of three elements},pdfsubject={Exact worst-case permutation matrix decomposition modulo 3; Myerson's problem},pdfkeywords={semi-magic matrices, permutation matrix decomposition, finite fields, modulo 3, sparse linear combinations, Myerson's problem},pdfauthor={Timur Bakhodirkhodzhaev}}
 \DeclareMathSizes{10.95}{10.95}{8}{8}
 \DeclareMathSizes{10}{10}{8}{8}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3pt}
 \setlength{\emergencystretch}{3em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -20,13 +23,13 @@
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 \title{Sharp permutation-matrix support of semi-magic matrices over the field of three elements}
 \author{Timur Bakhodirkhodzhaev \quad {\small\href{https://orcid.org/0009-0009-0068-8582}{ORCID: 0009-0009-0068-8582}}}
-\date{3 December 2026 --- Version 1.0.1}
+\date{4 December 2026 --- Version 1.0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let \(A\) be an \(n\times n\) matrix over \(\F\) whose row and column sums are all equal. We establish that the greatest possible minimum number of distinct permutation matrices with nonzero coefficients representing \(A\) is \(\ceil{4n/3}\) for every \(n\ge6\). The lower bound is attained by explicit matrices. Signed integer lifts reduce the upper bound to bipartite factors with integral capacities. A category-preserving rounding argument and two matchings give a short proof for orders congruent to one modulo three. The remaining cases use structural analysis of cuts, repeated rows, and complementary signed constructions. A complete Lean formalization accompanies the manuscript; lengthy cut constructions are invoked as precisely scoped machine-checked results. In particular, Myerson's proposed bound \(\lceil 3n/2\rceil\) holds in every positive order.
+Let \(\beta(A)\) be the minimum number of distinct permutation matrices with nonzero coefficients needed to represent a semi-magic matrix \(A\) over the field of three elements \(\F\); all row and column sums of \(A\) have a common value. We prove that the maximum \(\beta(n,3)\) of \(\beta(A)\) over matrices of order \(n\) equals \(\ceil{4n/3}\) for every \(n\ge6\). Explicit extremal matrices give the lower bound. For the upper bound we turn signed permutation lists into integer lifts, then into bipartite factors with integral capacities. Category-preserving rounding treats the elementary cases; in the other cases a deficient cut constrains the repeated rows and guides an alternative signed construction. The lengthy cut-admission arguments are supplied by a complete Lean formalization, with the precise interfaces identified in the paper. We also obtain Myerson's bound \(\beta(A)\le\ceil{3n/2}\) in every positive order.
 \end{abstract}
-\noindent\textbf{Keywords.} Semi-magic matrices; permutation matrix decomposition; finite fields; integer matrices modulo three; sparse linear combinations; Myerson's problem.
+\noindent\textbf{Keywords.} semi-magic matrices; permutation matrix decomposition; finite fields; modulo 3; sparse linear combinations; Myerson's problem.
 
 \noindent\textbf{MSC2020.} 05B20 (primary); 15B33, 15B36 (secondary).
 \section{Problem and result}
@@ -36,7 +39,7 @@ Write \([n]=\{1,\ldots,n\}\). A matrix \(A\in\F^{n\times n}\) is \emph{semi-magi
  A=\sum_{\sigma\in S}c_\sigma P_\sigma,\ c_\sigma\in\F^\times\right\},
  \qquad M(n)=\max_{A\in\mathcal M_n}\beta(A).
 \]
-We also write \(\beta(n,3)=M(n)\). The empty sum represents zero. The minimum exists by the upper-bound construction below. The support counts distinct permutations, not the sum of absolute values of arbitrary integer coefficients.
+We also write \(\beta(n,3)=M(n)\). The empty sum represents zero. The minimum exists by the upper-bound construction below. The support counts distinct permutations, not the sum of absolute values of arbitrary integer coefficients. Throughout, a line means a row or a column, and \(s\) denotes the common sum in the field. When taking integer counts or congruences we use the representatives \(0,1,2\).
 \begin{theorem}[Exact worst-case permutation support over \(\F\)]\label{thm:main}
 For every integer \(n\ge6\),
 \[
@@ -47,20 +50,28 @@ Thus every \(A\in\mathcal M_n\) admits a representation of at most this size, an
 
 Myerson's question of 11 August 2025 \cite{myerson} asks for the bound \(\ceil{3n/2}\) with equality interpreted modulo three. Combining identical permutations and reducing their coefficients gives the field formulation; conversely a field coefficient has an integer representative. Thus Theorem~\ref{thm:main}, together with Section~\ref{sec:small}, answers that question. We use the extremal notation \(\beta(n,3)=M(n)\) of Leep and Myerson \cite[Section 9]{leep}. Their Theorem 9 bounds \(\beta(n,q)\) by \((q-1)n\); they also obtain \(\beta(4,3)=6\). The present theorem improves the \(2n\) bound for \(q=3\) and gives an exact value in every order \(n\ge6\).
 
-The span of permutation matrices was studied by Sagle \cite{sagle}. A fixed generating basis of permutation matrices and a sparsest representation chosen separately for each matrix are different problems. Brualdi and Meyer \cite{brualdi} study generating sets and related modular matrix invariants; their corrigendum \cite{correction} removes the restriction to coefficients \(\pm1\) from two integral basis theorems. That correction concerns integer coefficients, not the reduction of nonzero coefficients to \(1,-1\) over \(\F\). Our use of signed lists is justified below by collecting terms in the field. The comparison with \cite{brualdi} is limited to the accessible bibliographic record and corrigendum. Signed decompositions of fixed integer lifts use classical matching and transportation arguments, rather than a new spanning theorem; see also the decomposition of alternating sign matrices in Brualdi and Dahl \cite{dahl}. In their earlier permutation-switching paper \cite{switching}, Lemma 2.2 identifies the span of permutation matrices modulo \(k\) with the matrices of constant common line sum. Their covering radius minimizes the number of nonzero matrix entries in a coset of this span, not the number of nonzero permutation coefficients needed to represent a specified matrix in the span.
+The distinction between the present minimization problem and the earlier spanning problem matters. The span of permutation matrices was studied by Sagle \cite{sagle}. Brualdi and Meyer \cite[Lemma 2.2]{switching} identify the span modulo \(k\) with the matrices of constant common line sum. Their covering radius is the maximum distance to that span, measured by the minimum number of nonzero entries modulo the span, whereas \(\beta(A)\) minimizes the support of the permutation coefficients for a specified matrix in the span. Neither a fixed spanning basis nor a cell-space covering radius supplies the sharp support bound here. The integer and modular generating-set study \cite{brualdi} is closely related; its corrigendum \cite{correction} withdraws the coefficient restriction \(\pm1\) from two integral basis theorems. That integral restriction is not the field identity \(\F^\times=\{1,-1\}\). Our comparison with \cite{brualdi} is limited to the accessible bibliographic record and corrigendum.
+
+The central task is thus to control the number of signed occurrences by selecting a suitable integer lift, not merely to prove that a decomposition exists. For a fixed lift the decomposition is classical, as in the signed permutation decompositions of alternating sign matrices \cite{dahl}. We first give the common lift and rounding machinery and explicit extremal matrices, then treat the three order classes. The case-coverage table in Section~\ref{sec:formal-cases} distinguishes the arguments proved in the text from the cut-admission results supplied by the formal proof.
 
 \section{Signed lifts and category rounding}
 \begin{lemma}[Signed representation]\label{lem:signed}
 For nonnegative integers \(P,Q\), a representation by exactly \(P\) positive and \(Q\) negative permutation occurrences exists if and only if there are nonnegative integer matrices \(p,q\) with respective constant integer line sums \(P,Q\) and \(p-q\equiv A\pmod3\). The minimum length of a signed list equals \(\beta(A)\).
 \end{lemma}
 \begin{proof}
-Every nonzero coefficient in \(\F\) is \(1\) or \(-1\). Splitting a field representation gives such lists; collecting a signed list cannot increase its support. A list gives its cell multiplicities. Conversely a nonnegative integer matrix of constant line sum \(k>0\) is the edge multiplicity matrix of a \(k\)-regular bipartite multigraph. For any set of left vertices, counting the incident edges gives Hall's condition. Remove a perfect matching and repeat until the degree is zero. Apply this to both matrices.
+Every nonzero coefficient in \(\F\) is \(1\) or \(-1\). Splitting a field representation into positive and negative terms gives a signed list of the same length. In the converse direction, sum the signs of each distinct permutation in the field and discard a term if its resulting coefficient is zero. This yields a representation of support at most the length of the list. Taking the two minima gives their equality. A list gives its cell multiplicities. Conversely a nonnegative integer matrix of constant line sum \(k>0\) is the edge multiplicity matrix of a \(k\)-regular bipartite multigraph. For any set of left vertices, counting the incident edges gives Hall's condition. Remove a perfect matching and repeat until the degree is zero. Apply this to both matrices.
 \end{proof}
-A signed integer lift is a matrix \(B\in\Z^{n\times n}\) reducing to \(A\). If its line sums are \(d=P-Q\) and its positive-part line sums are at most \(P\), write \(B=B^+-B^-\). The deficits of \(B^+\) from \(P\) and of \(B^-\) from \(Q\) coincide on each line. Their row and column totals are equal; a nonnegative integer transportation matrix with these margins exists by greedily matching positive row deficits with positive column deficits. Adding it to both parts and invoking Lemma~\ref{lem:signed} gives the required representation.
+A signed integer lift is a matrix \(B\in\Z^{n\times n}\) reducing to \(A\). If its line sums are \(d=P-Q\) and its positive-part line sums are at most \(P\), write \(B=B^+-B^-\). The deficits of \(B^+\) from \(P\) and of \(B^-\) from \(Q\) coincide on each line. Their row and column totals are equal; a nonnegative integer transportation matrix with these margins exists by greedily matching positive row deficits with positive column deficits. Adding it to both parts and invoking Lemma~\ref{lem:signed} gives the required representation. In particular, if a lift has line difference \(d=P-Q\), it suffices to bound its positive-part line sums by \(P\); the negative-part bounds then follow from the same difference. A necessary restriction on any sign budget is
+\[
+ P-Q\equiv s\pmod3,\qquad P+Q\le K
+\]
+when the desired support bound is \(K\). Different pairs with the same total length can therefore yield genuinely different feasibility problems.
 
+\begin{samepage}
 \begin{lemma}[Category-preserving rounding]\label{lem:round}
 Suppose \(x_{ij}\in[0,1]\) are rational, their row and column sums are integers, and each cell has one of finitely many categories. There is a binary matrix \(X\) with the same line sums such that each category subtotal on each line is either the floor or the ceiling of its fractional subtotal. A cell with \(x_{ij}=0\) or \(1\) retains that value.
 \end{lemma}
+\end{samepage}
 \begin{proof}
 Use a flow network from a source to the row vertices, then to row-category vertices, along one arc for each cell to its column-category vertex, and through column vertices to a sink. Set line arcs to their prescribed integer totals, category arcs to floor/ceiling intervals, and each cell arc to \([0,1]\) or its fixed endpoint. The given rational flow is feasible. A finite network with integral bounds and supplies admits an integral flow whenever it admits a fractional one: the undirected graph of nonintegral arcs has no vertex of degree one, so contains a cycle. Perturb around a cycle in a conservation-preserving direction until an arc first becomes integral. No integral bound is crossed and no integral arc changes. Iterate. The cell arcs of the resulting integral flow give \(X\). Figure~\ref{fig:rounding} shows the arc types.
 \end{proof}
@@ -95,6 +106,17 @@ Use a flow network from a source to the row vertices, then to row-category verti
 \label{fig:rounding}
 \end{figure}
 
+\paragraph{Example of rounding.}
+For a zero-sum matrix with rows given by cyclic shifts of \((1,2,0)\), use the representatives \((0,-2,-1)\) for residues \((0,1,2)\). The following arrays show an actual fractional selection and one valid rounding:
+\[
+ A=\begin{pmatrix}1&2&0\\2&0&1\\0&1&2\end{pmatrix},
+ \qquad
+ x=\frac13\begin{pmatrix}2&1&0\\1&0&2\\0&2&1\end{pmatrix},
+ \qquad
+ X=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}.
+\]
+Each line of \(x\) and \(X\) sums to one. The integer lift \(B=L_A+3X\) has entry \(1\) at each residue-one cell, entry \(-1\) at each residue-two cell and zero elsewhere. Its positive and negative parts are permutation matrices, so \(A\) has a signed representation with \(P=Q=1\). This illustrates the mechanism of rounding and lifting, not an extremal example.
+
 
 \begin{lemma}[Zero common sum]\label{lem:zero}
 If the common sum is zero, then \(\beta(A)\le2\ceil{2n/3}\).
@@ -128,8 +150,18 @@ Given \(p,q\) of Lemma~\ref{lem:signed}, reduce \(p_{ij}-q_{ij}\) to the represe
 
 Conversely, construct two nonnegative integer transportation matrices \(u,v\) with the given line profiles. Let \(B_{ij}=-\mu(a)+3X_{ij}\). Use \(B^++3u\) and \(B^-+3v\); their difference is congruent to \(A\), their line differences are \(P-Q\), and the positive line sum is at most \(P\). Common padding completes the budgets. No support restriction on the transportation matrices is necessary.
 \end{proof}
-For fixed integral \(U,V\), a fractional selection \(X\in[0,1]\) satisfying \eqref{eq:profile} rounds by Lemma~\ref{lem:round}, with zeros fixed. Line degrees are integers and rounding a subtotal up cannot exceed an integral cap. When repair profiles are not fixed, they must be obtained separately; arbitrary weighted linear programming relaxation would not justify simultaneous integer rounding.
+For fixed integral \(U,V\), a fractional selection \(X\in[0,1]\) satisfying \eqref{eq:profile} rounds by Lemma~\ref{lem:round}, with zeros fixed.
 
+\paragraph{The factor network and the obstruction.}
+Write \(d_\ell=t_\ell+V_\ell-U_\ell\) and \(b_\ell=P-t_\ell-2U_\ell-V_\ell\). A negative degree or cap makes the profile infeasible. Otherwise give each row and column line arc the fixed flow \(d_\ell\); split its incident cells into the two nonzero categories, give the category-two arc upper bound \(b_\ell\), and give each nonzero cell arc capacity one. The remaining category arcs have no restriction beyond their line totals. The network has equal total row and column degrees by the balanced profiles. Add a return arc carrying that total from sink to source to make a circulation. If \(l_e,u_e\) are the resulting lower and upper arc bounds, the circulation exists precisely when every vertex set \(S\) satisfies
+\[
+ \sum_{e\ {\rm entering}\ S}l_e\ \le\
+ \sum_{e\ {\rm leaving}\ S}u_e .
+ \tag{C}\label{eq:cut}
+\]
+Necessity follows by summing flow conservation on \(S\). For sufficiency, subtract the lower bounds, then add a super-source and super-sink to meet the resulting vertex imbalances in the residual network. The max-flow min-cut theorem says that all those imbalances can be met exactly when \eqref{eq:cut} holds for every \(S\). Integral capacities give an integral solution. A failed cut is consequently a concrete inequality for this input and budget, not evidence that the desired support bound is false: the proof may alter the integer repairs or choose another sign budget. For fixed profiles, the line degrees are integers and category rounding respects integral caps. When repair profiles are not fixed, they must be obtained separately; arbitrary weighted linear programming relaxation would not justify simultaneous integer rounding.
+
+\begin{samepage}
 \begin{lemma}[Repeated-row completion]\label{lem:repeat}
 Suppose \(h>0\) rows share the same nonzero word, equal to two on a column set \(C\) and one on its complement. Fix balanced integral repair profiles with zero repairs on these \(h\) rows. Suppose the marked (other) rows have fractional selections meeting their line constraints, and let \(D_j\) be the remaining column selection degree after subtracting their contributions from the required degree in \eqref{eq:profile}. If \(0\le D_j\le h\), the marked selections plus the remaining residue-two loads fit the column caps, and
 \[
@@ -137,6 +169,7 @@ Suppose \(h>0\) rows share the same nonzero word, equal to two on a column set \
 \]
 where \(t_R\) is the common repeated-row target, then a signed representation with the prescribed budgets exists.
 \end{lemma}
+\end{samepage}
 \begin{proof}
 Fill each of the \(h\) identical rows with \(D_j/h\) at column \(j\). The sum of the remaining column degrees is \(h t_R\), by equality of total row and column masses and separate balance of \(U,V\). Thus every repeated row has degree \(t_R\). Its two subtotal is at most \(P-t_R\). The full fractional selection satisfies the constraints with the fixed profiles; category rounding and Lemma~\ref{lem:profile} conclude.
 \end{proof}
@@ -158,7 +191,7 @@ If \(3(P+Q)\le4n-r\), equality must hold in both. Every individual cell inequali
 \end{proof}
 
 Figure~\ref{fig:witnesses} illustrates the three families at their first orders.
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \setlength{\unitlength}{1pt}
 \begin{picture}(360,123)
@@ -357,9 +390,9 @@ The example exhibits attainment without the general upper-bound machinery.
 Suppose \(n\ge4\) and the common sum is one. There are permutations \(\sigma,\tau\) such that \(W=P_\sigma+P_\tau\), as an integer matrix, satisfies \(W_{ij}\le1\) on residue-two cells. If \(W_{ij}>0\) at a zero cell, both its row and its column have another zero.
 \end{lemma}
 \begin{proof}
-Call an edge allowed if its cell is nonzero, or it is zero and has another zero on both its row and its column. No row or column is all zero. A Hall violation for the allowed graph would yield a forbidden rectangle \(I\times J\) with \(\card I+\card J>n\); neither set can have size one because every vertex has an allowed neighbor. All entries in this rectangle would be zero, making every edge there allowed. Thus a perfect matching \(\sigma\) exists.
+Call an edge allowed if its cell is nonzero, or it is zero and has another zero on both its row and its column. No row or column is all zero. A Hall violation for the allowed graph would yield a forbidden rectangle \(I\times J\) with \(\card I+\card J>n\); neither set can be a singleton, because every vertex has an allowed neighbor. All entries in this rectangle would be zero, making every edge there allowed. Thus a perfect matching \(\sigma\) exists.
 
-Now forbid in addition the residue-two edges of \(\sigma\). There is still no isolated row: otherwise its only possible nonzero cell would be the forbidden matched two, which cannot give common sum one. The column argument is identical. A Hall violation again gives a forbidden rectangle with both dimensions at least two, and since \(n\ge4\) one dimension is at least three. In a \(2\times3\) subrectangle choose a column not matched to either row by \(\sigma\). Its two entries must be zero. If one of the rows had another zero, that cell in the chosen column would be allowed and not additionally forbidden. Hence each of these rows has no other zero. The other two columns have nonzero entries in the row, so both would have to be matched to that row by \(\sigma\), impossible. The transposed \(3\times2\) case is the same. Hall gives the second matching \(\tau\).
+Now forbid in addition the residue-two edges of \(\sigma\). There is still no isolated row: otherwise its only possible nonzero cell would be a forbidden matched entry of residue two, which cannot give common sum one. The column argument is identical. A Hall violation again gives a forbidden rectangle with both dimensions at least two, and since \(n\ge4\) one dimension is at least three. In a \(2\times3\) subrectangle choose a column not matched to either row by \(\sigma\). Its two entries must be zero. If one of the rows had another zero, that cell in the chosen column would be allowed and not additionally forbidden. Hence each of these rows has no other zero. The other two columns have nonzero entries in the row, so both would have to be matched to that row by \(\sigma\), impossible. The transposed \(3\times2\) case is the same. Hall gives the second matching \(\tau\).
 \end{proof}
 
 \begin{proposition}[Upper bound in residue class one]\label{prop:modone}
@@ -391,7 +424,7 @@ We now state the remaining results and describe their construction at the level 
 \begin{lemma}[Order \(3m+2\)]\label{lem:modtwo}
 For \(m\ge2\), every semi-magic matrix of order \(3m+2\) has a signed list of length at most \(4m+3\).
 \end{lemma}
-\paragraph{Construction and formal proof.}
+\paragraph{Common sum one in order \(3m+2\).}
 First suppose the common sum is one (negation handles sum two). Take the first allowed matching of Lemma~\ref{lem:match} and let \(W\) be its permutation matrix. Use \(L=(0,-2,-1)\) and fractional choices \(x_{ij}=(W_{ij}-L_{A_{ij}})/3\). All lie in \([0,1]\), with integral line totals. Round by Lemma~\ref{lem:round} to obtain a lift with line sum one. For each line let \(k_a\) count residue \(a\), \(a_b\) count matching entries of residue \(b\), and \(u_b\) count upper choices of residue \(b\). Then
 \[
  3(u_0+u_1+u_2)=2k_1+k_2+1,\qquad
@@ -404,9 +437,27 @@ Category rounding gives \(3u_0<a_0+3\), \(3u_2<k_2+a_2+3\), and \(3u_1>2k_1+a_1-
 \]
 we have \(p\le2m+2\) when \(u_0=0\) or when \(u_0=1,\ k_0\ge3\). In the remaining case \(k_0=2,\ u_0=a_0=1\), one has \(a_1=a_2=0\) and \(k_1+k_2=3m\). The line-sum identity forces \(k_1=3t+2,\ k_2=3(m-t)-2\) for an integer \(t\ge0\). Then \(u_1\ge2t+1\), while \(u_0+u_1+u_2=m+t+1\). Consequently \(u_2\le m-t-1\) and \(p\le2m+2\). The padding argument gives budgets \(P=2m+2,\ Q=2m+1\).
 
-Now suppose the common sum is zero. A zero line means an entire row or column of zeros, not merely a line whose sum is zero. If such a line exists, the formal zero-line construction either realizes the centered budget \(P=Q=2m+1\), or uses the majority found by its deficient cut. Without a zero line, the cut reduction gives a signed representation with budgets \((2m,2m+3)\) or \((2m+3,2m)\), or a nested pair of cuts for the matrix or its transpose. Negation and transposition preserve support, so the latter case may be put in the canonical orientation described next.
+\paragraph{Common sum zero in order \(3m+2\).}
+The elementary zero-sum bound would use \(P=Q=2m+2\), exceeding \(4m+3\) by one. Because \(P-Q\equiv0\pmod3\), an admissible representation of total length at most \(4m+3\) can instead use equal budgets \(2m+1,2m+1\) or the complementary budgets \(2m,2m+3\) and \(2m+3,2m\). The proof below treats the centered and asymmetric budget constructions, with further repairs where required. A zero line means an entire row or column of zeros, not merely a line whose sum is zero. If such a line exists, transposition makes it a zero row. The centered-budget construction either realizes \(P=Q=2m+1\) or produces a majority configuration from the failed cut; the separate zero-majority construction resolves that configuration. These two alternatives, not an assumption that all centered profiles are feasible, prove the zero-line branch. Without a zero line, the cut reduction gives a signed representation with budgets \((2m,2m+3)\) or \((2m+3,2m)\), or a nested pair of cuts for the matrix or its transpose. Negation and transposition preserve support, so the latter case may be put in the canonical orientation described next.
 
-For the nested configuration the proof obtains two oriented deficient-cut certificates, one for \(A\), one for \(-A^\mathrm{T}\). Let \(C\) be the distinguished column set, \(f=\card C\), and let \(h\) count the repeated rows (word two on \(C\), one elsewhere) with nonzero row status. The certificate imposes \(f\equiv1\pmod3,\ f\ge4,\ h\ge3f\); it also includes the two oriented cut bounds and their nested support conditions. These numerical inequalities alone are not the certificate. For \(m\ge6\), the normalized construction uses \(P=2m+3,Q=2m\), selects every marked one in \(C\), chooses and trims marked two selections under simultaneous row and column bounds, then assigns separately balanced repairs. The outside-one selections have row requirements and column intervals; their fractional witness is rounded in an ordinary bipartite network. Subtract the marked selections from each column target, and complete the repeated rows by the uniform construction of Lemma~\ref{lem:repeat}. The formal proof checks the bounds on the individual residual degrees, their total on \(C\), and both line caps. For clarity, let \(R\) denote the repeated rows and write \(b_j,c_j\) for the counts of marked ones and marked twos in a column \(j\in C\). If \(Y_j\) is the marked-two selection count, the construction gives
+For the nested configuration the formal reduction first attempts one asymmetric budget on \(A\) and on its negative. A success for the negative gives a solution for the original by exchanging signs. If both attempts fail, the two weak cut certificates cannot have the same axis. In the canonical orientation they are certificates for \(A\) and \(-A^\mathrm{T}\). To describe the nesting, let \(J\) be the repeated rows of the second oriented matrix (columns of \(A\)), and let \(T\) be its distinguished columns (rows of \(A\)). With \(C\) the distinguished columns of the first certificate and \(R\) its repeated rows of nonzero row status, the canonical case has \(J\subseteq C\) and \(R\cap T=\varnothing\). This is a geometric restriction on the original entries, not a classification of arbitrary row count vectors. Write \(f=\card C\) and \(h=\card R\). Every row of \(R\) has word two on \(C\) and one elsewhere. The certificate imposes \(f\equiv1\pmod3,\, f\ge4,\, h\ge3f\). In particular the total number of ones on \(C\) is at most \(n-2f-1\); the second certificate supplies an additional outside-support bound. Both oriented cut bounds are used in the marked-row construction. These numerical inequalities alone are not the certificate. Figure~\ref{fig:nesting} displays the entry constraints forced by the nesting, independent of the still-needed charge inequalities.
+
+\begin{figure}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{c|c|c|c}
+ & \multicolumn{2}{c|}{distinguished columns \(C\)} & outside \(C\)\\
+ Rows & \(J\) & \(C\setminus J\) & \(C^c\)\\ \hline
+ repeated \(R\) & \(2\) & \(2\) & \(1\)\\
+ \(T\) & \(1\) & \(*\) & \(*\)\\
+ other rows & \(2\) & \(*\) & \(*\)\\
+\end{tabular}
+\caption{Block structure of the original residue matrix in the canonical nested case. The two certificates imply \(J\subseteq C\), \(R\cap T=\varnothing\). Entries on the repeated rows are fixed by the first certificate; entries in the columns \(J\) are fixed by the second, applied to \(-A^\mathrm{T}\). Stars indicate entries not determined by these word constraints. Block sizes are not to scale, and the diagram alone does not assert cut feasibility.}
+\label{fig:nesting}
+\end{figure}
+
+\noindent For \(m\ge6\), the normalized construction uses \(P=2m+3,Q=2m\), selects every marked one in \(C\), chooses and trims marked two selections under simultaneous row and column bounds, then assigns separately balanced repairs. The outside-one selections have row requirements and column intervals; their fractional witness is rounded in an ordinary bipartite network. Subtract the marked selections from each column target, and complete the repeated rows by the uniform construction of Lemma~\ref{lem:repeat}. The formal proof checks the existence and balance of the integer repairs, the residual degree bounds and the two-colour capacities. The remaining repeated-row step has a short independent calculation, given next. For clarity, let \(R\) denote the repeated rows and write \(b_j,c_j\) for the counts of marked ones and marked twos in a column \(j\in C\). If \(Y_j\) is the marked-two selection count, the construction gives
 \[
  c_j-2\le3Y_j\le c_j+3,\qquad
  D_j=t_j-b_j-Y_j .
@@ -420,21 +471,25 @@ The canonical thresholds imply \(b_j\le h\); since \(h\ge3f\ge12\), these bounds
 \begin{lemma}[Order divisible by three, common sum one]\label{lem:modzero}
 For \(m\ge2\), every matrix of order \(3m\) whose common sum is one has a signed representation of length at most \(4m\).
 \end{lemma}
-\paragraph{Directional reduction.}
-For integer representatives of \(A\), write \(W_K(A)\) for the existence of signed permutation lists with combined length at most \(K\), in the sense of Lemma~\ref{lem:signed}. The initial network uses \(P=2m-1,Q=2m+1\). Its exact cut theorem yields either \(W_{4m}(A)\), or a deficient-cut certificate with row and column labels \(r_i,c_j\), for \(A\) or its transpose. Transposition does not change the desired bound. Here \(c_j\in\{0,2\}\), \(r_i\in\{0,1,2\}\), and at most one row label is zero. Set \(C=\{j:c_j=2\}\), \(f=\card C\), and let \(R\) consist of the rows of nonzero label whose word is two on \(C\) and one elsewhere. Put \(h=\card R\) and call the other rows marked. The certificate implies \(f\equiv1\pmod3,\ f\ge1,\ h\ge2f+1\). It also includes a directional cut inequality and a bound on the total row charge. These conditions are part of the certificate, not additional assumptions on the input matrix.
+\paragraph{Common sum one in order \(3m\): directional reduction.}
+For integer representatives of \(A\), write \(W_K(A)\) for the existence of signed permutation lists with combined length at most \(K\), in the sense of Lemma~\ref{lem:signed}. The initial network uses \(P=2m-1,Q=2m+1\), whose line difference is \(-2\equiv1\pmod3\). The complementary budget \(2m+2,2m-2\) has the same total and difference \(4\equiv1\pmod3\). Thus a failure of the first budget does not exclude the second. Its exact cut theorem yields either \(W_{4m}(A)\), or a deficient-cut certificate with row and column labels \(r_i,c_j\), for \(A\) or its transpose. Transposition does not change the desired bound. Here \(c_j\in\{0,2\}\), \(r_i\in\{0,1,2\}\), and at most one row label is zero. Set \(C=\{j:c_j=2\}\), \(f=\card C\), and let \(R\) consist of the rows of nonzero label whose word is two on \(C\) and one elsewhere. Put \(h=\card R\) and call the other rows marked. The certificate implies \(f\equiv1\pmod3,\ f\ge1,\ h\ge2f+1\). It also includes a directional cut inequality and a bound on the total row charge. These conditions are part of the certificate, not additional assumptions on the input matrix. The row charges measure the deviation of the marked rows from the repeated word. The forward and backward inequalities distinguish which directed capacity inequality has failed; the forward case retains an extra reserve in the outside columns. The reduction must preserve this orientation. Discarding it and retaining only \(h\) and \(f\) would not justify the later repairs.
 
 The alternative positive budget is \(P=2m+2,Q=2m-2\). The construction first fixes integer repair profiles and allocates some selections in the marked rows. The remaining selection problem is a network on rows, column-category vertices and columns. For example, in the scaled boost network, if column \(j\) has residual total capacity \(H_j\), residual two-colour capacity \(B_j\), and a subset \(T\) of active rows has \(a_{Tj}\) available residue-one cells and \(b_{Tj}\) available residue-two cells, the contribution of that column to the cut capacity is
 \[
  G_j(T)=\min\{H_j,\ a_{Tj}+\min(B_j,2b_{Tj})\}.
 \]
-Indeed, the two types of cell arcs have capacities one and two, respectively; the latter flow passes through a common cap \(B_j\), and all flow into the column passes through \(H_j\). Minimizing over the column vertices gives the displayed expression. Fixed boosts must be deducted before applying it. If the required flow exists, the fixed-profile rounding and repeated-row completion give the signed representation. If it does not, the actual deficient subset of rows is retained: the complementary construction uses that same subset, rather than a new independent choice of row counts.
+Indeed, the two types of cell arcs have capacities one and two, respectively; the latter flow passes through a common cap \(B_j\), and all flow into the column passes through \(H_j\). Minimizing over the column vertices gives the displayed expression. Fixed boosts must be deducted before applying it. If the required flow exists, the fixed-profile rounding and repeated-row completion give the signed representation. If it does not, the actual deficient subset of rows is retained: the complementary construction uses that same subset, rather than a new independent choice of row counts. More precisely, the sum of the remaining row demands on a subset \(T\) must not exceed the sum of the residual column contributions \(G_j(T)\). The lower-demand constraints must also be satisfied; an upper-capacity check alone is not sufficient. The verified reduction retains both the actual marked selections and the failed subset, so the subsequent opposite-sign construction can use the obstruction to choose repair rows. It is not a second unrelated feasibility problem.
 
 \paragraph{Exact formal discharge of the cuts.}
 The following is the logical structure of the accompanying proof. The reductions discharge the orders six and nine, then the forward cuts, backward cuts with all marked entries on \(C\) zero, and backward cuts with a surplus row. Here a surplus row is a marked row with \(F_i>4+2a_i+b_i+T_i\), where \(F_i,T_i\) count ones and twos on \(C\) and \(a_i,b_i\) count ones and twos outside \(C\). The remaining backward cuts split into \(f\ge4\) and \(f=1\), since \(f\equiv1\pmod3\).
 
+For \(f\ge4\), the formal proof uses the failed positive-budget cut to choose repairs from that same active subset of rows. The large-cut admission constructs balanced repairs and a negative factor with the original budget \(P=2m-1,Q=2m+1\); the singleton-cut admission excludes the remaining one-row obstructions (or handles the low-zero case directly). In both branches a signed representation is recovered for the original matrix, not for a relaxed profile on a different matrix. The same-matrix cut transfer is an essential dependency of the formal proof.
+
+When few rows are marked, the dedicated completion arguments handle them before reducing to the one-column residual problem. In particular, the bound \(h\le3m-4\) in the next statement is a reduction consequence, not a new hypothesis imposed on the main theorem.
+
 In the last branch the precise residual theorem is: for \(m\ge4\), a residue matrix of order \(3m\) with common sum one, a backward weak certificate, \(f=1\), \(h\le3m-4\), at least one nonzero marked entry on \(C\), and no surplus marked row admits \(W_{4m}(A)\). The full certificate includes the inequalities referenced in Appendix~\ref{sec:alignment}; the displayed numerical consequences alone do not suffice. The proof chooses at most one outside column to protect: if there is a column with at least two marked zeros, choose it; otherwise a marked row with integer row sum one is handled by the low-zero construction, and if there is none the protection set is empty. With the chosen protection set, the proof splits the remaining one-column configuration into its special-row case and its complement and proves the corresponding cut admissions. Both upper-capacity and lower-demand cuts are checked before rounding. The resulting signed lists are for the original matrix.
 
-The formal reduction proves an equivalence between the universal sharp field statement and this residual theorem; the residual theorem is proved separately by the protected-column construction. Consequently the original field statement follows without a residual hypothesis, and its upper bound implies \(W_{4m}(A)\) by the signed-list equivalence. This use of a verified reduction and its separately verified terminal theorem is the formal component of the proof of Lemma~\ref{lem:modzero}. It does not purport to print the full case-by-case cut derivations.
+The formal reduction proves an equivalence between the universal sharp field statement and this residual theorem; the residual theorem is proved separately by the protected-column construction. In logical order: a successful initial factor terminates the argument; otherwise the directional certificate supplies the marked-row problem; the forward, zero-column, surplus and few-marked-row branches are discharged; either the backward factor is admitted directly, or its actual obstruction is used in the complementary construction; the last one-column theorem has no remaining hypothesis beyond its stated certificate. Thus the reduction does not use the global theorem as an unproved premise. Consequently the original field statement follows without a residual hypothesis, and its upper bound implies \(W_{4m}(A)\) by the signed-list equivalence. This use of a verified reduction and its separately verified terminal theorem is the formal component of the proof of Lemma~\ref{lem:modzero}. It does not purport to print the full case-by-case cut derivations.
 
 
 \begin{figure}[htbp]
@@ -496,11 +551,12 @@ The following map identifies the mathematical interfaces used above. All names r
 \texttt{M10.}\allowbreak\texttt{lower\_}\allowbreak\texttt{all},\allowbreak\ \texttt{LowerBase22.lean}; its field-support counterpart is used in the global assembly.
 
 \noindent\textbf{Order \(3m+2\) (Lemma~\ref{lem:modtwo}).}\par
+The nested geometry in Figure~\ref{fig:nesting} is exactly the word part of the predicate \texttt{Canonical}. The zero-line branch uses \texttt{zero\_row\_centered\_or\_majority} and \texttt{zero\_majority}. The no-zero-line branch uses \texttt{signed\_or\_nested}, \texttt{nested\_to\_canonical} and \texttt{Canonical} in \texttt{LowerBase22.lean}. In the canonical case the marked profiles, balanced repairs and outside-one routing are \texttt{make\_marked\_profiles}, \texttt{canonical\_repairs} and \texttt{outside\_ones\_round}; their composition is the following general lift.\par
 \texttt{M10ClassB.}\allowbreak\texttt{sharp\_}\allowbreak\texttt{all},\allowbreak\ \texttt{M10Nested.}\allowbreak\texttt{canonical\_}\allowbreak\texttt{general\_}\allowbreak\texttt{lift},\allowbreak\ \texttt{FinalDev.lean};\par
 \texttt{M10ZeroBoost.}\allowbreak\texttt{zero\_}\allowbreak\texttt{line\_}\allowbreak\texttt{construction},\allowbreak\ \texttt{LowerBase22.lean}. In that file, \texttt{Sharp} is the conjunction of the universal upper bound and attainment in order \(3m+2\); \texttt{sharp\_from\_nested} reduces it to the nested construction. \texttt{within\_from\_field\_bound} (in \texttt{ModOneDev.lean}) converts field support to signed lists.
 
 \noindent\textbf{Order \(3m\) (Lemma~\ref{lem:modzero}).}\par
-The predicate \texttt{WeakA}, including the row-charge, density and directional inequalities, is defined in \texttt{AReserveDev.lean}; the all-zero marked-column condition and surplus exclusion are defined in \texttt{GlobalZeroCAllDev.lean} and \texttt{GlobalSurplusDev.lean}. The exact last-branch hypothesis is \texttt{M10FewMarks.BackwardOne} in \texttt{BackwardF1FrontierDev.lean}; \texttt{global\_sharp\_iff\_one} proves its equivalence to the global sharp statement, and \texttt{backward\_one\_complete} in \texttt{ExactGlobalDev.lean} proves this hypothesis. The field-to-signed direction is \texttt{within\_from\_field\_bound} in \texttt{ModOneDev.lean}.\par
+The predicate \texttt{WeakA}, including the row-charge, density and directional inequalities, is defined in \texttt{AReserveDev.lean}. The actual-cut interface \texttt{actual\_or\_cut} is in \texttt{BackwardActualCutDev.lean}; the cut transfer is in \texttt{BackwardCutTransferDev.lean}. The former retains the active subset and the fixed allocations. The cut inequalities are not replaced by the scalar thresholds printed in the article. The all-zero marked-column condition and surplus exclusion are defined in \texttt{GlobalZeroCAllDev.lean} and \texttt{GlobalSurplusDev.lean}. The exact last-branch hypothesis is \texttt{M10FewMarks.BackwardOne} in \texttt{BackwardF1FrontierDev.lean}; \texttt{global\_sharp\_iff\_one} proves its equivalence to the global sharp statement, and \texttt{backward\_one\_complete} in \texttt{ExactGlobalDev.lean} proves this hypothesis. The field-to-signed direction is \texttt{within\_from\_field\_bound} in \texttt{ModOneDev.lean}.\par
 \texttt{M10SmallDirectional.}\allowbreak\texttt{signed\_}\allowbreak\texttt{or\_}\allowbreak\texttt{directional\_}\allowbreak\texttt{all},\allowbreak\ \texttt{SmallDirectionalDev.lean};\par
 \texttt{M10ExceptionalUniversal.}\allowbreak\texttt{actual\_}\allowbreak\texttt{all},\allowbreak\ \texttt{ExceptionalExchangeActualDev.lean};\par
 \texttt{M10BackwardWeights.}\allowbreak\texttt{actual\_}\allowbreak\texttt{f4},\allowbreak\ \texttt{BackwardF4ActualDev.lean};\par
@@ -514,15 +570,18 @@ The predicate \texttt{WeakA}, including the row-charge, density and directional 
 \texttt{M10.myerson\_upper}, \texttt{LowerBase22.lean}.
 \par\endgroup
 
+\begingroup\small
 \begin{thebibliography}{9}
 \setlength{\itemsep}{1pt}
 \setlength{\parskip}{1pt}
+\raggedright
 \bibitem{myerson} G. Myerson, third question in Open problems which might benefit from computational experiments, MathOverflow, 11 August 2025. \href{https://mathoverflow.net/a/499014}{Original question}.
-\bibitem{sagle} A. A. Sagle, A Relationship between Semi-Magic Squares and Permutation Matrices, \emph{American Mathematical Monthly} 64 (1957), 658--659. \href{https://doi.org/10.2307/2309964}{doi:10.2307/2309964}.
 \bibitem{leep} D. B. Leep and G. Myerson, Marriage, Magic, and Solitaire, \emph{American Mathematical Monthly} 106 (1999), 419--429. \href{https://doi.org/10.2307/2589146}{doi:10.2307/2589146}.
+\bibitem{sagle} A. A. Sagle, A Relationship between Semi-Magic Squares and Permutation Matrices, \emph{American Mathematical Monthly} 64 (1957), 658--659. \href{https://doi.org/10.2307/2309964}{doi:10.2307/2309964}.
 \bibitem{switching} R. A. Brualdi and S. A. Meyer, A Gale--Berlekamp permutation-switching problem, \emph{European Journal of Combinatorics} 44 (2015), 43--56. \href{https://doi.org/10.1016/j.ejc.2014.09.005}{doi:10.1016/j.ejc.2014.09.005}.
-\bibitem{dahl} R. A. Brualdi and G. Dahl, Alternating sign matrices, extensions and related cones, \emph{Advances in Applied Mathematics} 86 (2017), 19--49. \href{https://doi.org/10.1016/j.aam.2016.12.001}{doi:10.1016/j.aam.2016.12.001}.
 \bibitem{brualdi} R. A. Brualdi and S. A. Meyer, Combinatorial properties of integer matrices and integer matrices mod \(k\), \emph{Linear and Multilinear Algebra} 66 (2018), 1380--1402. \href{https://doi.org/10.1080/03081087.2017.1356260}{doi:10.1080/03081087.2017.1356260}.
 \bibitem{correction} R. A. Brualdi and S. A. Meyer, Corrigendum: Combinatorial properties of integer matrices and integer matrices mod \(k\), \emph{Linear and Multilinear Algebra} 67 (2019), 647--648 (online 2 November 2018). \href{https://doi.org/10.1080/03081087.2018.1538314}{doi:10.1080/03081087.2018.1538314}.
+\bibitem{dahl} R. A. Brualdi and G. Dahl, Alternating sign matrices, extensions and related cones, \emph{Advances in Applied Mathematics} 86 (2017), 19--49. \href{https://doi.org/10.1016/j.aam.2016.12.001}{doi:10.1016/j.aam.2016.12.001}.
 \end{thebibliography}
+\endgroup
 \end{document}

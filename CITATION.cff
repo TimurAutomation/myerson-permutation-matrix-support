@@ -1,28 +1,41 @@
 cff-version: 1.2.0
-message: "Please cite the versioned mathematical manuscript; cite the source release separately when reproducing the proof."
-title: "Sharp permutation-matrix support of semi-magic matrices over the field of three elements"
+message: Please cite the mathematical manuscript and, when reproducing the proof, the corresponding source release.
+title: Sharp permutation-matrix support of semi-magic matrices over the field of three elements
 type: software
 authors:
-  - family-names: Bakhodirkhodzhaev
-    given-names: Timur
-    orcid: "https://orcid.org/0009-0009-0068-8582"
-version: "1.0.1"
-repository-code: "https://github.com/TimurAutomation/myerson-permutation-matrix-support"
-url: "https://github.com/TimurAutomation/myerson-permutation-matrix-support/tree/v1.0.1"
+- family-names: Bakhodirkhodzhaev
+  given-names: Timur
+  orcid: https://orcid.org/0009-0009-0068-8582
+version: 1.0.2
+repository-code: https://github.com/TimurAutomation/myerson-permutation-matrix-support
 license: Apache-2.0
-keywords:
-  - semi-magic matrices
-  - permutation matrix decomposition
-  - finite fields
-  - Myerson's problem
+keywords: &id001
+- semi-magic matrices
+- permutation matrix decomposition
+- finite fields
+- modulo 3
+- sparse linear combinations
+- Myerson's problem
 preferred-citation:
   type: report
-  title: "Sharp permutation-matrix support of semi-magic matrices over the field of three elements"
+  title: Sharp permutation-matrix support of semi-magic matrices over the field of three elements
   authors:
-    - family-names: Bakhodirkhodzhaev
-      given-names: Timur
-      orcid: "https://orcid.org/0009-0009-0068-8582"
+  - family-names: Bakhodirkhodzhaev
+    given-names: Timur
+    orcid: https://orcid.org/0009-0009-0068-8582
   year: 2026
-  version: "1.0.1"
+  version: 1.0.2
   license: CC-BY-4.0
-  url: "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.1/article.pdf"
+  abstract: Let beta(A) be the minimum number of distinct permutation matrices with nonzero coefficients needed to represent
+    a semi-magic matrix A over the field of three elements F_3; all row and column sums of A have a common value. We prove
+    that the maximum beta(n,3) of beta(A) over matrices of order n equals ceil(4n/3) for every n >= 6. Explicit extremal matrices
+    give the lower bound. For the upper bound we turn signed permutation lists into integer lifts, then into bipartite factors
+    with integral capacities. Category-preserving rounding treats the elementary cases; in the other cases a deficient cut
+    constrains the repeated rows and guides an alternative signed construction. The lengthy cut-admission arguments are supplied
+    by a complete Lean formalization, with the precise interfaces identified in the paper. We also obtain Myerson's bound
+    beta(A) <= ceil(3n/2) in every positive order.
+  keywords: *id001
+  url: https://github.com/TimurAutomation/myerson-permutation-matrix-support
+  notes: Preprint; cite the identified manuscript version.
+abstract: Lean formalization of the exact worst-case permutation-matrix support theorem over F3, with reproducible source
+  and a mathematical preprint.
