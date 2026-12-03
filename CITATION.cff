@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the versioned mathematical manuscript; cite the source release separately when reproducing the proof."
+title: "Sharp permutation-matrix support of semi-magic matrices over the field of three elements"
+type: software
+authors:
+  - family-names: Bakhodirkhodzhaev
+    given-names: Timur
+    orcid: "https://orcid.org/0009-0009-0068-8582"
+version: "1.0.0"
+repository-code: "https://github.com/TimurAutomation/myerson-permutation-matrix-support"
+url: "https://github.com/TimurAutomation/myerson-permutation-matrix-support/tree/v1.0.0"
+license: Apache-2.0
+keywords:
+  - semi-magic matrices
+  - permutation matrix decomposition
+  - finite fields
+  - Myerson's problem
+preferred-citation:
+  type: report
+  title: "Sharp permutation-matrix support of semi-magic matrices over the field of three elements"
+  authors:
+    - family-names: Bakhodirkhodzhaev
+      given-names: Timur
+      orcid: "https://orcid.org/0009-0009-0068-8582"
+  year: 2026
+  version: "1.0.0"
+  license: CC-BY-4.0
+  url: "https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/v1.0.0/article.pdf"

@@ -1,0 +1,483 @@
+{
+    "LowerBase22":  [
+
+                    ],
+    "GeometryDev":  [
+                        "LowerBase22"
+                    ],
+    "MarkedDev":  [
+                      "GeometryDev"
+                  ],
+    "ResourcesDev":  [
+                         "MarkedDev"
+                     ],
+    "FinalDev":  [
+                     "ResourcesDev"
+                 ],
+    "ModOneDev":  [
+                      "FinalDev"
+                  ],
+    "AReserveDev":  [
+                        "ModOneDev"
+                    ],
+    "UniformCompletionDev":  [
+                                 "AReserveDev"
+                             ],
+    "ASingleMarkDev":  [
+                           "UniformCompletionDev"
+                       ],
+    "IntervalFactorDev":  [
+                              "AReserveDev"
+                          ],
+    "IntervalCutsDev":  [
+                            "IntervalFactorDev"
+                        ],
+    "ACutCompletionDev":  [
+                              "UniformCompletionDev",
+                              "IntervalCutsDev"
+                          ],
+    "ANegativeCutsDev":  [
+                             "IntervalCutsDev"
+                         ],
+    "IntervalCombineDev":  [
+                               "IntervalFactorDev"
+                           ],
+    "LaminarScaledDev":  [
+                             "AReserveDev"
+                         ],
+    "ProjectedNetworkDev":  [
+                                "UniformCompletionDev",
+                                "LaminarScaledDev"
+                            ],
+    "RoundedCertificateDev":  [
+                                  "ProjectedNetworkDev"
+                              ],
+    "MandatoryAdmissionFactoredDev":  [
+
+                                      ],
+    "GlobalResidualDev":  [
+                              "ASingleMarkDev",
+                              "ACutCompletionDev",
+                              "ANegativeCutsDev",
+                              "IntervalCombineDev",
+                              "RoundedCertificateDev",
+                              "MandatoryAdmissionFactoredDev"
+                          ],
+    "BoostFlowDev":  [
+                         "IntervalCutsDev"
+                     ],
+    "PositiveFlowDev":  [
+                            "BoostFlowDev",
+                            "RoundedCertificateDev"
+                        ],
+    "ZeroCReserveDev":  [
+                            "PositiveFlowDev"
+                        ],
+    "ZeroCFlowDev":  [
+                         "ZeroCReserveDev"
+                     ],
+    "RepairSupplyDev":  [
+                            "AReserveDev"
+                        ],
+    "ZeroCGeometryDev":  [
+                             "ZeroCFlowDev",
+                             "RepairSupplyDev"
+                         ],
+    "ZeroCUpperDev":  [
+                          "ZeroCGeometryDev"
+                      ],
+    "ZeroCLowerDev":  [
+                          "ZeroCUpperDev"
+                      ],
+    "DenseGroupsDev":  [
+                           "ANegativeCutsDev"
+                       ],
+    "LowerGroupsDev":  [
+                           "ANegativeCutsDev"
+                       ],
+    "ZeroCAllDev":  [
+                        "ZeroCLowerDev",
+                        "ACutCompletionDev",
+                        "DenseGroupsDev",
+                        "LowerGroupsDev"
+                    ],
+    "GlobalZeroCDev":  [
+                           "GlobalResidualDev",
+                           "ZeroCAllDev"
+                       ],
+    "ZeroCGeneralDev":  [
+                            "ZeroCFlowDev"
+                        ],
+    "ZeroCOneGeometryDev":  [
+                                "ZeroCGeneralDev",
+                                "ZeroCGeometryDev"
+                            ],
+    "ZeroCOneCutsDev":  [
+                            "ZeroCOneGeometryDev",
+                            "ZeroCUpperDev"
+                        ],
+    "ZeroCOneFailureDev":  [
+                               "ZeroCOneCutsDev"
+                           ],
+    "ZeroCOneAdmissionDev":  [
+                                 "ZeroCOneFailureDev"
+                             ],
+    "ZeroCOneUpperDev":  [
+                             "ZeroCOneAdmissionDev"
+                         ],
+    "ZeroCOneLowerDev":  [
+                             "ZeroCOneAdmissionDev"
+                         ],
+    "LowerGroupsGeneralDev":  [
+                                  "ANegativeCutsDev"
+                              ],
+    "ZeroCOneAllDev":  [
+                           "ZeroCAllDev",
+                           "ZeroCOneUpperDev",
+                           "ZeroCOneLowerDev",
+                           "LowerGroupsGeneralDev"
+                       ],
+    "GlobalZeroCAllDev":  [
+                              "GlobalZeroCDev",
+                              "ZeroCOneAllDev"
+                          ],
+    "SurplusCutsDev":  [
+                           "ZeroCGeometryDev"
+                       ],
+    "SurplusNetworkDev":  [
+                              "SurplusCutsDev"
+                          ],
+    "SurplusReserveDev":  [
+                              "SurplusNetworkDev"
+                          ],
+    "SurplusSmallDev":  [
+                            "SurplusNetworkDev"
+                        ],
+    "SurplusRecoveryDev":  [
+                               "SurplusReserveDev",
+                               "SurplusSmallDev"
+                           ],
+    "SurplusRowPlanDev":  [
+                              "SurplusRecoveryDev"
+                          ],
+    "SurplusAdmissionDev":  [
+                                "SurplusRowPlanDev"
+                            ],
+    "SurplusSlotsDev":  [
+                            "SurplusAdmissionDev"
+                        ],
+    "SurplusWeightsDev":  [
+                              "SurplusSlotsDev"
+                          ],
+    "SurplusPreDataDev":  [
+                              "SurplusWeightsDev"
+                          ],
+    "SurplusColumnsDev":  [
+                              "SurplusPreDataDev"
+                          ],
+    "SurplusFixedRowsDev":  [
+                                "SurplusWeightsDev"
+                            ],
+    "SurplusActualDev":  [
+                             "SurplusColumnsDev",
+                             "SurplusFixedRowsDev"
+                         ],
+    "GlobalSurplusDev":  [
+                             "GlobalZeroCAllDev",
+                             "SurplusActualDev"
+                         ],
+    "SmallDirectionalDev":  [
+                                "GlobalSurplusDev"
+                            ],
+    "SmallZeroCDev":  [
+                          "SmallDirectionalDev"
+                      ],
+    "NineZeroDev":  [
+                        "SmallZeroCDev"
+                    ],
+    "NineRowsDev":  [
+                        "NineZeroDev"
+                    ],
+    "NineLateDev":  [
+                        "NineRowsDev"
+                    ],
+    "NoSurplusPlanDev":  [
+                             "SurplusRowPlanDev"
+                         ],
+    "NineBackwardDev":  [
+                            "NineLateDev",
+                            "NoSurplusPlanDev"
+                        ],
+    "SmallFrontierDev":  [
+                             "SmallDirectionalDev"
+                         ],
+    "ExceptionalCutDev":  [
+                              "SmallFrontierDev"
+                          ],
+    "ExceptionalSumDev":  [
+                              "ExceptionalCutDev"
+                          ],
+    "ExceptionalOneDataDev":  [
+                                  "NineBackwardDev",
+                                  "ExceptionalSumDev"
+                              ],
+    "ExceptionalUniversalDataDev":  [
+                                        "ExceptionalOneDataDev"
+                                    ],
+    "ExceptionalUniversalBudgetDev":  [
+                                          "ExceptionalUniversalDataDev"
+                                      ],
+    "ExceptionalUniversalGeometryDev":  [
+                                            "ExceptionalUniversalBudgetDev"
+                                        ],
+    "GoodColumnsDev":  [
+                           "SurplusNetworkDev"
+                       ],
+    "ExceptionalUniversalRouteDev":  [
+                                         "ExceptionalUniversalGeometryDev",
+                                         "GoodColumnsDev"
+                                     ],
+    "ExceptionalUniversalExtraDev":  [
+                                         "ExceptionalUniversalRouteDev"
+                                     ],
+    "ExceptionalUniversalSlotsDev":  [
+                                         "ExceptionalUniversalExtraDev"
+                                     ],
+    "ExceptionalUniversalFixedDev":  [
+                                         "ExceptionalUniversalSlotsDev",
+                                         "SurplusFixedRowsDev"
+                                     ],
+    "ExceptionalUniversalEWeightsDev":  [
+                                            "ExceptionalUniversalExtraDev",
+                                            "SurplusWeightsDev",
+                                            "NineRowsDev"
+                                        ],
+    "UniversalPositiveRecoveryDev":  [
+                                         "ExceptionalUniversalDataDev",
+                                         "SurplusColumnsDev"
+                                     ],
+    "ExceptionalUniversalAssemblyDev":  [
+                                            "ExceptionalUniversalFixedDev",
+                                            "ExceptionalUniversalEWeightsDev",
+                                            "UniversalPositiveRecoveryDev"
+                                        ],
+    "ExceptionalUniversalActualDev":  [
+                                          "ExceptionalUniversalAssemblyDev"
+                                      ],
+    "ExceptionalNoSlotGeometryDev":  [
+                                         "ExceptionalUniversalActualDev"
+                                     ],
+    "FewMarksRowsDev":  [
+                            "NineRowsDev"
+                        ],
+    "SmallTightForwardDev":  [
+                                 "SmallFrontierDev"
+                             ],
+    "SmallSixActualDev":  [
+                              "SmallTightForwardDev"
+                          ],
+    "SixSharpDev":  [
+                        "SmallSixActualDev",
+                        "ExceptionalSumDev"
+                    ],
+    "NineFrontierDev":  [
+                            "SixSharpDev",
+                            "NineBackwardDev"
+                        ],
+    "FewMarksSingletonDev":  [
+                                 "NineFrontierDev"
+                             ],
+    "FewMarksDev":  [
+                        "FewMarksRowsDev",
+                        "FewMarksSingletonDev"
+                    ],
+    "FewMarksFrontierDev":  [
+                                "FewMarksDev"
+                            ],
+    "ExceptionalThreeDev":  [
+                                "ExceptionalOneDataDev"
+                            ],
+    "ThreeFrontierDev":  [
+                             "FewMarksFrontierDev",
+                             "ExceptionalThreeDev"
+                         ],
+    "ExceptionalActualFrontierDev":  [
+                                         "ExceptionalNoSlotGeometryDev",
+                                         "ThreeFrontierDev"
+                                     ],
+    "ExceptionalExchangePlanDev":  [
+                                       "ExceptionalActualFrontierDev"
+                                   ],
+    "ExceptionalExchangeRowsDev":  [
+                                       "ExceptionalExchangePlanDev"
+                                   ],
+    "ExceptionalExchangeActualDev":  [
+                                         "ExceptionalExchangeRowsDev"
+                                     ],
+    "BackwardSingletonActualDev":  [
+                                       "ExceptionalExchangeActualDev"
+                                   ],
+    "BackwardRowPlanDev":  [
+                               "BackwardSingletonActualDev",
+                               "NoSurplusPlanDev"
+                           ],
+    "BackwardActualPlanDev":  [
+                                  "BackwardRowPlanDev"
+                              ],
+    "NoSurplusSlotsDev":  [
+                              "SurplusSlotsDev",
+                              "NoSurplusPlanDev"
+                          ],
+    "BackwardSlotsActualDev":  [
+                                   "BackwardActualPlanDev",
+                                   "NoSurplusSlotsDev"
+                               ],
+    "BackwardWeightsDev":  [
+                               "BackwardSlotsActualDev"
+                           ],
+    "BackwardFixedRowsDev":  [
+                                 "BackwardWeightsDev"
+                             ],
+    "BackwardColumnBudgetDev":  [
+                                    "BackwardFixedRowsDev"
+                                ],
+    "BackwardColumnsActualDev":  [
+                                     "BackwardColumnBudgetDev",
+                                     "SurplusColumnsDev"
+                                 ],
+    "BackwardPositiveDichotomyDev":  [
+                                         "BackwardColumnsActualDev",
+                                         "PositiveFlowDev"
+                                     ],
+    "NoSurplusGeometryDev":  [
+                                 "SurplusNetworkDev",
+                                 "ZeroCUpperDev"
+                             ],
+    "NoSurplusReserveDev":  [
+                                "NoSurplusGeometryDev",
+                                "SurplusReserveDev"
+                            ],
+    "BackwardReservesActualDev":  [
+                                      "BackwardPositiveDichotomyDev",
+                                      "NoSurplusReserveDev"
+                                  ],
+    "BackwardCutTransferDev":  [
+                                   "BackwardReservesActualDev"
+                               ],
+    "BackwardActualCutDev":  [
+                                 "BackwardCutTransferDev"
+                             ],
+    "BackwardSlotCutsDev":  [
+                                "BackwardActualCutDev"
+                            ],
+    "NoSurplusRepairDev":  [
+                               "ZeroCOneAdmissionDev"
+                           ],
+    "BackwardF4DataDev":  [
+                              "BackwardSlotCutsDev",
+                              "NoSurplusRepairDev"
+                          ],
+    "NoSurplusNegativeCDev":  [
+                                  "ZeroCUpperDev",
+                                  "ACutCompletionDev"
+                              ],
+    "BackwardF4NegativeChoicesDev":  [
+                                         "BackwardF4DataDev",
+                                         "NoSurplusNegativeCDev"
+                                     ],
+    "BackwardNegativeCActualDev":  [
+                                       "BackwardF4NegativeChoicesDev",
+                                       "ACutCompletionDev"
+                                   ],
+    "NoSurplusUpperDev":  [
+                              "NoSurplusGeometryDev"
+                          ],
+    "NoSurplusLowerDev":  [
+                              "NoSurplusGeometryDev"
+                          ],
+    "NoSurplusLowerGroupsDev":  [
+                                    "ANegativeCutsDev"
+                                ],
+    "BackwardF4NegativeActualDev":  [
+                                        "BackwardNegativeCActualDev",
+                                        "ZeroCAllDev",
+                                        "NoSurplusUpperDev",
+                                        "NoSurplusLowerDev",
+                                        "NoSurplusLowerGroupsDev"
+                                    ],
+    "BackwardF4ActualDev":  [
+                                "BackwardF4NegativeActualDev",
+                                "BackwardSingletonActualDev"
+                            ],
+    "BackwardF1ResourcesDev":  [
+                                   "BackwardF4ActualDev"
+                               ],
+    "BackwardF1SmallGlobalDev":  [
+                                     "BackwardF1ResourcesDev"
+                                 ],
+    "MandatoryCasesDev":  [
+
+                          ],
+    "MandatoryAllSmallDev":  [
+                                 "MandatoryCasesDev",
+                                 "MandatoryAdmissionFactoredDev"
+                             ],
+    "BackwardF1MandatoryDev":  [
+                                   "BackwardF1ResourcesDev",
+                                   "BackwardF1SmallGlobalDev",
+                                   "MandatoryAllSmallDev"
+                               ],
+    "BackwardF1MandatoryActualDev":  [
+                                         "BackwardF1MandatoryDev"
+                                     ],
+    "BackwardF1GeometryDev":  [
+                                  "BackwardF1MandatoryActualDev"
+                              ],
+    "BackwardF1RepairRowsDev":  [
+                                    "BackwardF1GeometryDev"
+                                ],
+    "BackwardF1TrimDev":  [
+                              "BackwardF1RepairRowsDev"
+                          ],
+    "BackwardF1NegativeCDev":  [
+                                   "BackwardF1TrimDev"
+                               ],
+    "DenseGroupsWeightedDev":  [
+                                   "BackwardF1NegativeCDev"
+                               ],
+    "BackwardF1UpperDev":  [
+                               "DenseGroupsWeightedDev"
+                           ],
+    "BackwardF1LowerGroupsDev":  [
+                                     "BackwardF1UpperDev",
+                                     "NoSurplusLowerGroupsDev"
+                                 ],
+    "BackwardF1LowerDev":  [
+                               "BackwardF1LowerGroupsDev"
+                           ],
+    "BackwardF1NegativeActualDev":  [
+                                        "BackwardF1LowerDev"
+                                    ],
+    "BackwardF1SingleGlobalDev":  [
+                                      "BackwardF1NegativeActualDev"
+                                  ],
+    "BackwardF1FinishCutsDev":  [
+                                    "BackwardF1SingleGlobalDev"
+                                ],
+    "BackwardF1FrontierDev":  [
+                                  "BackwardF4ActualDev"
+                              ],
+    "ExactGlobalDev":  [
+                           "BackwardF1FinishCutsDev",
+                           "BackwardF1FrontierDev"
+                       ],
+    "ExactSupportSolutionDev":  [
+                                    "ExactGlobalDev"
+                                ],
+    "ExactSupportChallengeDev":  [
+
+                                 ],
+    "ExactSupportNegativeDev":  [
+
+                                ]
+}

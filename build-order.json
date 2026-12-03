@@ -1,0 +1,7 @@
+{
+  "exact-support": [
+    "ExactSupportSolutionDev",
+    "ExactSupportChallengeDev",
+    "ExactSupportNegativeDev"
+  ]
+}

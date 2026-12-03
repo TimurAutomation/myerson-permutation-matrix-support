@@ -1,0 +1,36 @@
+version: "v0.4"
+project:
+  name: "Sharp permutation-matrix support of semi-magic matrices over the field of three elements"
+  description: "Exact worst-case distinct nonzero permutation support ceil(4n/3) for every n >= 6 over F_3."
+  authors: ["Timur Bakhodirkhodzhaev (AI-assisted formalization)"]
+  responsible_maintainers: ["Timur Bakhodirkhodzhaev"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B20", "15B33", "15B36"]
+sources:
+  - title: "Open problems which might benefit from computational experiments"
+    authors: ["Gerry Myerson"]
+    id: "https://mathoverflow.net/a/499014"
+    type: "web post"
+    relationship: "independently-proves"
+    note: "Third question answered and sharpened; priority not asserted."
+status:
+  scope: "Unconditional exact field-support theorem n>=6."
+  sorry_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2"]
+      tool_setup: "AI-assisted mathematical reasoning and Lean/mathlib formalization."
+  spend_usd: "not tracked"
+  notes: "Substantial GPT-6.2 assistance in mathematical development and formalization; human project direction and release maintenance."
+review:
+  status: "agent-reviewed"
+  notes: "Lean and independent proof checkers accepted the exact statement; see VERIFICATION.md."
+alignment:
+  theorem: "Myerson.exact_support"
+  file: "ExactSupportSolutionDev.lean"
+  statement: "ExactSupportChallengeDev.lean"
+  article: "article.pdf"

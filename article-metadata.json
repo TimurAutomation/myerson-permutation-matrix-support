@@ -1,0 +1,54 @@
+{
+  "title": "Sharp permutation-matrix support of semi-magic matrices over the field of three elements",
+  "subtitle": "Myerson's permutation matrix problem",
+  "description": "Exact worst-case distinct nonzero permutation matrix support beta(n,3) = ceil(4n/3) for all integers n >= 6.",
+  "abstract": "For every n >= 6, the maximum, over semi-magic n-by-n matrices over F_3, of the minimum number of distinct permutation matrices with nonzero coefficients needed to represent the matrix is exactly ceil(4n/3). Explicit extremal constructions prove sharpness. Signed lifts, bipartite factors and cut constructions yield the universal bound. The complete Lean formalization supplies the long cut arguments not fully expanded in the paper.",
+  "keywords": [
+    "semi-magic matrices",
+    "permutation matrix decomposition",
+    "finite fields",
+    "F3",
+    "modulo 3",
+    "sparse linear combinations",
+    "Myerson's problem",
+    "beta(n,3)",
+    "ceil(4n/3)"
+  ],
+  "msc2020": [
+    "05B20",
+    "15B33",
+    "15B36"
+  ],
+  "language": "en",
+  "article_date": "2026-12-03",
+  "publication_status": "preprint",
+  "version": "1.0.0",
+  "arxiv_category": "math.CO",
+  "author_orcid": [
+    "0009-0009-0068-8582"
+  ],
+  "citation_status": "versioned manuscript; DOI not yet assigned",
+  "original_upper_theorem": "M10.myerson_upper",
+  "proof_style": "mathematical exposition with complete formal proof for lengthy cut constructions",
+  "authors": [
+    {
+      "name": "Timur Bakhodirkhodzhaev",
+      "given_name": "Timur",
+      "family_name": "Bakhodirkhodzhaev",
+      "orcid": "https://orcid.org/0009-0009-0068-8582"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "doi": null,
+  "repository": "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
+  "version_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/tree/v1.0.0",
+  "article_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/v1.0.0/article.pdf",
+  "original_question": "https://mathoverflow.net/a/499014",
+  "theorem": "Myerson.exact_support",
+  "statement": "ExactSupportChallengeDev.lean",
+  "proof": "ExactSupportSolutionDev.lean",
+  "article": "article.pdf",
+  "source": "article.tex",
+  "ai_assistance": "GPT-6.2; substantive mathematical development and formalization",
+  "source_license": "Apache-2.0"
+}
