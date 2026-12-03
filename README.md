@@ -14,6 +14,12 @@ Leep and Myerson introduced β(n,q) and established β(n,q) ≤ (q−1)n and β(
 
 The article gives classical arguments for the lower bound and several upper-bound branches. Two lengthy cut-construction branches are presented through explicit reductions to machine-checked statements, not represented as fully printed classical proofs.
 
+## Extremal constructions
+
+![Three sharp matrices over F3: orders 6, 7, 8, common sums 0, 1, 2, exact supports 8, 10, 11](assets/extremal-matrices.svg)
+
+These are the three lower-bound families at their first orders, as illustrated in Figure 2 of the [versioned article](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.1/article.pdf). The universal upper bound and lower-bound proof establish the exact support values; the pictured cases alone do not prove the theorem.
+
 ## Reproduction
 
 Use Lean 4.36.0 and mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842. With Lean installed through elan, in this directory:
@@ -35,6 +41,10 @@ Resume an interrupted run with the same arguments and `--resume`. Verify that th
 
 The original problem is due to Gerry Myerson. Mathematical development and Lean formalization were carried out with substantial assistance from GPT-6.2. Manuscript author and repository maintainer: [Timur Bakhodirkhodzhaev](https://orcid.org/0009-0009-0068-8582). Version 1.0.1, dated 3 December 2026; editorial revision of [v1.0.0](https://github.com/TimurAutomation/myerson-permutation-matrix-support/tree/v1.0.0). Three scientific figures explain the rounding network, extremal constructions and complete case coverage. The mathematical theorem and formal proof are unchanged. Cite the manuscript using [BibTeX](CITATION.bib) or [Citation File Format](CITATION.cff). The article is a preprint; the complete formal proof is available for independent examination.
 
+## Stable citation and related work
+
+[Version 1.0.1 release](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.1) · [Versioned PDF](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.1/article.pdf) · [Pinned BibTeX](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/9d451a6db26de444766d9028a0406528c2e67970/CITATION.bib) · [Research portfolio](https://github.com/TimurAutomation/mathematical-proofs). DOI not yet assigned; cite the versioned paper URL in the meantime.
+
 ## Licensing
 
-The formal proof and supporting code are under [Apache-2.0](LICENSE); the article (article.tex and article.pdf) is under [CC BY 4.0](LICENSE-ARTICLE.txt). External dependencies retain their own licenses.
+The formal proof and supporting code are under [Apache-2.0](LICENSE); the article (article.tex and article.pdf) and original scientific figure in assets/ are under [CC BY 4.0](LICENSE-ARTICLE.txt). External dependencies retain their own licenses.
