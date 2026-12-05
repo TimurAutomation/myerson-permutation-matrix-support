@@ -8,9 +8,10 @@ For an n×n matrix over the field of three elements (F₃, or arithmetic modulo 
 
 Leep and Myerson introduced β(n,q) and established β(n,q) ≤ (q−1)n and β(4,3)=6 in [Marriage, Magic, and Solitaire](https://doi.org/10.2307/2589146), §9. See the article for the precise literature comparison and limitations.
 
-- [Read the latest released article (PDF)](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/latest/download/article.pdf)
-- [Exact theorem statement](ExactSupportChallengeDev.lean) · [Complete proof](ExactSupportSolutionDev.lean)
-- [Verification and scope](VERIFICATION.md) · [Bibliographic metadata](article-metadata.json)
+- **Integrated manuscript v1.0.3 (article and three mathematical appendices, 59 pages):** [PDF](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.pdf) · [TeX source](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.tex) · [versioned manuscript repository](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/tree/373d77502a6570043228590c2f01b87619e82f15).
+- **Canonical proof and code release v1.0.2:** [article PDF](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.2/article.pdf) · [source archive](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.2/myerson-permutation-matrix-support-v1.0.2-final.zip) · [release and citation files](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.2).
+- **Exact formal proof (unchanged):** [theorem statement](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportChallengeDev.lean) · [complete Lean proof](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean) · [verification and scope](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/VERIFICATION.md).
+- [Bibliographic metadata for v1.0.2](article-metadata.json). The integrated manuscript is a presentation of the same mathematical work, not a second result or a new proof release.
 
 The article gives classical arguments for the lower bound and several upper-bound branches. It includes a worked rounding example, a fixed-profile circulation criterion and a block diagram of the nested cut geometry. Two lengthy cut-construction branches are presented through explicit reductions to machine-checked statements, not represented as fully printed classical proofs.
 
