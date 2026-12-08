@@ -1,49 +1,36 @@
 # Sharp permutation-matrix support of semi-magic matrices over the field of three elements
 
-## Myerson's permutation matrix problem
+For every integer n ≥ 6, the maximum, over semi-magic matrices of order n over F₃, of the minimum number of distinct permutation matrices with nonzero coefficients needed to represent the matrix equals ceil(4n/3). This answers and sharpens [Myerson's question](https://mathoverflow.net/a/499014). His bound ceil(3n/2) holds for every positive order; the sharp formula is asserted only for n ≥ 6.
 
-For an n×n matrix over the field of three elements (F₃, or arithmetic modulo 3), suppose every row and column has the same sum. Let β(A) be the minimum number of **distinct permutation matrices with nonzero field coefficients** in a linear combination equal to A, and let β(n,3) be the maximum of β(A) over such matrices.
+## Read the mathematics
 
-**Theorem.** For every integer n ≥ 6, β(n,3) = ceil(4n/3). The upper bound holds for every semi-magic matrix; an explicit lower-bound construction shows it cannot be improved. This answers and sharpens [Gerry Myerson's question of 11 August 2025](https://mathoverflow.net/a/499014), which asks for the bound ceil(3n/2). The latter holds in every positive order; the sharp formula is asserted only for n ≥ 6.
+- [Article](Article.en.pdf) — 11 pages, including the main theorem, extremal constructions, common proof tools and proof outlines.
+- [Mathematical supplement](Supplement.en.pdf) — 48 pages, completing the detailed classical arguments. Both documents are parts of one scientific work.
+- [TeX article](article.tex) and [TeX supplement](supplement.tex).
+- [Arithmetic checker](verify-small-cuts.py): from this directory run `python3 verify-small-cuts.py` (or pass the TeX path explicitly) to verify the displayed bounded arithmetic table. This is not a test of the universal theorem.
 
-Leep and Myerson introduced β(n,q) and established β(n,q) ≤ (q−1)n and β(4,3)=6 in [Marriage, Magic, and Solitaire](https://doi.org/10.2307/2589146), §9. See the article for the precise literature comparison and limitations.
+The article links directly to the supplement, which has its own proof roadmap and numbered sections. Keep the two PDFs together to follow relative PDF links; readers that block local file links can use the printed section letters and filenames.
 
-- **Integrated manuscript v1.0.3 (article and three mathematical appendices, 59 pages):** [PDF](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.pdf) · [TeX source](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.tex) · [versioned manuscript repository](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/tree/373d77502a6570043228590c2f01b87619e82f15).
-- **Canonical proof and code release v1.0.2:** [article PDF](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.2/article.pdf) · [source archive](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.2/myerson-permutation-matrix-support-v1.0.2-final.zip) · [release and citation files](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.2).
-- **Exact formal proof (unchanged):** [theorem statement](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportChallengeDev.lean) · [complete Lean proof](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean) · [verification and scope](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/VERIFICATION.md).
-- [Bibliographic metadata for v1.0.2](article-metadata.json). The integrated manuscript is a presentation of the same mathematical work, not a second result or a new proof release.
+## Build the PDFs
 
-The article gives classical arguments for the lower bound and several upper-bound branches. It includes a worked rounding example, a fixed-profile circulation criterion and a block diagram of the nested cut geometry. Two lengthy cut-construction branches are presented through explicit reductions to machine-checked statements, not represented as fully printed classical proofs.
+Use Tectonic (XeTeX) with the standard LaTeX packages amsmath, amssymb, amsthm, geometry and hyperref. From the source directory run `tectonic --untrusted article.tex` and `tectonic --untrusted supplement.tex`, then rename the generated `article.pdf` and `supplement.pdf` to `Article.en.pdf` and `Supplement.en.pdf`. From `translations/` compile `article.ru.tex` and `supplement.ru.tex` and rename the outputs to `Article.ru.pdf` and `Supplement.ru.pdf`. Keep each article and its matching supplement in the same directory; the compiled cross-document links use these exact names. The sources use Georgia for text and Consolas for monospaced text (where used), with the standard LaTeX mathematics fonts; these fonts must be installed on the host. The local cached Tectonic build has been tested; another operating system or font substitute has not been validated. Fonts are not distributed. PDF compilation is separate from Lean proof replay.
 
-## Extremal constructions
+## Languages
 
-![Three sharp matrices over F3: orders 6, 7, 8, common sums 0, 1, 2, exact supports 8, 10, 11](assets/extremal-matrices.svg)
+Full Russian translation: [article](translations/Article.ru.pdf) (13 pages), [mathematical supplement](translations/Supplement.ru.pdf) (55 pages), and [TeX sources](translations/article.ru.tex) / [supplement source](translations/supplement.ru.tex). The English text remains the canonical manuscript. All six statement readers include the abstract and all twelve statements: [English](translations/README.en.md), [Русский](translations/README.ru.md), [日本語](translations/README.ja.md), [Español](translations/README.es.md), [简体中文](translations/README.zh-Hans.md), [繁體中文](translations/README.zh-Hant.md). Japanese, Spanish and the two Chinese variants are statement readers, not full paper translations.
 
-These are the three lower-bound families at their first orders, as illustrated in the article. The universal upper bound and lower-bound proof establish the exact support values; the pictured cases alone do not prove the theorem.
+## Verify the formal proof
 
-## Reproduction
+See [verification](VERIFICATION.md) for the exact accepted source, versions, axiom checks, Comparator and independent kernel results. The entry point to the complete formal proof is [ExactSupportSolutionDev.lean](ExactSupportSolutionDev.lean); its immutable published source is [here](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean#L6). No reader runtime is required. In the statement readers, the immutable GitHub source links identify the same Lean filenames and line numbers included in this archive; open the corresponding local file to read the declarations offline.
 
-Use Lean 4.36.0 and mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842. With Lean installed through elan, in this directory:
+This edition (1.0.3, manuscript revised 8 December 2026) includes the mathematical article and supplement in English and Russian. The accepted formal proof uses the immutable v1.0.2 proof snapshot.
 
-```sh
-lake exe cache get
-lake build ExactSupportSolutionDev
-```
+## Citation
 
-For the checkpointed source-only replay with an exact mathlib checkout and the Comparator/leanexport toolchain already installed, use:
+[Scholarly article page](https://timurautomation.github.io/mathematical-proofs/myerson/) · [Manuscript release v1.0.3](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3).
 
-```sh
-python3 replay.py /path/to/mathlib exact-support --out /path/to/new-build --verify
-```
+Use [CITATION.cff](CITATION.cff) or [CITATION.bib](CITATION.bib). [Article metadata](publication/article-metadata.json) and [software metadata](codemeta.json) are also available. Cite manuscript version 1.0.3 and the unchanged public proof snapshot separately when reproducing it. Manuscript DOI: [10.5281/zenodo.24794302](https://doi.org/10.5281/zenodo.24794302).
 
-Resume an interrupted run with the same arguments and `--resume`. Verify that the exports match the hashes in VERIFICATION.md. No precompiled proof objects are included. The challenge and deliberately false negative control contain statement placeholders and are not dependencies of the accepted solution.
+## Attribution and licenses
 
-## Attribution and citation
-
-The original problem is due to Gerry Myerson. This work was carried out with substantial assistance from GPT-6.2. Manuscript author and repository maintainer: [Timur Bakhodirkhodzhaev](https://orcid.org/0009-0009-0068-8582).
-
-For scientific citation, use the bibliographic metadata of the corresponding manuscript version. All released versions are preserved in the [release archive](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases). See the [research portfolio](https://github.com/TimurAutomation/mathematical-proofs) for related work.
-
-## Licensing
-
-The formal proof and supporting code are under [Apache-2.0](LICENSE); the article (article.tex and article.pdf) and original scientific figure in assets/ are under [CC BY 4.0](LICENSE-ARTICLE.txt). External dependencies retain their own licenses.
+Original problem: Gerry Myerson. Manuscript author and repository maintainer: [Timur Bakhodirkhodzhaev](https://orcid.org/0009-0009-0068-8582). This work was carried out with substantial assistance from GPT-6.2. The proof and supporting code are under [Apache-2.0](LICENSE); the article and supplement, including their scientific figures, are under [CC BY 4.0](LICENSE-ARTICLE.txt). External dependencies retain their own licenses; see [LICENSING.md](LICENSING.md).
