@@ -1,26 +1,18 @@
-# Reproducing the accepted formal theorem
+## Normalized proof — 11 December 2026
 
-The target is `Myerson.exact_support` in [ExactSupportSolutionDev.lean](ExactSupportSolutionDev.lean). It gives both the universal upper bound and the existential attaining lower bound over `ZMod 3`, with distinct permutations and nonzero coefficients. The independently stated [challenge](ExactSupportChallengeDev.lean) and [negative control](ExactSupportNegativeDev.lean) contain deliberate statement placeholders, not proof dependencies. Do not build these as the solution.
+Version 4 (12 December 2026). Concept DOI: [10.5281/zenodo.24794301](https://doi.org/10.5281/zenodo.24794301); previous published version: [10.5281/zenodo.24794302](https://doi.org/10.5281/zenodo.24794302). DOI: [10.5281/zenodo.25085193](https://doi.org/10.5281/zenodo.25085193). No mathematical statement changed.
 
-Lean 4.36.0; mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. With elan and Lake installed, run in this directory:
+FULL_VERIFICATION_PASS: 142/142 locked Lean sources; 1 configured formal target(s); three Comparator outcomes (positive accepted, wrong statement and admitted proof rejected). The existing stock and NanoDa acceptance is reused without a new replay. The challenge/control holes are intentional and are not dependencies of the proved entry point.
 
-```sh
-lake exe cache get
-lake build ExactSupportSolutionDev
-```
+- Proof: [ExactSupportSolution.lean](ExactSupportSolution.lean)
+- Independent specification: [ExactSupportChallenge.lean](ExactSupportChallenge.lean)
+- Configuration: [verification/comparator-exact-support.json](verification/comparator-exact-support.json)
+- [Exact source lock](source-lock.json)
+- [Verification receipt and export manifest](verification-summary.json)
+- Companion archive: Myerson-Proof-Exports-v4.zip (SHA-256 28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5).
 
-The solution includes `#print axioms Myerson.exact_support`. The accepted axiom set is `propext`, `Classical.choice`, `Quot.sound`.
+Publication metadata updated for version 4; the exact accepted Lean source lock and Comparator configurations remain unchanged. Historical independent-kernel and dependency-graph results are not newly claimed for this packet.
 
-For the existing checkpointed source-only replay, use Linux/WSL with Python 3.11 or newer, the exact mathlib checkout, Lean and the Comparator/leanexport toolchain installed. The immutable verification record linked below gives the accepted toolchain evidence. A new-machine setup of the additional kernels has not been tested for this revision. The replay verifies the lock, imports, mathlib revision and Lean version before compilation. In a separate build directory:
+## Reproduction
 
-```sh
-python3 replay.py /path/to/mathlib exact-support --out /path/to/new-build --verify
-```
-
-Resume only that same checkpoint by appending `--resume`. The Comparator configurations are in [verification/](verification/). Reproduction results: on 1 December 2026 the stock Lean kernel, Comparator and NanoDa accepted the exact theorem; the stronger false statement was rejected. On 2 December the source-only replay completed all 141 modules, and both accepted exports were byte-identical to their originals. Con-Leche, Con-Ron and Lean4Lean each returned exit code zero on that solution export. The 139-module solution closure is unchanged. The two other modules are statement controls. No new kernel run is claimed for this manuscript revision.
-
-The separate companion attachment (not nested inside this source ZIP) `Myerson-Proof-Exports.zip` contains the exact challenge and solution exports; its SHA-256 and the member hashes are in [verification-summary.json](verification-summary.json). Verify those hashes before using the exported proof. The full accepted evidence is also described in the [immutable published verification record](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/VERIFICATION.md).
-
-The selected [article](Article.en.pdf) and [supplement](Supplement.en.pdf) are distinct from the accepted Lean theorem. Their exact identities are in verification-summary.json. The classical exposition has been reviewed on the author side and built locally; this is not an independent referee report. The finite arithmetic table in the supplement is checked separately by `python3 verify-small-cuts.py supplement.tex`.
-
-No native reader, graph renderer or precompiled proof object is needed for either the manuscript or the source replay.
+Use the pinned Lean and Mathlib environment and the positive Comparator configuration above. The separate export archive contains the exact accepted exports, both negative controls and their index. No new replay is asserted here. For the historical proof snapshot see https://github.com/TimurAutomation/myerson-permutation-matrix-support/tree/b1d1a4f1acd0dc540c913b27926575a30f75965c.

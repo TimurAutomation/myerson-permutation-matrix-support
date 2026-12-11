@@ -1,36 +1,56 @@
-version: "v0.4"
+version: v0.4
 project:
-  name: "Sharp permutation-matrix support of semi-magic matrices over the field of three elements"
-  description: "Exact worst-case distinct nonzero permutation support ceil(4n/3) for every n >= 6 over F_3."
-  authors: ["Timur Bakhodirkhodzhaev (AI-assisted formalization)"]
-  responsible_maintainers: ["Timur Bakhodirkhodzhaev"]
-  license: "Apache-2.0"
-classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05B20", "15B33", "15B36"]
+  name: Sharp permutation-matrix support of semi-magic matrices over the field of
+    three elements
+  description: Let beta(A) be the minimum number of distinct permutation matrices
+    with nonzero coefficients needed to represent a semi-magic matrix A over the field
+    of three elements F_3; all row and column sums of A have a common value. We prove
+    that the maximum beta(n,3) of beta(A) over matrices of order n equals ceil(4n/3)
+    for every n >= 6. Explicit extremal matrices give the lower bound. For the upper
+    bound we turn signed permutation lists into integer lifts, then into bipartite
+    factors with integral capacities. Category-preserving rounding treats the elementary
+    cases; in the other cases a deficient cut constrains the repeated rows and guides
+    an alternative signed construction. The cut-admission arguments for both remaining
+    order classes are developed in classical form, including explicit bounded arithmetic
+    certificates for the exceptional small subsets. The accompanying Lean formalization
+    establishes the same exact field theorem using its verified construction; the
+    printed argument uses explicit classical cut inequalities. We also obtain Myerson's
+    bound beta(A) <= ceil(3n/2) in every positive order.
+  authors: &id001
+  - Timur Bakhodirkhodzhaev
+  responsible_maintainers:
+  - Timur Bakhodirkhodzhaev
+  license: Apache-2.0
 sources:
-  - title: "Open problems which might benefit from computational experiments"
-    authors: ["Gerry Myerson"]
-    id: "https://mathoverflow.net/a/499014"
-    type: "web post"
-    relationship: "independently-proves"
-    note: "Third question answered and sharpened; priority not asserted."
-status:
-  scope: "Unconditional exact field-support theorem n>=6."
-  sorry_count: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
+- title: Sharp permutation-matrix support of semi-magic matrices over the field of
+    three elements
+  authors: *id001
+  type: article
+  relationship: formalizes
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05B20
+  - 15B33
+  - 15B36
 automation:
   methods:
-    - method: "agent"
-      models: ["GPT-6.2"]
-      tool_setup: "AI-assisted mathematical reasoning and Lean/mathlib formalization."
-  spend_usd: "not tracked"
-  notes: "Substantial GPT-6.2 assistance in mathematical development and formalization; human project direction and release maintenance."
+  - method: agent
+    models:
+    - GPT-6.2
+    framework: ChatGPT
 review:
-  status: "agent-reviewed"
-  notes: "Lean and independent proof checkers accepted the exact statement; see VERIFICATION.md."
-alignment:
-  theorem: "Myerson.exact_support"
-  file: "ExactSupportSolutionDev.lean"
-  statement: "ExactSupportChallengeDev.lean"
-  article: "article.pdf"
+  status: agent-reviewed
+  notes: Agent-reviewed; exact normalized proof accepted 11 December 2026. No human
+    peer review is asserted.
+status:
+  scope: 142 locked Lean modules accepted; 1 configured formal targets; positive Comparator
+    accepted, wrong statement and admitted proof rejected. Version 4; no external
+    registry acceptance.
+  main_results:
+  - declaration: Myerson.exact_support
+    file: ExactSupportSolution.lean
+    comparator_config: verification/comparator-exact-support.json
+fidelity:
+  divergences: No new mathematical claims are introduced by metadata projection.

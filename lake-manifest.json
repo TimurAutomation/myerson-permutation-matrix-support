@@ -111,7 +111,7 @@
       "configFile": "lakefile.lean"
     }
   ],
-  "name": "myerson_support",
+  "name": "myersonSupport",
   "lakeDir": ".lake",
   "fixedToolchain": true
 }

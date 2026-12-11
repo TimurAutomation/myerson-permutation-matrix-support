@@ -19,17 +19,24 @@ Use Tectonic (XeTeX) with the standard LaTeX packages amsmath, amssymb, amsthm, 
 
 Full Russian translation: [article](translations/Article.ru.pdf) (13 pages), [mathematical supplement](translations/Supplement.ru.pdf) (55 pages), and [TeX sources](translations/article.ru.tex) / [supplement source](translations/supplement.ru.tex). The English text remains the canonical manuscript. All six statement readers include the abstract and all twelve statements: [English](translations/README.en.md), [Русский](translations/README.ru.md), [日本語](translations/README.ja.md), [Español](translations/README.es.md), [简体中文](translations/README.zh-Hans.md), [繁體中文](translations/README.zh-Hant.md). Japanese, Spanish and the two Chinese variants are statement readers, not full paper translations.
 
-## Verify the formal proof
+## Normalized proof — 11 December 2026
 
-See [verification](VERIFICATION.md) for the exact accepted source, versions, axiom checks, Comparator and independent kernel results. The entry point to the complete formal proof is [ExactSupportSolutionDev.lean](ExactSupportSolutionDev.lean); its immutable published source is [here](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean#L6). No reader runtime is required. In the statement readers, the immutable GitHub source links identify the same Lean filenames and line numbers included in this archive; open the corresponding local file to read the declarations offline.
+Version 4 (12 December 2026). Concept DOI: [10.5281/zenodo.24794301](https://doi.org/10.5281/zenodo.24794301); previous published version: [10.5281/zenodo.24794302](https://doi.org/10.5281/zenodo.24794302). DOI: [10.5281/zenodo.25085193](https://doi.org/10.5281/zenodo.25085193). No mathematical statement changed.
 
-This edition (1.0.3, manuscript revised 8 December 2026) includes the mathematical article and supplement in English and Russian. The accepted formal proof uses the immutable v1.0.2 proof snapshot.
+FULL_VERIFICATION_PASS: 142/142 locked Lean sources; 1 configured formal target(s); three Comparator outcomes (positive accepted, wrong statement and admitted proof rejected). The existing stock and NanoDa acceptance is reused without a new replay. The challenge/control holes are intentional and are not dependencies of the proved entry point.
+
+- Proof: [ExactSupportSolution.lean](ExactSupportSolution.lean)
+- Independent specification: [ExactSupportChallenge.lean](ExactSupportChallenge.lean)
+- Configuration: [verification/comparator-exact-support.json](verification/comparator-exact-support.json)
+- [Exact source lock](source-lock.json)
+- [Verification receipt and export manifest](verification-summary.json)
+- Companion archive: Myerson-Proof-Exports-v4.zip (SHA-256 28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5).
+
+Publication metadata updated for version 4; the exact accepted Lean source lock and Comparator configurations remain unchanged. Historical independent-kernel and dependency-graph results are not newly claimed for this packet.
 
 ## Citation
 
-[Scholarly article page](https://timurautomation.github.io/mathematical-proofs/myerson/) · [Manuscript release v1.0.3](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3).
-
-Use [CITATION.cff](CITATION.cff) or [CITATION.bib](CITATION.bib). [Article metadata](publication/article-metadata.json) and [software metadata](codemeta.json) are also available. Cite manuscript version 1.0.3 and the unchanged public proof snapshot separately when reproducing it. Manuscript DOI: [10.5281/zenodo.24794302](https://doi.org/10.5281/zenodo.24794302).
+Cite version 4 using CITATION.cff or CITATION.bib; DOI: [10.5281/zenodo.25085193](https://doi.org/10.5281/zenodo.25085193). The normalized proof is identified separately by its exact source lock and verification receipt.
 
 ## Attribution and licenses
 

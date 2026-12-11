@@ -1,6 +1,6 @@
 # 3元体上の半魔方陣型行列の置換行列分解における支持数の鋭い評価
 
-論文 DOI: [10.5281/zenodo.24794302](https://doi.org/10.5281/zenodo.24794302).
+第4版 · 2026年12月12日 · DOI: [10.5281/zenodo.25085193](https://doi.org/10.5281/zenodo.25085193).
 
 英語論文の題名・概要・すべての数学的命題の訳であり、独立した論文ではない。
 
@@ -41,7 +41,7 @@ $$
 M(n)=\beta(n,3)=\left\lceil \frac{4n}{3}\right\rceil.
 $$
 
-[`Myerson.exact_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean#L6) — Comparator による独立検証の対象となった正確な定理（受理済み証明エクスポート）。
+[`Myerson.exact_support`](../ExactSupportSolution.lean#L7) — Comparator による独立検証の対象となった正確な定理（受理済み証明エクスポート）。
 
 ### 2. 補題 — 符号付き表現
 
@@ -49,7 +49,7 @@ $$
 
 非負整数 $P,Q$ に対して、ちょうど $P$ 個の正の置換行列の出現と $Q$ 個の負の置換行列の出現による表現が存在するための必要十分条件は、非負整数行列 $p,q$ が存在し、それぞれのすべての行和・列和が一定の整数 $P,Q$ であり、かつ $p-q\equiv A\pmod3$ を満たすことである。符号付きリストの最小の長さは $\beta(A)$ に等しい。
 
-[`signed_lift_iff`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L548) · [`signed_to_field_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L1876) — 整数リフトと符号付きリストから体上の台への変換（逆変換は本文）。
+[`signed_lift_iff`](../LowerBase22.lean#L549) · [`signed_to_field_support`](../LowerBase22.lean#L1877) — 整数リフトと符号付きリストから体上の台への変換（逆変換は本文）。
 
 ### 3. 補題 — カテゴリー別の丸め
 
@@ -57,7 +57,7 @@ $$
 
 $x_{ij}\in[0,1]$ が有理数であり、その行和と列和が整数で、各セルが有限個のカテゴリーのいずれかに属すると仮定する。同じ行和・列和を持つ二値行列 $X$ が存在し、各行・各列における各カテゴリーの小計は対応する分数の小計の床関数値または天井関数値である。$x_{ij}=0$ または $1$ のセルはその値を保つ。
 
-[`category_round`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L852) — 受理済み解答エクスポートに含まれる宣言；必ずしも独立した検証対象ではない
+[`category_round`](../LowerBase22.lean#L853) — 受理済み解答エクスポートに含まれる宣言；必ずしも独立した検証対象ではない
 
 ### 4. 補題 — 共通和が零の場合
 
@@ -65,7 +65,7 @@ $x_{ij}\in[0,1]$ が有理数であり、その行和と列和が整数で、各
 
 共通和が零ならば $\beta(A)\le2\left\lceil 2n/3\right\rceil$ が成り立つ。
 
-[`zero_lift`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L440) — 受理済み解答エクスポートに含まれる宣言；必ずしも独立した検証対象ではない
+[`zero_lift`](../ModOne.lean#L441) — 受理済み解答エクスポートに含まれる宣言；必ずしも独立した検証対象ではない
 
 ### 5. 補題 — 厳密な修復プロファイル
 
@@ -79,7 +79,7 @@ d_\ell=t_\ell+V_\ell-U_\ell,\qquad
  y_\ell\le P-t_\ell-2U_\ell-V_\ell .\tag{1}
 $$
 
-[`exact_profile_iff_signed`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L2106) — 関連するソースのみ；受理済み解答エクスポートの宣言ではない
+[`exact_profile_iff_signed`](../LowerBase22.lean#L2107) — 関連するソースのみ；受理済み解答エクスポートの宣言ではない
 
 ### 6. 補題 — 反復行の補完
 
@@ -95,7 +95,7 @@ $$
 
 （$t_R$ は反復行に共通の目標値）ならば、指定された予算で符号付き表現が存在する。
 
-[`complete_scaled`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/UniformCompletionDev.lean#L112) — 共通和が1の場合のスケール付き補完；本文は一般の有理数版。
+[`complete_scaled`](../UniformCompletion.lean#L113) — 共通和が1の場合のスケール付き補完；本文は一般の有理数版。
 
 ### 7. 命題 — 鋭い下界の達成例
 
@@ -103,7 +103,7 @@ $$
 
 すべての $n\ge6$ に対して $\beta(A)\ge\left\lceil 4n/3\right\rceil$ を満たす半魔方陣型行列が存在する。
 
-[`field_lower`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L7546) · [`lower_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L768) — 体上の下界と符号付きリストの例。
+[`field_lower`](../LowerBase22.lean#L7547) · [`lower_all`](../LowerBase22.lean#L769) — 体上の下界と符号付きリストの例。
 
 ### 8. 補題 — 二つのマッチング
 
@@ -111,7 +111,7 @@ $$
 
 $n\ge4$ で共通和が一であるとする。置換 $\sigma,\tau$ が存在し、整数行列としての $W=P_\sigma+P_\tau$ は剰余が二のセルで $W_{ij}\le1$ を満たす。零セルで $W_{ij}>0$ ならば、その行にも列にも別の零セルが存在する。
 
-[`allowed_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L7116) · [`second_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L47) — 第1および第2のマッチング。
+[`allowed_matching`](../LowerBase22.lean#L7117) · [`second_matching`](../ModOne.lean#L48) — 第1および第2のマッチング。
 
 ### 9. 命題 — 剰余類一の上界
 
@@ -119,7 +119,7 @@ $n\ge4$ で共通和が一であるとする。置換 $\sigma,\tau$ が存在し
 
 $n=3m+1$ かつ $m\ge2$ ならば、すべての半魔方陣型行列 $A$ は $\beta(A)\le4m+2$ を満たす。
 
-[`modOne_within`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L467) · [`sharp_modOne`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L502) — 符号付き上界全体と体上の結果。
+[`modOne_within`](../ModOne.lean#L468) · [`sharp_modOne`](../ModOne.lean#L503) — 符号付き上界全体と体上の結果。
 
 ### 10. 補題 — 次数 3m+2
 
@@ -127,7 +127,7 @@ $n=3m+1$ かつ $m\ge2$ ならば、すべての半魔方陣型行列 $A$ は $\
 
 $m\ge2$ に対し、次数 $3m+2$ のすべての半魔方陣型行列は長さが高々 $4m+3$ の符号付きリストを持つ。
 
-[`sharp_modTwo`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L511) · [`sharp_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/FinalDev.lean#L772) — 体上の上界全体；補題2により符号付きリストに変換。
+[`sharp_modTwo`](../ModOne.lean#L512) · [`sharp_all`](../Final.lean#L773) — 体上の上界全体；補題2により符号付きリストに変換。
 
 ### 11. 補題 — 三の倍数の次数、共通和一
 
@@ -135,7 +135,7 @@ $m\ge2$ に対し、次数 $3m+2$ のすべての半魔方陣型行列は長さ�
 
 $m\ge2$ に対し、共通和が一で次数が $3m$ のすべての行列は長さが高々 $4m$ の符号付き表現を持つ。
 
-[`global_sharp`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean#L61) · [`backward_one_complete`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean#L56) · [`signed_or_directional_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/SmallDirectionalDev.lean#L94) — 全体の結果、後向きの最終場合、初期の帰着；補題2により符号付きリストを得る。
+[`global_sharp`](../ExactGlobal.lean#L62) · [`backward_one_complete`](../ExactGlobal.lean#L57) · [`signed_or_directional_all`](../SmallDirectional.lean#L95) — 全体の結果、後向きの最終場合、初期の帰着；補題2により符号付きリストを得る。
 
 ### 12. 系 — すべての正の次数における Myerson の上界
 
@@ -143,6 +143,6 @@ $m\ge2$ に対し、共通和が一で次数が $3m$ のすべての行列は長
 
 すべての正整数 $n$ と、半魔方陣型行列 $A$（次数 $n$、体 $\mathbb{F}_3$ 上）に対し、$\beta(A)\le\left\lceil 3n/2\right\rceil$ が成り立つ。
 
-[`myerson_upper`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L1921) — 関連するソースのみ；受理済み解答エクスポートの宣言ではない
+[`myerson_upper`](../LowerBase22.lean#L1922) — 関連するソースのみ；受理済み解答エクスポートの宣言ではない
 
 本研究は GPT-6.2 の多大な支援を受けて実施された。

@@ -1,6 +1,6 @@
-name = "myerson_support"
-version = "0.1.0"
-defaultTargets = ["ExactSupportSolutionDev"]
+name = "myersonSupport"
+version = "1.0.0"
+defaultTargets = ["FormalProof"]
 
 [[require]]
 name = "mathlib"
@@ -8,425 +8,153 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
-name = "LowerBase22"
-
-[[lean_lib]]
-name = "GeometryDev"
-
-[[lean_lib]]
-name = "MarkedDev"
-
-[[lean_lib]]
-name = "ResourcesDev"
-
-[[lean_lib]]
-name = "FinalDev"
-
-[[lean_lib]]
-name = "ModOneDev"
-
-[[lean_lib]]
-name = "AReserveDev"
-
-[[lean_lib]]
-name = "UniformCompletionDev"
-
-[[lean_lib]]
-name = "ASingleMarkDev"
-
-[[lean_lib]]
-name = "IntervalFactorDev"
-
-[[lean_lib]]
-name = "IntervalCutsDev"
-
-[[lean_lib]]
-name = "ACutCompletionDev"
-
-[[lean_lib]]
-name = "ANegativeCutsDev"
-
-[[lean_lib]]
-name = "IntervalCombineDev"
-
-[[lean_lib]]
-name = "LaminarScaledDev"
-
-[[lean_lib]]
-name = "ProjectedNetworkDev"
-
-[[lean_lib]]
-name = "RoundedCertificateDev"
-
-[[lean_lib]]
-name = "MandatoryAdmissionFactoredDev"
-
-[[lean_lib]]
-name = "GlobalResidualDev"
-
-[[lean_lib]]
-name = "BoostFlowDev"
-
-[[lean_lib]]
-name = "PositiveFlowDev"
-
-[[lean_lib]]
-name = "ZeroCReserveDev"
-
-[[lean_lib]]
-name = "ZeroCFlowDev"
-
-[[lean_lib]]
-name = "RepairSupplyDev"
-
-[[lean_lib]]
-name = "ZeroCGeometryDev"
-
-[[lean_lib]]
-name = "ZeroCUpperDev"
-
-[[lean_lib]]
-name = "ZeroCLowerDev"
-
-[[lean_lib]]
-name = "DenseGroupsDev"
-
-[[lean_lib]]
-name = "LowerGroupsDev"
-
-[[lean_lib]]
-name = "ZeroCAllDev"
-
-[[lean_lib]]
-name = "GlobalZeroCDev"
-
-[[lean_lib]]
-name = "ZeroCGeneralDev"
-
-[[lean_lib]]
-name = "ZeroCOneGeometryDev"
-
-[[lean_lib]]
-name = "ZeroCOneCutsDev"
-
-[[lean_lib]]
-name = "ZeroCOneFailureDev"
-
-[[lean_lib]]
-name = "ZeroCOneAdmissionDev"
-
-[[lean_lib]]
-name = "ZeroCOneUpperDev"
-
-[[lean_lib]]
-name = "ZeroCOneLowerDev"
-
-[[lean_lib]]
-name = "LowerGroupsGeneralDev"
-
-[[lean_lib]]
-name = "ZeroCOneAllDev"
-
-[[lean_lib]]
-name = "GlobalZeroCAllDev"
-
-[[lean_lib]]
-name = "SurplusCutsDev"
-
-[[lean_lib]]
-name = "SurplusNetworkDev"
-
-[[lean_lib]]
-name = "SurplusReserveDev"
-
-[[lean_lib]]
-name = "SurplusSmallDev"
-
-[[lean_lib]]
-name = "SurplusRecoveryDev"
-
-[[lean_lib]]
-name = "SurplusRowPlanDev"
-
-[[lean_lib]]
-name = "SurplusAdmissionDev"
-
-[[lean_lib]]
-name = "SurplusSlotsDev"
-
-[[lean_lib]]
-name = "SurplusWeightsDev"
-
-[[lean_lib]]
-name = "SurplusPreDataDev"
-
-[[lean_lib]]
-name = "SurplusColumnsDev"
-
-[[lean_lib]]
-name = "SurplusFixedRowsDev"
-
-[[lean_lib]]
-name = "SurplusActualDev"
-
-[[lean_lib]]
-name = "GlobalSurplusDev"
-
-[[lean_lib]]
-name = "SmallDirectionalDev"
-
-[[lean_lib]]
-name = "SmallZeroCDev"
-
-[[lean_lib]]
-name = "NineZeroDev"
-
-[[lean_lib]]
-name = "NineRowsDev"
-
-[[lean_lib]]
-name = "NineLateDev"
-
-[[lean_lib]]
-name = "NoSurplusPlanDev"
-
-[[lean_lib]]
-name = "NineBackwardDev"
-
-[[lean_lib]]
-name = "SmallFrontierDev"
-
-[[lean_lib]]
-name = "ExceptionalCutDev"
-
-[[lean_lib]]
-name = "ExceptionalSumDev"
-
-[[lean_lib]]
-name = "ExceptionalOneDataDev"
-
-[[lean_lib]]
-name = "ExceptionalUniversalDataDev"
-
-[[lean_lib]]
-name = "ExceptionalUniversalBudgetDev"
-
-[[lean_lib]]
-name = "ExceptionalUniversalGeometryDev"
-
-[[lean_lib]]
-name = "GoodColumnsDev"
-
-[[lean_lib]]
-name = "ExceptionalUniversalRouteDev"
-
-[[lean_lib]]
-name = "ExceptionalUniversalExtraDev"
-
-[[lean_lib]]
-name = "ExceptionalUniversalSlotsDev"
-
-[[lean_lib]]
-name = "ExceptionalUniversalFixedDev"
-
-[[lean_lib]]
-name = "ExceptionalUniversalEWeightsDev"
-
-[[lean_lib]]
-name = "UniversalPositiveRecoveryDev"
-
-[[lean_lib]]
-name = "ExceptionalUniversalAssemblyDev"
-
-[[lean_lib]]
-name = "ExceptionalUniversalActualDev"
-
-[[lean_lib]]
-name = "ExceptionalNoSlotGeometryDev"
-
-[[lean_lib]]
-name = "FewMarksRowsDev"
-
-[[lean_lib]]
-name = "SmallTightForwardDev"
-
-[[lean_lib]]
-name = "SmallSixActualDev"
-
-[[lean_lib]]
-name = "SixSharpDev"
-
-[[lean_lib]]
-name = "NineFrontierDev"
-
-[[lean_lib]]
-name = "FewMarksSingletonDev"
-
-[[lean_lib]]
-name = "FewMarksDev"
-
-[[lean_lib]]
-name = "FewMarksFrontierDev"
-
-[[lean_lib]]
-name = "ExceptionalThreeDev"
-
-[[lean_lib]]
-name = "ThreeFrontierDev"
-
-[[lean_lib]]
-name = "ExceptionalActualFrontierDev"
-
-[[lean_lib]]
-name = "ExceptionalExchangePlanDev"
-
-[[lean_lib]]
-name = "ExceptionalExchangeRowsDev"
-
-[[lean_lib]]
-name = "ExceptionalExchangeActualDev"
-
-[[lean_lib]]
-name = "BackwardSingletonActualDev"
-
-[[lean_lib]]
-name = "BackwardRowPlanDev"
-
-[[lean_lib]]
-name = "BackwardActualPlanDev"
-
-[[lean_lib]]
-name = "NoSurplusSlotsDev"
-
-[[lean_lib]]
-name = "BackwardSlotsActualDev"
-
-[[lean_lib]]
-name = "BackwardWeightsDev"
-
-[[lean_lib]]
-name = "BackwardFixedRowsDev"
-
-[[lean_lib]]
-name = "BackwardColumnBudgetDev"
-
-[[lean_lib]]
-name = "BackwardColumnsActualDev"
-
-[[lean_lib]]
-name = "BackwardPositiveDichotomyDev"
-
-[[lean_lib]]
-name = "NoSurplusGeometryDev"
-
-[[lean_lib]]
-name = "NoSurplusReserveDev"
-
-[[lean_lib]]
-name = "BackwardReservesActualDev"
-
-[[lean_lib]]
-name = "BackwardCutTransferDev"
-
-[[lean_lib]]
-name = "BackwardActualCutDev"
-
-[[lean_lib]]
-name = "BackwardSlotCutsDev"
-
-[[lean_lib]]
-name = "NoSurplusRepairDev"
-
-[[lean_lib]]
-name = "BackwardF4DataDev"
-
-[[lean_lib]]
-name = "NoSurplusNegativeCDev"
-
-[[lean_lib]]
-name = "BackwardF4NegativeChoicesDev"
-
-[[lean_lib]]
-name = "BackwardNegativeCActualDev"
-
-[[lean_lib]]
-name = "NoSurplusUpperDev"
-
-[[lean_lib]]
-name = "NoSurplusLowerDev"
-
-[[lean_lib]]
-name = "NoSurplusLowerGroupsDev"
-
-[[lean_lib]]
-name = "BackwardF4NegativeActualDev"
-
-[[lean_lib]]
-name = "BackwardF4ActualDev"
-
-[[lean_lib]]
-name = "BackwardF1ResourcesDev"
-
-[[lean_lib]]
-name = "BackwardF1SmallGlobalDev"
-
-[[lean_lib]]
-name = "MandatoryCasesDev"
-
-[[lean_lib]]
-name = "MandatoryAllSmallDev"
-
-[[lean_lib]]
-name = "BackwardF1MandatoryDev"
-
-[[lean_lib]]
-name = "BackwardF1MandatoryActualDev"
-
-[[lean_lib]]
-name = "BackwardF1GeometryDev"
-
-[[lean_lib]]
-name = "BackwardF1RepairRowsDev"
-
-[[lean_lib]]
-name = "BackwardF1TrimDev"
-
-[[lean_lib]]
-name = "BackwardF1NegativeCDev"
-
-[[lean_lib]]
-name = "DenseGroupsWeightedDev"
-
-[[lean_lib]]
-name = "BackwardF1UpperDev"
-
-[[lean_lib]]
-name = "BackwardF1LowerGroupsDev"
-
-[[lean_lib]]
-name = "BackwardF1LowerDev"
-
-[[lean_lib]]
-name = "BackwardF1NegativeActualDev"
-
-[[lean_lib]]
-name = "BackwardF1SingleGlobalDev"
-
-[[lean_lib]]
-name = "BackwardF1FinishCutsDev"
-
-[[lean_lib]]
-name = "BackwardF1FrontierDev"
-
-[[lean_lib]]
-name = "ExactGlobalDev"
-
-[[lean_lib]]
-name = "ExactSupportSolutionDev"
-
-[[lean_lib]]
-name = "ExactSupportChallengeDev"
-
-[[lean_lib]]
-name = "ExactSupportNegativeDev"
-
+name = "FormalProof"
+roots = [
+  "ACutCompletion",
+  "ANegativeCuts",
+  "AReserve",
+  "ASingleMark",
+  "BackwardActualCut",
+  "BackwardActualPlan",
+  "BackwardColumnBudget",
+  "BackwardColumnsActual",
+  "BackwardCutTransfer",
+  "BackwardF1FinishCuts",
+  "BackwardF1Frontier",
+  "BackwardF1Geometry",
+  "BackwardF1Lower",
+  "BackwardF1LowerGroups",
+  "BackwardF1Mandatory",
+  "BackwardF1MandatoryActual",
+  "BackwardF1NegativeActual",
+  "BackwardF1NegativeC",
+  "BackwardF1RepairRows",
+  "BackwardF1Resources",
+  "BackwardF1SingleGlobal",
+  "BackwardF1SmallGlobal",
+  "BackwardF1Trim",
+  "BackwardF1Upper",
+  "BackwardF4Actual",
+  "BackwardF4Data",
+  "BackwardF4NegativeActual",
+  "BackwardF4NegativeChoices",
+  "BackwardFixedRows",
+  "BackwardNegativeCActual",
+  "BackwardPositiveDichotomy",
+  "BackwardReservesActual",
+  "BackwardRowPlan",
+  "BackwardSingletonActual",
+  "BackwardSlotCuts",
+  "BackwardSlotsActual",
+  "BackwardWeights",
+  "BoostFlow",
+  "DenseGroups",
+  "DenseGroupsWeighted",
+  "ExactGlobal",
+  "ExactSupportChallenge",
+  "ExactSupportSolution",
+  "ExceptionalActualFrontier",
+  "ExceptionalCut",
+  "ExceptionalExchangeActual",
+  "ExceptionalExchangePlan",
+  "ExceptionalExchangeRows",
+  "ExceptionalNoSlotGeometry",
+  "ExceptionalOneData",
+  "ExceptionalSum",
+  "ExceptionalThree",
+  "ExceptionalUniversalActual",
+  "ExceptionalUniversalAssembly",
+  "ExceptionalUniversalBudget",
+  "ExceptionalUniversalData",
+  "ExceptionalUniversalEWeights",
+  "ExceptionalUniversalExtra",
+  "ExceptionalUniversalFixed",
+  "ExceptionalUniversalGeometry",
+  "ExceptionalUniversalRoute",
+  "ExceptionalUniversalSlots",
+  "FewMarks",
+  "FewMarksFrontier",
+  "FewMarksRows",
+  "FewMarksSingleton",
+  "Final",
+  "Geometry",
+  "GlobalResidual",
+  "GlobalSurplus",
+  "GlobalZeroC",
+  "GlobalZeroCAll",
+  "GoodColumns",
+  "IntervalCombine",
+  "IntervalCuts",
+  "IntervalFactor",
+  "LaminarScaled",
+  "LowerBase22",
+  "LowerGroups",
+  "LowerGroupsGeneral",
+  "MandatoryAdmissionFactored",
+  "MandatoryAllSmall",
+  "MandatoryCases",
+  "Marked",
+  "ModOne",
+  "NineBackward",
+  "NineFrontier",
+  "NineLate",
+  "NineRows",
+  "NineZero",
+  "NoSurplusGeometry",
+  "NoSurplusLower",
+  "NoSurplusLowerGroups",
+  "NoSurplusNegativeC",
+  "NoSurplusPlan",
+  "NoSurplusRepair",
+  "NoSurplusReserve",
+  "NoSurplusSlots",
+  "NoSurplusUpper",
+  "PositiveFlow",
+  "ProjectedNetwork",
+  "RepairSupply",
+  "Resources",
+  "RoundedCertificate",
+  "SixSharp",
+  "SmallDirectional",
+  "SmallFrontier",
+  "SmallSixActual",
+  "SmallTightForward",
+  "SmallZeroC",
+  "SurplusActual",
+  "SurplusAdmission",
+  "SurplusColumns",
+  "SurplusCuts",
+  "SurplusFixedRows",
+  "SurplusNetwork",
+  "SurplusPreData",
+  "SurplusRecovery",
+  "SurplusReserve",
+  "SurplusRowPlan",
+  "SurplusSlots",
+  "SurplusSmall",
+  "SurplusWeights",
+  "ThreeFrontier",
+  "UniformCompletion",
+  "UniversalPositiveRecovery",
+  "ZeroCAll",
+  "ZeroCFlow",
+  "ZeroCGeneral",
+  "ZeroCGeometry",
+  "ZeroCLower",
+  "ZeroCOneAdmission",
+  "ZeroCOneAll",
+  "ZeroCOneCuts",
+  "ZeroCOneFailure",
+  "ZeroCOneGeometry",
+  "ZeroCOneLower",
+  "ZeroCOneUpper",
+  "ZeroCReserve",
+  "ZeroCUpper",
+]
+
+[[lean_lib]]
+name = "ControlFixtures"
+roots = [
+  "AdmittedSolution",
+  "ExactSupportNegative",
+]

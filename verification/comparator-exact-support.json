@@ -1,6 +1,6 @@
 {
-  "challenge_module": "ExactSupportChallengeDev",
-  "solution_module": "ExactSupportSolutionDev",
+  "challenge_module": "ExactSupportChallenge",
+  "solution_module": "ExactSupportSolution",
   "theorem_names": [
     "Myerson.exact_support"
   ],

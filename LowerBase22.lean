@@ -1,17 +1,18 @@
-import Mathlib.Combinatorics.Hall.Finite
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Order.Ring.Int
-import Lean.Elab.Tactic.Omega
+module
+public import Mathlib.Combinatorics.Hall.Finite
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Order.Ring.Int
+public import Lean.Elab.Tactic.Omega
 
 open Finset BigOperators
-namespace M10
+namespace MyersonSupport
 set_option maxHeartbeats 300000
 
 -- Weighted Hall, for two finite types and equal row/column totals.
@@ -49,16 +50,16 @@ theorem weighted_hall {I J R : Type*} [Fintype I] [Fintype J]
 
 variable {I : Type*} [Fintype I] [DecidableEq I]
 
-def entry (σ : Equiv.Perm I) (i j : I) : ℤ := if σ i = j then 1 else 0
+@[expose] public def entry (σ : Equiv.Perm I) (i j : I) : ℤ := if σ i = j then 1 else 0
 
 theorem entry_nonneg (σ : Equiv.Perm I) (i j : I) : 0 ≤ entry σ i j := by
   unfold entry
   split <;> norm_num
 
-theorem entry_row (σ : Equiv.Perm I) (i : I) : ∑ j, entry σ i j = 1 := by
+public theorem entry_row (σ : Equiv.Perm I) (i : I) : ∑ j, entry σ i j = 1 := by
   simp [entry]
 
-theorem entry_col (σ : Equiv.Perm I) (j : I) : ∑ i, entry σ i j = 1 := by
+public theorem entry_col (σ : Equiv.Perm I) (j : I) : ∑ i, entry σ i j = 1 := by
   have h (i : I) : σ i = j ↔ i = σ.symm j := by
     constructor
     · intro h
@@ -143,9 +144,9 @@ theorem constant_rows_lower
   simp only [sum_const,card_univ,nsmul_eq_mul,sum_add_distrib,← mul_sum,rowsum] at a b
   omega
 
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 -- Round a fractional assignment of one unit per item to integer quotas.
 -- Each item is assigned only to a location with positive fractional weight.
 theorem quota_round {E V : Type*} [Fintype E] [Fintype V] [DecidableEq V]
@@ -204,9 +205,9 @@ theorem quota_round {E V : Type*} [Fintype E] [Fintype V] [DecidableEq V]
         by_cases h : x = v <;> simp [h]
       _ = q v := by simp
 
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 -- Binary rounding of fractional arc values preserving every vertex balance.
 -- Applied to fractional parts of bounded rational flows.
 theorem binary_flow_round {E V : Type*} [Fintype E] [Fintype V] [DecidableEq V]
@@ -287,12 +288,12 @@ theorem binary_flow_round {E V : Type*} [Fintype E] [Fintype V] [DecidableEq V]
     rw [ho,hcast,Int.cast_sub] at hsum
     linarith
 
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 -- An integral lower/upper bracket of width at most one for each arc suffices.
 -- Bounds that are equal to the fractional value are preserved exactly.
-theorem integer_flow_round {E V : Type*} [Fintype E] [Fintype V] [DecidableEq V]
+public theorem integer_flow_round {E V : Type*} [Fintype E] [Fintype V] [DecidableEq V]
     (src dst : E → V) (a : E → ℚ) (l : E → ℤ) (b : V → ℤ)
     (hne : ∀ e, src e ≠ dst e)
     (ha : ∀ e, (l e : ℚ) ≤ a e ∧ a e ≤ (l e : ℚ)+1)
@@ -359,9 +360,9 @@ theorem saturated_term {I : Type*} [Fintype I]
 theorem one_minimal (p q : ℤ) (hp : 0 ≤ p) (hq : 0 ≤ q)
     (h : p+2*q=1) : p=1 ∧ q=0 := by omega
 
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 -- The two-block matrix has residue one within each block, two across blocks.
 -- This obstruction is valid for ANY nonnegative integer signed lift.
 theorem block_lower {I : Type*} [Fintype I] [DecidableEq I]
@@ -424,9 +425,9 @@ theorem block_lower {I : Type*} [Fintype I] [DecidableEq I]
   simp only [sum_sub_distrib,hsum1,sum_const,card_univ,nsmul_eq_mul,hqr] at hqsum
   omega
 
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 theorem integer_transport {I J : Type*} [Fintype I] [Fintype J]
     (r : I → ℕ) (c : J → ℕ) (hs : ∑ i, r i = ∑ j, c j) :
     ∃ C : I → J → ℤ, (∀ i j, 0 ≤ C i j) ∧
@@ -456,7 +457,7 @@ theorem integer_transport {I J : Type*} [Fintype I] [Fintype J]
         by_cases h : k=j <;> simp [h]
       _ = (c j : ℤ) := by simp
 
-theorem padded_lift_decompose {I : Type*} [Fintype I] [DecidableEq I]
+public theorem padded_lift_decompose {I : Type*} [Fintype I] [DecidableEq I]
     (B : I → I → ℤ) (d : ℤ) (P Q : ℕ)
     (hd : (P:ℤ)-(Q:ℤ)=d)
     (hr : ∀ i, ∑ j, B i j = d) (hc : ∀ j, ∑ i, B i j = d)
@@ -512,11 +513,11 @@ theorem padded_lift_decompose {I : Type*} [Fintype I] [DecidableEq I]
   dsimp [A,D]
   linarith [hdiff i j]
 
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 variable {I : Type*} [Fintype I] [DecidableEq I]
-def countEntry (L : List (Equiv.Perm I)) (i j : I) : ℤ :=
+@[expose] public def countEntry (L : List (Equiv.Perm I)) (i j : I) : ℤ :=
   (L.map fun σ => entry σ i j).sum
 
 theorem count_nonneg (L : List (Equiv.Perm I)) (i j : I) :
@@ -586,14 +587,14 @@ theorem five_lower (L R : List (Equiv.Perm (Fin 5)))
   simp [S] at h
   omega
 
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 -- R006: actual matrix-level lower witnesses, not only line arithmetic.
-def SemiMagic3 {I : Type*} [Fintype I] (A : I → I → ℤ) : Prop :=
+@[expose] public def SemiMagic3 {I : Type*} [Fintype I] (A : I → I → ℤ) : Prop :=
   ∃ s : ℤ, (∀ i, (∑ j, A i j)%3=s) ∧ (∀ j, (∑ i, A i j)%3=s)
 
-def Represents3 {I : Type*} [Fintype I] [DecidableEq I]
+@[expose] public def Represents3 {I : Type*} [Fintype I] [DecidableEq I]
     (A : I → I → ℤ) (L R : List (Equiv.Perm I)) : Prop :=
   ∀ i j, (countEntry L i j-countEntry R i j)%3 = A i j%3
 
@@ -785,30 +786,30 @@ theorem lower_all (n : ℕ) (hn : 6≤n) :
     obtain ⟨A,ha,hb⟩ := lower_mod2 (n/3) hq
     exact ⟨A,ha,fun L R hr => by have := hb L R hr; omega⟩
 
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 section Category
 variable {I J K : Type*} [Fintype I] [Fintype J] [Fintype K]
   [DecidableEq I] [DecidableEq J] [DecidableEq K]
-abbrev CV (I J K : Type*) := I ⊕ ((I × K) ⊕ ((J × K) ⊕ J))
-abbrev CE (I J K : Type*) := (I × K) ⊕ ((I × J) ⊕ (J × K))
-def cr (i : I) : CV I J K := .inl i
-def crc (i : I) (k : K) : CV I J K := .inr (.inl (i,k))
-def ccc (j : J) (k : K) : CV I J K := .inr (.inr (.inl (j,k)))
-def cc (j : J) : CV I J K := .inr (.inr (.inr j))
-def cs (c : I → J → K) : CE I J K → CV I J K
+public abbrev CV (I J K : Type*) := I ⊕ ((I × K) ⊕ ((J × K) ⊕ J))
+public abbrev CE (I J K : Type*) := (I × K) ⊕ ((I × J) ⊕ (J × K))
+@[expose] public def cr (i : I) : CV I J K := .inl i
+@[expose] public def crc (i : I) (k : K) : CV I J K := .inr (.inl (i,k))
+@[expose] public def ccc (j : J) (k : K) : CV I J K := .inr (.inr (.inl (j,k)))
+@[expose] public def cc (j : J) : CV I J K := .inr (.inr (.inr j))
+@[expose] public def cs (c : I → J → K) : CE I J K → CV I J K
   | .inl (i,_) => cr i
   | .inr (.inl (i,j)) => crc i (c i j)
   | .inr (.inr (j,k)) => ccc j k
-def cd (c : I → J → K) : CE I J K → CV I J K
+@[expose] public def cd (c : I → J → K) : CE I J K → CV I J K
   | .inl (i,k) => crc i k
   | .inr (.inl (i,j)) => ccc j (c i j)
   | .inr (.inr (j,_)) => cc j
 
 -- For an arbitrary arc assignment, the four layer balances are exactly
 -- the specified sums. This lemma is shared by rational and integer flow.
-theorem cat_balances {R : Type*} [AddCommGroup R]
+public theorem cat_balances {R : Type*} [AddCommGroup R]
     (c : I → J → K) (u : I → K → R) (x : I → J → R) (w : J → K → R) :
     let a : CE I J K → R := fun e => match e with
       | .inl (i,k) => u i k
@@ -842,14 +843,14 @@ theorem cat_balances {R : Type*} [AddCommGroup R]
     rw [sum_comm]
     simp
 
-theorem sum_category {R : Type*} [AddCommMonoid R]
+public theorem sum_category {R : Type*} [AddCommMonoid R]
     (c : J → K) (x : J → R) :
     (∑ k : K, ∑ j : J, if c j=k then x j else 0) = ∑ j, x j := by
   classical
   rw [sum_comm]
   simp
 
-theorem category_round (c : I → J → K) (f : I → J → ℚ)
+public theorem category_round (c : I → J → K) (f : I → J → ℚ)
     (r : I → ℤ) (s : J → ℤ) (l : I → K → ℤ) (h : J → K → ℤ)
     (hf : ∀ i j, 0≤f i j ∧ f i j≤1)
     (hr : ∀ i, ∑ j, f i j = (r i:ℚ))
@@ -959,9 +960,9 @@ theorem category_round (c : I → J → K) (f : I → J → ℚ)
     exact ⟨hz (.inr (.inr (j,k))), hz0 (.inr (.inr (j,k))), hz1 (.inr (.inr (j,k)))⟩
 
 end Category
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 -- Negative control: the integral-margin hypothesis cannot be removed,
 -- even on a one-cell matrix of value 1/2.
 theorem nonintegral_margin_obstruction :
@@ -1046,9 +1047,9 @@ theorem lift_category {I K : Type*} [Fintype I] [Fintype K]
     simp only [B,sum_add_distrib,← mul_sum,hXr,hrd]
   · intro j
     simp only [B,sum_add_distrib,← mul_sum,hXc,hcd]
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 section Profiles
 variable {I K : Type*} [Fintype I] [Fintype K] [DecidableEq K]
 
@@ -1075,17 +1076,17 @@ theorem weighted_category_sum {R : Type*} [Semiring R]
       intro i _
       by_cases h : c i=k <;> simp [h]
 
-def lineCount (c : I → K) (k : K) : ℤ := ∑ i, if c i=k then 1 else 0
-def upperCount (c : I → K) (X : I → ℤ) (k : K) : ℤ := ∑ i, if c i=k then X i else 0
+@[expose] public def lineCount (c : I → K) (k : K) : ℤ := ∑ i, if c i=k then 1 else 0
+@[expose] public def upperCount (c : I → K) (X : I → ℤ) (k : K) : ℤ := ∑ i, if c i=k then X i else 0
 
-theorem line_count_total (c : I → K) :
+public theorem line_count_total (c : I → K) :
     ∑ k, lineCount c k = (Fintype.card I:ℤ) := by
   classical
   unfold lineCount
   rw [sum_category]
   simp
 
-theorem line_count_bounds (c : I → K) (X : I → ℤ)
+public theorem line_count_bounds (c : I → K) (X : I → ℤ)
     (hx : ∀ i, X i=0 ∨ X i=1) (k : K) :
     0 ≤ upperCount c X k ∧ upperCount c X k ≤ lineCount c k := by
   constructor
@@ -1105,7 +1106,7 @@ theorem profile_fraction (c : I → K) (g : K → ℚ) (k : K) :
   intro i _
   by_cases h : c i=k <;> simp [h]
 
-theorem profile_sum (c : I → K) (L : K → ℤ) (X : I → ℤ) :
+public theorem profile_sum (c : I → K) (L : K → ℤ) (X : I → ℤ) :
     (∑ i, (L (c i)+3*X i)) =
        ∑ k, (L k*lineCount c k+3*upperCount c X k) := by
   classical
@@ -1114,7 +1115,7 @@ theorem profile_sum (c : I → K) (L : K → ℤ) (X : I → ℤ) :
   simp only [sum_add_distrib,← mul_sum,upperCount,lineCount] at *
   rw [h, sum_category]
 
-theorem profile_positive (c : I → K) (L : K → ℤ) (X : I → ℤ)
+public theorem profile_positive (c : I → K) (L : K → ℤ) (X : I → ℤ)
     (hx : ∀ i, X i=0 ∨ X i=1) :
     (∑ i, max (L (c i)+3*X i) 0) =
       ∑ k, (max (L k) 0*lineCount c k+
@@ -1132,11 +1133,11 @@ theorem profile_positive (c : I → K) (L : K → ℤ) (X : I → ℤ)
   rfl
 
 end Profiles
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 -- U2c: exact rational rounding brackets without any extra floor dependency.
-theorem quotient_bracket (a b : ℤ) (hb : 0<b) :
+public theorem quotient_bracket (a b : ℤ) (hb : 0<b) :
     ((a/b:ℤ):ℚ) ≤ (a:ℚ)/(b:ℚ) ∧
       (a:ℚ)/(b:ℚ) < ((a/b:ℤ):ℚ)+1 := by
   have hbq : (0:ℚ)<(b:ℚ) := by exact_mod_cast hb
@@ -1151,7 +1152,7 @@ theorem quotient_bracket (a b : ℤ) (hb : 0<b) :
     have hlt : ((a%b:ℤ):ℚ)<(b:ℚ) := by exact_mod_cast h1
     nlinarith
 
-theorem sum_mod_three {I : Type*} [Fintype I] (a b : I → ℤ)
+public theorem sum_mod_three {I : Type*} [Fintype I] (a b : I → ℤ)
     (h : ∀ i, a i%3=b i%3) :
     (∑ i,a i)%3=(∑ i,b i)%3 := by
   classical
@@ -1166,7 +1167,7 @@ theorem sum_mod_three {I : Type*} [Fintype I] (a b : I → ℤ)
         _ = _ := (Int.add_emod _ _ _).symm
   exact go univ
 
-theorem bracket_error (t q : ℤ) (v : ℚ)
+public theorem bracket_error (t q : ℤ) (v : ℚ)
     (hv : (q:ℚ)≤v ∧ v<(q:ℚ)+1)
     (ht : t=q ∨ t=q+1)
     (he : v=(q:ℚ) → t=q) :
@@ -1295,10 +1296,10 @@ theorem constant_category_lift {I K : Type*} [Fintype I] [Fintype K]
     have he := bracket_error _ _ _ (hcl j k) hx.1 hx.2.1
     rw [show (∑ i, if c i j=k then f i j else 0) = (lineCount (fun i=>c i j) k:ℚ)*g k from profile_fraction (fun i=>c i j) g k,hg_eq] at he
     exact he
-end M10
+end MyersonSupport
 
-namespace M10
-theorem fin3_sum {R : Type*} [AddCommMonoid R] (f : Fin 3 → R) :
+namespace MyersonSupport
+public theorem fin3_sum {R : Type*} [AddCommMonoid R] (f : Fin 3 → R) :
     (∑ k,f k)=f 0+f 1+f 2 := by
   classical
   have hu : (univ : Finset (Fin 3)) = {0,1,2} := by
@@ -1312,11 +1313,11 @@ theorem fin3_sum {R : Type*} [AddCommMonoid R] (f : Fin 3 → R) :
   rw [hu]
   norm_num [sum_insert,add_assoc]
 
-def low01 (k : Fin 3) : ℤ := if k=0 then 0 else if k=1 then -2 else -1
-def lowNeg (k : Fin 3) : ℤ := if k=0 then -3 else if k=1 then -2 else -1
-def lowFour (k : Fin 3) : ℤ := if k=0 then 0 else if k=1 then 1 else -1
+@[expose] public def low01 (k : Fin 3) : ℤ := if k=0 then 0 else if k=1 then -2 else -1
+@[expose] public def lowNeg (k : Fin 3) : ℤ := if k=0 then -3 else if k=1 then -2 else -1
+@[expose] public def lowFour (k : Fin 3) : ℤ := if k=0 then 0 else if k=1 then 1 else -1
 
-theorem profiles01 {I : Type*} [Fintype I] (c : I → Fin 3) (X : I → ℤ)
+public theorem profiles01 {I : Type*} [Fintype I] (c : I → Fin 3) (X : I → ℤ)
     (hx : ∀ i, X i=0 ∨ X i=1) :
     let k := lineCount c
     let x := upperCount c X
@@ -1328,7 +1329,7 @@ theorem profiles01 {I : Type*} [Fintype I] (c : I → Fin 3) (X : I → ℤ)
   norm_num [fin3_sum,low01] at hs hp
   constructor <;> simp only [low01] <;> omega
 
-theorem profilesNeg {I : Type*} [Fintype I] (c : I → Fin 3) (X : I → ℤ)
+public theorem profilesNeg {I : Type*} [Fintype I] (c : I → Fin 3) (X : I → ℤ)
     (hx : ∀ i, X i=0 ∨ X i=1) :
     let k := lineCount c
     let x := upperCount c X
@@ -1340,7 +1341,7 @@ theorem profilesNeg {I : Type*} [Fintype I] (c : I → Fin 3) (X : I → ℤ)
   norm_num [fin3_sum,lowNeg] at hs hp
   constructor <;> simp only [lowNeg] <;> omega
 
-theorem profilesFour {I : Type*} [Fintype I] (c : I → Fin 3) (X : I → ℤ)
+public theorem profilesFour {I : Type*} [Fintype I] (c : I → Fin 3) (X : I → ℤ)
     (hx : ∀ i, X i=0 ∨ X i=1) :
     let k := lineCount c
     let x := upperCount c X
@@ -1352,7 +1353,7 @@ theorem profilesFour {I : Type*} [Fintype I] (c : I → Fin 3) (X : I → ℤ)
   norm_num [fin3_sum,lowFour] at hs hp
   constructor <;> simp only [lowFour] <;> omega
 
-theorem ratio_eq (n d a : ℤ) (hn : 0<n) :
+public theorem ratio_eq (n d a : ℤ) (hn : 0<n) :
     (d-n*a:ℤ)/(3*(n:ℚ))=((d:ℚ)/(n:ℚ)-(a:ℚ))/3 := by
   have hnq : (n:ℚ)≠0 := by exact_mod_cast ne_of_gt hn
   have h3 : (3:ℚ)≠0 := by norm_num
@@ -1368,7 +1369,7 @@ theorem ratio_eq (n d a : ℤ) (hn : 0<n) :
 
 -- In these lemmas all rounding inequalities are strict <1 errors, exactly
 -- as supplied by constant_category_lift, not additional guessed quotas.
-theorem zero_profile_bound (n k0 k1 k2 x0 x1 x2 p : ℤ)
+public theorem zero_profile_bound (n k0 k1 k2 x0 x1 x2 p : ℤ)
     (hk0 : 0≤k0) (hk1 : 0≤k1) (hk2 : 0≤k2)
     (hs : k0+k1+k2=n)
     (hx0 : 0≤x0)
@@ -1383,7 +1384,7 @@ theorem zero_profile_bound (n k0 k1 k2 x0 x1 x2 p : ℤ)
   have hi : 3*x2<k2+3 := by exact_mod_cast hq
   omega
 
-theorem one_profile_bound (n k0 k1 k2 x0 x1 x2 p : ℤ) (t : ℚ)
+public theorem one_profile_bound (n k0 k1 k2 x0 x1 x2 p : ℤ) (t : ℚ)
     (hk0 : 0≤k0) (hk1 : 0≤k1) (hk2 : 0≤k2)
     (hs : k0+k1+k2=n)
     (hx0 : 0≤x0) (hx0k : x0≤k0)
@@ -1411,7 +1412,7 @@ theorem one_profile_bound (n k0 k1 k2 x0 x1 x2 p : ℤ) (t : ℚ)
   have h2i : 3*x2<k2+4 := by exact_mod_cast h2q
   omega
 
-theorem neg_profile_bound (n k0 k1 k2 x0 x1 x2 p : ℤ) (t : ℚ)
+public theorem neg_profile_bound (n k0 k1 k2 x0 x1 x2 p : ℤ) (t : ℚ)
     (hk0 : 0≤k0) (hk1 : 0≤k1) (hk2 : 0≤k2)
     (hs : k0+k1+k2=n)
     (hx0 : 0≤x0) (hx0k : x0≤k0)
@@ -1432,7 +1433,7 @@ theorem neg_profile_bound (n k0 k1 k2 x0 x1 x2 p : ℤ) (t : ℚ)
   have h2i : 3*x2<k2+3 := by exact_mod_cast h2q
   omega
 
-theorem four_profile_bound (k0 k1 k2 x0 x1 x2 p : ℤ)
+public theorem four_profile_bound (k0 k1 k2 x0 x1 x2 p : ℤ)
     (hk0 : 0≤k0) (hk1 : 0≤k1) (hk2 : 0≤k2)
     (hs : k0+k1+k2=4)
     (hx0 : 0≤x0) (hx0k : x0≤k0)
@@ -1446,16 +1447,16 @@ theorem four_profile_bound (k0 k1 k2 x0 x1 x2 p : ℤ)
   have h2i : 2*k2-3<3*x2 := by exact_mod_cast h2q
   omega
 
-end M10
+end MyersonSupport
 
-namespace M10
-def lowFor (d : ℤ) : Fin 3 → ℤ :=
+namespace MyersonSupport
+@[expose] public def lowFor (d : ℤ) : Fin 3 → ℤ :=
   if d = -2 then lowNeg else if d=4 then lowFour else low01
-def posCap (n d : ℤ) : ℤ :=
+@[expose] public def posCap (n d : ℤ) : ℤ :=
   if d=0 then (2*n+2)/3 else if d=1 then (2*n-1)/3+2
   else if d = -2 then (2*n+1)/3 else 5
 
-theorem line_cap {I : Type*} [Fintype I] (c : I → Fin 3) (X : I → ℤ)
+public theorem line_cap {I : Type*} [Fintype I] (c : I → Fin 3) (X : I → ℤ)
     (d : ℤ) (hn : 0<Fintype.card I)
     (hchoice : d=0 ∨ d=1 ∨ d= -2 ∨ (d=4 ∧ Fintype.card I=4))
     (hx : ∀ i, X i=0 ∨ X i=1)
@@ -1552,18 +1553,18 @@ theorem line_cap {I : Type*} [Fintype I] (c : I → Fin 3) (X : I → ℤ)
     simpa [posCap] using four_profile_bound (k 0) (k 1) (k 2) (x 0) (x 1) (x 2) p
       (hk 0).1 (hk 1).1 (hk 2).1 hs' (hk 0).2.1 (hk 0).2.2 (hk 1).2.1 h1
       (by linarith : 2*(k 2:ℚ)/3-1<(x 2:ℚ)) hline' hp
-end M10
+end MyersonSupport
 
-namespace M10
-def cat3 (a : ℤ) : Fin 3 := ⟨(a%3).toNat, by
+namespace MyersonSupport
+@[expose] public def cat3 (a : ℤ) : Fin 3 := ⟨(a%3).toNat, by
   have h := Int.emod_nonneg a (by decide : (3:ℤ)≠0)
   have h' := Int.emod_lt_of_pos a (by decide : (0:ℤ)<3)
   omega⟩
 
-theorem cat3_val (a : ℤ) : ((cat3 a).val:ℤ)=a%3 := by
+public theorem cat3_val (a : ℤ) : ((cat3 a).val:ℤ)=a%3 := by
   exact Int.toNat_of_nonneg (Int.emod_nonneg a (by decide))
 
-theorem fin3_cases (k : Fin 3) : k=0 ∨ k=1 ∨ k=2 := by
+public theorem fin3_cases (k : Fin 3) : k=0 ∨ k=1 ∨ k=2 := by
   have h : k.val=0 ∨ k.val=1 ∨ k.val=2 := by have := k.isLt; omega
   rcases h with h|h|h
   · exact Or.inl (Fin.ext h)
@@ -1575,7 +1576,7 @@ theorem lowFor_res (d : ℤ) (k : Fin 3) : (lowFor d k)%3=(k.val:ℤ) := by
     by_cases h1 : d= -2 <;> by_cases h2 : d=4 <;>
       norm_num [lowFor,low01,lowNeg,lowFour,h1,h2]
 
-def ValidChoice (n d : ℤ) : Prop :=
+@[expose] public def ValidChoice (n d : ℤ) : Prop :=
   d=0 ∨ d=1 ∨ (d= -2 ∧ 2≤n) ∨ (d=4 ∧ n=4)
 
 theorem lowFor_bounds (n d : ℤ) (hn : 0<n) (hd : ValidChoice n d) (k : Fin 3) :
@@ -1588,7 +1589,7 @@ theorem cap_nonneg (n d : ℤ) (hn : 0<n) (hd : ValidChoice n d) :
     0≤posCap n d ∧ 0≤posCap n d-d := by
   rcases hd with h|h|⟨h,hn'⟩|⟨h,hn'⟩ <;> subst d <;> norm_num [posCap] <;> omega
 
-theorem represent_with_choice {I : Type*} [Fintype I] [DecidableEq I]
+public theorem represent_with_choice {I : Type*} [Fintype I] [DecidableEq I]
     (A : I → I → ℤ) (d : ℤ)
     (hn : 0<Fintype.card I)
     (hd : ValidChoice (Fintype.card I:ℤ) d)
@@ -1713,9 +1714,9 @@ theorem upper_nge3 (n : ℕ) (hn : 3≤n) (A : Fin n → Fin n → ℤ)
     change (countEntry R i j-countEntry L i j)%3=(A i j)%3
     omega
 
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 section Small
 variable {I : Type*} [Fintype I] [DecidableEq I]
 
@@ -1819,9 +1820,9 @@ theorem upper_all (n : ℕ) (A : Fin n → Fin n → ℤ) (hA : SemiMagic3 A) :
     · subst n
       obtain ⟨L,R,hLR,hlen⟩ := upper_two A hA
       exact ⟨L,R,hLR,by omega,by omega⟩
-end M10
+end MyersonSupport
 
-namespace M10
+namespace MyersonSupport
 -- U4: literal F3 statement, with distinct nonzero coefficients on a finite support.
 section Coefficients
 variable {T : Type*} [DecidableEq T]
@@ -1852,10 +1853,10 @@ theorem coeffCount_eval (L : List T) (S : Finset T) (f : T → ℤ)
     rw [hx]
 end Coefficients
 
-def SemiMagicF3 {I : Type*} [Fintype I] (A : I → I → ZMod 3) : Prop :=
+@[expose] public def SemiMagicF3 {I : Type*} [Fintype I] (A : I → I → ZMod 3) : Prop :=
   ∃ s : ZMod 3, (∀ i, ∑ j,A i j=s) ∧ (∀ j, ∑ i,A i j=s)
 
-theorem field_integer_lift {I : Type*} [Fintype I] (A : I → I → ZMod 3)
+public theorem field_integer_lift {I : Type*} [Fintype I] (A : I → I → ZMod 3)
     (hA : SemiMagicF3 A) :
     ∃ B : I → I → ℤ, SemiMagic3 B ∧ ∀ i j,(B i j:ZMod 3)=A i j := by
   obtain ⟨s,hr,hc⟩ := hA
@@ -1873,7 +1874,7 @@ theorem field_integer_lift {I : Type*} [Fintype I] (A : I → I → ZMod 3)
     push_cast
     simp only [hB,hc,ZMod.natCast_zmod_val]
 
-theorem signed_to_field_support {I : Type*} [Fintype I] [DecidableEq I]
+public theorem signed_to_field_support {I : Type*} [Fintype I] [DecidableEq I]
     (A : I → I → ZMod 3) (B : I → I → ℤ)
     (hB : ∀ i j,(B i j:ZMod 3)=A i j)
     (L R : List (Equiv.Perm I)) (hLR : Represents3 B L R) :
@@ -1926,17 +1927,17 @@ theorem myerson_upper (n : ℕ) (A : Fin n → Fin n → ZMod 3) (hA : SemiMagic
   obtain ⟨L,R,hLR,h1,h2⟩ := upper_all n B hB
   obtain ⟨S,c,hcard,hc,hrep⟩ := signed_to_field_support A B hcast L R hLR
   exact ⟨S,c,hcard.trans h1,hcard.trans h2,hc,hrep⟩
-end M10
+end MyersonSupport
 
-namespace M10LiftBridge
+namespace MyersonSupportLiftBridge
 open Finset BigOperators
 variable {I : Type*} [Fintype I] [DecidableEq I]
 
-def mass (a : ℤ) : ℤ := if a=0 then 0 else 3-a
-def pos (a x : ℤ) : ℤ := a*x
-def neg (a x : ℤ) : ℤ := mass a*(1-x)
-def two (a x : ℤ) : ℤ := if a=2 then x else 0
-def Bit (a x : ℤ) : Prop := (x=0 ∨ x=1) ∧ (a=0 → x=0)
+@[expose] public def mass (a : ℤ) : ℤ := if a=0 then 0 else 3-a
+@[expose] public def pos (a x : ℤ) : ℤ := a*x
+@[expose] public def neg (a x : ℤ) : ℤ := mass a*(1-x)
+@[expose] public def two (a x : ℤ) : ℤ := if a=2 then x else 0
+@[expose] public def Bit (a x : ℤ) : Prop := (x=0 ∨ x=1) ∧ (a=0 → x=0)
 
 theorem cell_identity (a x : ℤ) (ha : 0≤a ∧ a≤2) (hx : Bit a x) :
     0≤pos a x ∧ 0≤neg a x ∧ pos a x-neg a x=3*x-mass a ∧
@@ -1950,11 +1951,11 @@ theorem cell_identity (a x : ℤ) (ha : 0≤a ∧ a≤2) (hx : Bit a x) :
   rcases h with h | h | h <;> rcases hx with hx | hx <;>
     first | exact False.elim (hbad ⟨h,hx⟩) | norm_num [h,hx,pos,neg,mass,two]
 
-def Line (a x : I → ℤ) (u v : ℤ) (P Q : ℕ) : Prop :=
+@[expose] public def Line (a x : I → ℤ) (u v : ℤ) (P Q : ℕ) : Prop :=
   3*((∑ i, x i)+u-v)=(∑ i, mass (a i))+(P:ℤ)-(Q:ℤ) ∧
   (∑ i, x i)+(∑ i, two (a i) (x i))+3*u≤(P:ℤ)
 
-def Profile (A X : I → I → ℤ) (ur uc vr vc : I → ℤ) (P Q : ℕ) : Prop :=
+@[expose] public def Profile (A X : I → I → ℤ) (ur uc vr vc : I → ℤ) (P Q : ℕ) : Prop :=
   (∀ i j, Bit (A i j) (X i j)) ∧
   (∀ i, 0≤ur i ∧ 0≤uc i ∧ 0≤vr i ∧ 0≤vc i) ∧
   (∑ i, ur i)=(∑ j, uc j) ∧ (∑ i, vr i)=(∑ j, vc j) ∧
@@ -1969,7 +1970,7 @@ theorem transport_int (r c : I → ℤ) (hr : ∀ i, 0≤r i) (hc : ∀ j, 0≤c
     push_cast
     simpa only [Int.toNat_of_nonneg,hr,hc] using hs
   have hn : (∑ i, (r i).toNat)=(∑ j, (c j).toNat) := by exact_mod_cast hh
-  obtain ⟨U,hU,hR,hC⟩ := M10.integer_transport (fun i => (r i).toNat) (fun j => (c j).toNat) hn
+  obtain ⟨U,hU,hR,hC⟩ := MyersonSupport.integer_transport (fun i => (r i).toNat) (fun j => (c j).toNat) hn
   exact ⟨U,hU,fun i => by simpa [Int.toNat_of_nonneg (hr i)] using hR i,
       fun j => by simpa [Int.toNat_of_nonneg (hc j)] using hC j⟩
 
@@ -2000,10 +2001,10 @@ theorem line_original (a x U V : I → ℤ) (P Q : ℕ)
         apply max_le <;> linarith [h.1,h.2.1,hU i,hV i]
       _ ≤ _ := by rw [h2]; exact hline.2
 
-theorem profile_to_signed (A X : I → I → ℤ) (ur uc vr vc : I → ℤ) (P Q : ℕ)
+public theorem profile_to_signed (A X : I → I → ℤ) (ur uc vr vc : I → ℤ) (P Q : ℕ)
     (ha : ∀ i j, 0≤A i j ∧ A i j≤2) (h : Profile A X ur uc vr vc P Q) :
     ∃ L R : List (Equiv.Perm I), L.length=P ∧ R.length=Q ∧
-      ∀ i j, (M10.countEntry L i j-M10.countEntry R i j)%3=A i j := by
+      ∀ i j, (MyersonSupport.countEntry L i j-MyersonSupport.countEntry R i j)%3=A i j := by
   obtain ⟨hb,hn,hu,hv,hr,hc⟩ := h
   obtain ⟨U,hU,hUr,hUc⟩ := transport_int ur uc (fun i => (hn i).1) (fun i => (hn i).2.1) hu
   obtain ⟨V,hV,hVr,hVc⟩ := transport_int vr vc (fun i => (hn i).2.2.1) (fun i => (hn i).2.2.2) hv
@@ -2011,24 +2012,24 @@ theorem profile_to_signed (A X : I → I → ℤ) (ur uc vr vc : I → ℤ) (P Q
   have hR (i : I) := line_original (A i) (X i) (U i) (V i) P Q (ha i) (hb i) (hU i) (hV i) (by rw [hUr,hVr]; exact hr i)
   have hC (j : I) := line_original (fun i => A i j) (fun i => X i j) (fun i => U i j) (fun i => V i j) P Q
     (fun i => ha i j) (fun i => hb i j) (fun i => hU i j) (fun i => hV i j) (by rw [hUc,hVc]; exact hc j)
-  obtain ⟨L,R,hL,hR',hB⟩ := M10.padded_lift_decompose B ((P:ℤ)-(Q:ℤ)) P Q rfl
+  obtain ⟨L,R,hL,hR',hB⟩ := MyersonSupport.padded_lift_decompose B ((P:ℤ)-(Q:ℤ)) P Q rfl
     (fun i => (hR i).1) (fun j => (hC j).1) (fun i => (hR i).2) (fun j => (hC j).2)
   refine ⟨L,R,hL,hR',fun i j => ?_⟩
-  unfold M10.countEntry
+  unfold MyersonSupport.countEntry
   rw [hB]
   have hcell := (cell_identity _ _ (ha i j) (hb i j)).2.2.2.2
   change (pos (A i j) (X i j)+3*U i j-(neg (A i j) (X i j)+3*V i j))%3=A i j
   omega
 
-end M10LiftBridge
+end MyersonSupportLiftBridge
 
-namespace M10LiftBridge
+namespace MyersonSupportLiftBridge
 open Finset BigOperators
 variable {I : Type*} [Fintype I] [DecidableEq I]
 
 -- Strip every signed integer cell to an adjacent representative, keeping
 -- arbitrary multiples of three on either side. No bound on the repair.
-def chosen (a p q : ℤ) : ℤ := if a≠0 ∧ 0<p-q then 1 else 0
+@[expose] public def chosen (a p q : ℤ) : ℤ := if a≠0 ∧ 0<p-q then 1 else 0
 def rem3 (a p q : ℤ) : ℤ :=
   (p-q-(pos a (chosen a p q)-neg a (chosen a p q)))/3
 def plus3 (a p q : ℤ) : ℤ := max (rem3 a p q) 0
@@ -2076,21 +2077,21 @@ theorem line_from_signed (a p q : I → ℤ) (P Q : ℕ)
 
 theorem signed_to_profile (A : I → I → ℤ) (P Q : ℕ) (ha : ∀ i j, 0≤A i j ∧ A i j≤2)
     (L R : List (Equiv.Perm I)) (hL : L.length=P) (hR : R.length=Q)
-    (hres : ∀ i j, (M10.countEntry L i j-M10.countEntry R i j)%3=A i j) :
+    (hres : ∀ i j, (MyersonSupport.countEntry L i j-MyersonSupport.countEntry R i j)%3=A i j) :
     ∃ X : I → I → ℤ, ∃ ur uc vr vc : I → ℤ, Profile A X ur uc vr vc P Q := by
-  let p := M10.countEntry L
-  let q := M10.countEntry R
+  let p := MyersonSupport.countEntry L
+  let q := MyersonSupport.countEntry R
   let X (i j : I) := chosen (A i j) (p i j) (q i j)
   let U (i j : I) := plus3 (A i j) (p i j) (q i j)
   let V (i j : I) := minus3 (A i j) (p i j) (q i j)
-  have hp (i j : I) : 0≤p i j := M10.count_nonneg L i j
-  have hq (i j : I) : 0≤q i j := M10.count_nonneg R i j
+  have hp (i j : I) : 0≤p i j := MyersonSupport.count_nonneg L i j
+  have hq (i j : I) : 0≤q i j := MyersonSupport.count_nonneg R i j
   have h (i j : I) := strip_cell (A i j) (p i j) (q i j) (ha i j) (hp i j) (hq i j) (hres i j)
   have hn (i j : I) : 0≤U i j ∧ 0≤V i j := ⟨(h i j).2.1,(h i j).2.2.1⟩
-  have hpr (i : I) : (∑ j, p i j)=(P:ℤ) := by simp [p,M10.count_row,hL]
-  have hpc (j : I) : (∑ i, p i j)=(P:ℤ) := by simp [p,M10.count_col,hL]
-  have hqr (i : I) : (∑ j, q i j)=(Q:ℤ) := by simp [q,M10.count_row,hR]
-  have hqc (j : I) : (∑ i, q i j)=(Q:ℤ) := by simp [q,M10.count_col,hR]
+  have hpr (i : I) : (∑ j, p i j)=(P:ℤ) := by simp [p,MyersonSupport.count_row,hL]
+  have hpc (j : I) : (∑ i, p i j)=(P:ℤ) := by simp [p,MyersonSupport.count_col,hL]
+  have hqr (i : I) : (∑ j, q i j)=(Q:ℤ) := by simp [q,MyersonSupport.count_row,hR]
+  have hqc (j : I) : (∑ i, q i j)=(Q:ℤ) := by simp [q,MyersonSupport.count_col,hR]
   refine ⟨X,fun i => ∑ j, U i j,fun j => ∑ i, U i j,
     fun i => ∑ j, V i j,fun j => ∑ i, V i j,?_,?_,sum_comm,sum_comm,?_,?_⟩
   · exact fun i j => (h i j).1
@@ -2106,22 +2107,22 @@ theorem signed_to_profile (A : I → I → ℤ) (P Q : ℕ) (ha : ∀ i j, 0≤A
 theorem exact_profile_iff_signed (A : I → I → ℤ) (P Q : ℕ) (ha : ∀ i j, 0≤A i j ∧ A i j≤2) :
     (∃ X : I → I → ℤ, ∃ ur uc vr vc : I → ℤ, Profile A X ur uc vr vc P Q) ↔
     (∃ L R : List (Equiv.Perm I), L.length=P ∧ R.length=Q ∧
-      ∀ i j, (M10.countEntry L i j-M10.countEntry R i j)%3=A i j) := by
+      ∀ i j, (MyersonSupport.countEntry L i j-MyersonSupport.countEntry R i j)%3=A i j) := by
   constructor
   · rintro ⟨X,ur,uc,vr,vc,h⟩
     exact profile_to_signed A X ur uc vr vc P Q ha h
   · rintro ⟨L,R,hL,hR,hres⟩
     exact signed_to_profile A P Q ha L R hL hR hres
 
-end M10LiftBridge
+end MyersonSupportLiftBridge
 
-namespace M10LiftBridge
+namespace MyersonSupportLiftBridge
 open Finset BigOperators
 variable {I : Type*} [Fintype I] [DecidableEq I]
 
-def target (a : I → ℤ) (P Q : ℕ) : ℤ := ((∑ i, mass (a i))+(P:ℤ)-(Q:ℤ))/3
+@[expose] public def target (a : I → ℤ) (P Q : ℕ) : ℤ := ((∑ i, mass (a i))+(P:ℤ)-(Q:ℤ))/3
 
-theorem target_exact (a : I → ℤ) (P Q : ℕ)
+public theorem target_exact (a : I → ℤ) (P Q : ℕ)
     (ha : ∀ i, 0≤a i ∧ a i≤2)
     (hres : (∑ i, a i)%3=((P:ℤ)-(Q:ℤ))%3) :
     3*target a P Q=(∑ i, mass (a i))+(P:ℤ)-(Q:ℤ) := by
@@ -2136,7 +2137,7 @@ theorem target_exact (a : I → ℤ) (P Q : ℕ)
   unfold target
   omega
 
-theorem line_iff_adjusted (a x : I → ℤ) (u v : ℤ) (P Q : ℕ)
+public theorem line_iff_adjusted (a x : I → ℤ) (u v : ℤ) (P Q : ℕ)
     (ha : ∀ i, 0≤a i ∧ a i≤2)
     (hres : (∑ i, a i)%3=((P:ℤ)-(Q:ℤ))%3) :
     Line a x u v P Q ↔
@@ -2150,7 +2151,7 @@ theorem line_iff_adjusted (a x : I → ℤ) (u v : ℤ) (P Q : ℕ)
   · intro h
     exact ⟨by omega,by omega⟩
 
-def ReserveLine (a x : I → ℤ) (k : ℤ) (P Q : ℕ) : Prop :=
+@[expose] public def ReserveLine (a x : I → ℤ) (k : ℤ) (P Q : ℕ) : Prop :=
     target a P Q≤(∑ i, x i) ∧ (∑ i, x i)≤target a P Q+k ∧
     (∑ i, two (a i) (x i))≤(P:ℤ)-target a P Q-k
 
@@ -2165,7 +2166,7 @@ theorem reserve_line_to_profile (a x : I → ℤ) (k : ℤ) (P Q : ℕ)
   apply (line_iff_adjusted a x 0 _ P Q ha hres).2
   exact ⟨by omega,by omega⟩
 
-theorem reserve_to_signed (A X : I → I → ℤ) (kr kc : I → ℤ) (P Q : ℕ)
+public theorem reserve_to_signed (A X : I → I → ℤ) (kr kc : I → ℤ) (P Q : ℕ)
     (ha : ∀ i j, 0≤A i j ∧ A i j≤2)
     (hresR : ∀ i, (∑ j, A i j)%3=((P:ℤ)-(Q:ℤ))%3)
     (hresC : ∀ j, (∑ i, A i j)%3=((P:ℤ)-(Q:ℤ))%3)
@@ -2173,7 +2174,7 @@ theorem reserve_to_signed (A X : I → I → ℤ) (kr kc : I → ℤ) (P Q : ℕ
     (hR : ∀ i, ReserveLine (A i) (X i) (kr i) P Q)
     (hC : ∀ j, ReserveLine (fun i => A i j) (fun i => X i j) (kc j) P Q) :
     ∃ L R : List (Equiv.Perm I), L.length=P ∧ R.length=Q ∧
-      ∀ i j, (M10.countEntry L i j-M10.countEntry R i j)%3=A i j := by
+      ∀ i j, (MyersonSupport.countEntry L i j-MyersonSupport.countEntry R i j)%3=A i j := by
   let vr (i : I) := (∑ j, X i j)-target (A i) P Q
   let vc (j : I) := (∑ i, X i j)-target (fun i => A i j) P Q
   have hr (i : I) := reserve_line_to_profile (A i) (X i) (kr i) P Q (ha i) (hresR i) (hR i)
@@ -2201,9 +2202,9 @@ theorem reserve_to_signed (A X : I → I → ℤ) (kr kc : I → ℤ) (P Q : ℕ
   exact ⟨hx,fun i => ⟨le_refl 0,le_refl 0,(hr i).1,(hc i).1⟩,rfl,hsum,
     fun i => (hr i).2,fun j => (hc j).2⟩
 
-end M10LiftBridge
+end MyersonSupportLiftBridge
 
-namespace M10LiftBridge
+namespace MyersonSupportLiftBridge
 open Finset BigOperators
 
 section EndpointQuota
@@ -2277,9 +2278,9 @@ theorem endpoint_quota (src dst : E → V) (q : V → ℕ)
       _ = q v := by simp
 
 end EndpointQuota
-end M10LiftBridge
+end MyersonSupportLiftBridge
 
-namespace M10LiftBridge
+namespace MyersonSupportLiftBridge
 open Finset BigOperators
 
 section CutFlow
@@ -2289,7 +2290,7 @@ def outgoing (src : E → V) (cap : E → ℕ) (v : V) : ℤ :=
   ∑ e, if src e=v then (cap e:ℤ) else 0
 def incomingCut (src dst : E → V) (cap : E → ℕ) (S : Finset V) : ℤ :=
   ∑ e, if src e∉S ∧ dst e∈S then (cap e:ℤ) else 0
-def balance (src dst : E → V) (x : E → ℤ) (v : V) : ℤ :=
+@[expose] public def balance (src dst : E → V) (x : E → ℤ) (v : V) : ℤ :=
   (∑ e, if src e=v then x e else 0)-(∑ e, if dst e=v then x e else 0)
 
 theorem outgoing_subset (src : E → V) (cap : E → ℕ) (S : Finset V) :
@@ -2409,16 +2410,16 @@ theorem flow_of_cuts (src dst : E → V) (cap : E → ℕ) (b : V → ℤ)
   omega
 
 end CutFlow
-end M10LiftBridge
+end MyersonSupportLiftBridge
 
-namespace M10LiftBridge
+namespace MyersonSupportLiftBridge
 open Finset BigOperators
 section LowerBounds
 variable {E V : Type*} [Fintype E] [Fintype V] [DecidableEq V]
 
-def outCut (src dst : E → V) (x : E → ℤ) (S : Finset V) : ℤ :=
+@[expose] public def outCut (src dst : E → V) (x : E → ℤ) (S : Finset V) : ℤ :=
   ∑ e, if src e∈S ∧ dst e∉S then x e else 0
-def inCut (src dst : E → V) (x : E → ℤ) (S : Finset V) : ℤ :=
+@[expose] public def inCut (src dst : E → V) (x : E → ℤ) (S : Finset V) : ℤ :=
   ∑ e, if src e∉S ∧ dst e∈S then x e else 0
 
 theorem weighted_subset (src : E → V) (x : E → ℤ) (S : Finset V) :
@@ -2429,7 +2430,7 @@ theorem weighted_subset (src : E → V) (x : E → ℤ) (S : Finset V) :
   intro e _
   by_cases h : src e∈S <;> simp [h]
 
-theorem balance_cut (src dst : E → V) (x : E → ℤ) (S : Finset V) :
+public theorem balance_cut (src dst : E → V) (x : E → ℤ) (S : Finset V) :
     (∑ v∈S, balance src dst x v)=outCut src dst x S-inCut src dst x S := by
   unfold balance outCut inCut
   rw [sum_sub_distrib,weighted_subset,weighted_subset,←sum_sub_distrib,←sum_sub_distrib]
@@ -2449,7 +2450,7 @@ theorem balance_add (src dst : E → V) (x y : E → ℤ) (v : V) :
   simp only [balance,he,sum_add_distrib]
   ring
 
-theorem bounded_flow_of_cuts (src dst : E → V) (lo hi : E → ℕ) (b : V → ℤ)
+public theorem bounded_flow_of_cuts (src dst : E → V) (lo hi : E → ℕ) (b : V → ℤ)
     (hlh : ∀ e, lo e≤hi e) (hb : ∑ v, b v=0)
     (hcut : ∀ S : Finset V, -(∑ v∈S, b v)+outCut src dst (fun e => (lo e:ℤ)) S
         ≤ inCut src dst (fun e => (hi e:ℤ)) S) :
@@ -2504,7 +2505,7 @@ theorem cuts_of_bounded_flow (src dst : E → V) (lo hi : E → ℕ) (b : V → 
     split <;> simp [(hx e).2]
   omega
 
-theorem bounded_flow_iff_cuts (src dst : E → V) (lo hi : E → ℕ) (b : V → ℤ)
+public theorem bounded_flow_iff_cuts (src dst : E → V) (lo hi : E → ℕ) (b : V → ℤ)
     (hlh : ∀ e, lo e≤hi e) (hb : ∑ v, b v=0) :
     (∃ x : E → ℤ, (∀ e, (lo e:ℤ)≤x e ∧ x e≤(hi e:ℤ)) ∧
       ∀ v, balance src dst x v=b v) ↔
@@ -2587,31 +2588,31 @@ theorem glue_two_circulations (src dst : E → V) (lo1 lo2 hi : E → ℕ)
     exact hc2
 
 end LowerBounds
-end M10LiftBridge
+end MyersonSupportLiftBridge
 
 open Finset BigOperators
-namespace M10ReserveCut
+namespace MyersonSupportReserveCut
 
-def I (p : Prop) [Decidable p] : ℤ := if p then 1 else 0
+@[expose] public def I (p : Prop) [Decidable p] : ℤ := if p then 1 else 0
 
-theorem ind_bounds (p : Prop) [Decidable p] : 0 ≤ I p ∧ I p ≤ 1 := by
+public theorem ind_bounds (p : Prop) [Decidable p] : 0 ≤ I p ∧ I p ≤ 1 := by
   unfold I
   split <;> omega
 
-def k (z : ℤ) : ℤ := if z ≤ 1 then 0 else (z+2)/3
-def w (z : ℤ) : ℤ := 2*z-3*k z
+@[expose] public def k (z : ℤ) : ℤ := if z ≤ 1 then 0 else (z+2)/3
+@[expose] public def w (z : ℤ) : ℤ := 2*z-3*k z
 
-theorem k_w (z : ℤ) (hz : 0 ≤ z) :
+public theorem k_w (z : ℤ) (hz : 0 ≤ z) :
     0 ≤ 3*k z ∧ z-1 ≤ 3*k z ∧ 0 ≤ w z ∧ z ≤ 2*w z ∧ (0<z → 1≤w z) := by
   unfold w k
   split <;> omega
 
-def raw (v r c : ℤ) : ℤ :=
+@[expose] public def raw (v r c : ℤ) : ℤ :=
   if v=0 then 0 else if v=1 then
     I (1≤r ∧ 1≤c)+2*I (r=0 ∧ c=0)
   else 2*I (r=2 ∧ c=2)+I (r≤1 ∧ c≤1)
 
-def base (v : ℤ) : ℤ := if v=1 then 2 else if v=2 then 1 else 0
+@[expose] public def base (v : ℤ) : ℤ := if v=1 then 2 else if v=2 then 1 else 0
 
 theorem raw_nn (v r c : ℤ) : 0≤raw v r c := by
   unfold raw I
@@ -2643,20 +2644,20 @@ theorem local_row1 (v c : ℤ) (hv : 0≤v ∧ v≤2) (hc : 0≤c ∧ c≤1) :
 
 section
 variable {n : ℕ}
-abbrev ix (n : ℕ) := Fin n
-def cnt (s : ix n → ℤ) (x : ℤ) : ℤ := ∑ i, I (s i=x)
-def rz (A : ix n → ix n → ℤ) (i : ix n) : ℤ := ∑ j, I (A i j=0)
-def cz (A : ix n → ix n → ℤ) (j : ix n) : ℤ := ∑ i, I (A i j=0)
-def rpay (A : ix n → ix n → ℤ) (r : ix n → ℤ) (i : ix n) : ℤ :=
+public abbrev ix (n : ℕ) := Fin n
+@[expose] public def cnt (s : ix n → ℤ) (x : ℤ) : ℤ := ∑ i, I (s i=x)
+@[expose] public def rz (A : ix n → ix n → ℤ) (i : ix n) : ℤ := ∑ j, I (A i j=0)
+@[expose] public def cz (A : ix n → ix n → ℤ) (j : ix n) : ℤ := ∑ i, I (A i j=0)
+@[expose] public def rpay (A : ix n → ix n → ℤ) (r : ix n → ℤ) (i : ix n) : ℤ :=
   if r i=1 then w (rz A i) else 0
-def cpay (A : ix n → ix n → ℤ) (c : ix n → ℤ) (j : ix n) : ℤ :=
+@[expose] public def cpay (A : ix n → ix n → ℤ) (c : ix n → ℤ) (j : ix n) : ℤ :=
   if c j=0 then 3*k (cz A j) else if c j=1 then w (cz A j) else 0
-def score (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : ℤ :=
+@[expose] public def score (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : ℤ :=
   (∑ i, ∑ j, raw (A i j) (r i) (c j)) + (∑ i, rpay A r i) + ∑ j, cpay A c j
 
-theorem rz_nn (A : ix n → ix n → ℤ) (i : ix n) : 0≤rz A i :=
+public theorem rz_nn (A : ix n → ix n → ℤ) (i : ix n) : 0≤rz A i :=
   sum_nonneg (fun j _ => (ind_bounds (A i j=0)).1)
-theorem cz_nn (A : ix n → ix n → ℤ) (j : ix n) : 0≤cz A j :=
+public theorem cz_nn (A : ix n → ix n → ℤ) (j : ix n) : 0≤cz A j :=
   sum_nonneg (fun i _ => (ind_bounds (A i j=0)).1)
 theorem rpay_nn (A : ix n → ix n → ℤ) (r : ix n → ℤ) (i : ix n) : 0≤rpay A r i := by
   unfold rpay
@@ -2671,9 +2672,9 @@ theorem cpay_nn (A : ix n → ix n → ℤ) (c : ix n → ℤ) (j : ix n) : 0≤
   · exact (k_w _ (cz_nn A j)).2.2.1
   · omega
 
-theorem cnt_nn (s : ix n → ℤ) (x : ℤ) : 0≤cnt s x :=
+public theorem cnt_nn (s : ix n → ℤ) (x : ℤ) : 0≤cnt s x :=
   sum_nonneg (fun i _ => (ind_bounds (s i=x)).1)
-theorem cnt_sum (s : ix n → ℤ) (hs : ∀ i, 0≤s i ∧ s i≤2) :
+public theorem cnt_sum (s : ix n → ℤ) (hs : ∀ i, 0≤s i ∧ s i≤2) :
     cnt s 0+cnt s 1+cnt s 2=(n:ℤ) := by
   unfold cnt
   rw [←sum_add_distrib,←sum_add_distrib]
@@ -2685,14 +2686,14 @@ theorem cnt_sum (s : ix n → ℤ) (hs : ∀ i, 0≤s i ∧ s i≤2) :
       rcases h with h | h | h <;> norm_num [I,h]
     _ = _ := by simp
 
-theorem cnt_zero (s : ix n → ℤ) (x : ℤ) (hz : cnt s x=0) (i : ix n) : s i≠x := by
+public theorem cnt_zero (s : ix n → ℤ) (x : ℤ) (hz : cnt s x=0) (i : ix n) : s i≠x := by
   intro h
   have hh : I (s i=x) ≤ cnt s x :=
     single_le_sum (fun j _ => (ind_bounds (s j=x)).1) (mem_univ i)
   simp [I,h,hz] at hh
 
 -- The entire two-rectangle charge, over arbitrary size matrices, not a sample or scalar assumption.
-theorem rectangle_charge (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
+public theorem rectangle_charge (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
     (hA : ∀ i j, 0≤A i j ∧ A i j≤2)
     (hr : ∀ i, 0≤r i ∧ r i≤2) (hc : ∀ j, 0≤c j ∧ c j≤2) :
     cnt r 0*cnt c 0 + cnt r 1*cnt c 1 - cnt c 0 ≤ score A r c ∧
@@ -2839,7 +2840,7 @@ theorem row_charge (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
   unfold score
   omega
 
-theorem classifier (n a b c p q r S : ℤ)
+public theorem classifier (n a b c p q r S : ℤ)
     (hn : 8≤n) (ha : 0≤a) (hb : 0≤b) (hc : 0≤c)
     (hp : 0≤p) (hq : 0≤q) (hr : 0≤r)
     (hrow : a+b+c=n) (hcol : p+q+r=n)
@@ -2936,14 +2937,14 @@ theorem negative_cut_small (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
     (cnt_sum r hr) (cnt_sum c hc) hrect.1 hrect.2 (fun h => row_charge A r c hA hc h hb hno) hm hneg
 
 end
-end M10ReserveCut
+end MyersonSupportReserveCut
 
-namespace M10ReserveCut
+namespace MyersonSupportReserveCut
 section
 variable {n : ℕ}
 
-def line1 (v : ℤ) : ℤ := if v=0 then 2 else if v=2 then 1 else 0
-def cross (v r c : ℤ) : ℤ :=
+@[expose] public def line1 (v : ℤ) : ℤ := if v=0 then 2 else if v=2 then 1 else 0
+@[expose] public def cross (v r c : ℤ) : ℤ :=
   I ((v=1 ∧ 1≤r ∧ 1≤c) ∨ (v=2 ∧ r=2 ∧ c=2))
 
 theorem cell_budget (v : ℤ) (hv : 0≤v ∧ v≤2) :
@@ -2963,8 +2964,8 @@ theorem cell_normalization (v r c : ℤ) (hv : 0≤v ∧ v≤2)
   rcases vv with hv | hv | hv <;> rcases rr with hr | hr | hr <;>
     rcases cc with hc | hc | hc <;> norm_num [hv,hr,hc,raw,I,base,line1,cross]
 
-def t (v : ix n → ℤ) : ℤ := ((∑ j, base (v j))-3)/3
-def zcount (v : ix n → ℤ) : ℤ := ∑ j, I (v j=0)
+@[expose] public def t (v : ix n → ℤ) : ℤ := ((∑ j, base (v j))-3)/3
+@[expose] public def zcount (v : ix n → ℤ) : ℤ := ∑ j, I (v j=0)
 def capR (m : ℤ) (v : ix n → ℤ) (s : ℤ) : ℤ :=
   I (s=0)*t v+I (s=1)*(2*m-t v-k (zcount v))
 def capC (m : ℤ) (v : ix n → ℤ) (s : ℤ) : ℤ :=
@@ -3122,19 +3123,19 @@ theorem actual_negative_cut_small (A : ix n → ix n → ℤ) (r c : ix n → �
   · omega
 
 end
-end M10ReserveCut
+end MyersonSupportReserveCut
 
-namespace M10ReserveCut
+namespace MyersonSupportReserveCut
 section
 variable {n : ℕ}
 
-def tA (v : ix n → ℤ) : ℤ := ((∑ j, base (v j))-2)/3
-def capRA (m : ℤ) (v : ix n → ℤ) (s : ℤ) : ℤ :=
+@[expose] public def tA (v : ix n → ℤ) : ℤ := ((∑ j, base (v j))-2)/3
+@[expose] public def capRA (m : ℤ) (v : ix n → ℤ) (s : ℤ) : ℤ :=
   I (s=0)*tA v+I (s=1)*(2*m-1-tA v-k (zcount v))
-def capCA (m : ℤ) (v : ix n → ℤ) (s : ℤ) : ℤ :=
+@[expose] public def capCA (m : ℤ) (v : ix n → ℤ) (s : ℤ) : ℤ :=
   I (s=0)*(tA v+k (zcount v))+I (s=1)*(2*m-1-tA v-k (zcount v))
 
-theorem line_budgetA (v : ix n → ℤ) (m : ℤ) (hn : (n:ℤ)=3*m)
+public theorem line_budgetA (v : ix n → ℤ) (m : ℤ) (hn : (n:ℤ)=3*m)
     (hv : ∀ j, 0≤v j ∧ v j≤2) (hs : (∑ j, v j)%3=1)
     (hnz : ∃ j, v j≠0) :
     3*tA v=(∑ j, base (v j))-2 ∧
@@ -3191,7 +3192,7 @@ theorem line_capC_identityA (v : ix n → ℤ) (m s : ℤ) (hn : (n:ℤ)=3*m)
     _ = I (s=0)*(3*tA v+3*k (zcount v))+I (s=1)*(3*(2*m-1-tA v)-3*k (zcount v)) := by ring
     _ = _ := by rw [h.1,h.2.1]; ring
 
-theorem actual_cut_identityA (A : ix n → ix n → ℤ) (r c : ix n → ℤ) (m : ℤ)
+public theorem actual_cut_identityA (A : ix n → ix n → ℤ) (r c : ix n → ℤ) (m : ℤ)
     (hn : (n:ℤ)=3*m)
     (hA : ∀ i j, 0≤A i j ∧ A i j≤2)
     (hr : ∀ i, 0≤r i ∧ r i≤2) (hc : ∀ j, 0≤c j ∧ c j≤2)
@@ -3320,7 +3321,7 @@ theorem classifierA (n a b c p q r S : ℤ)
     subst a
     nlinarith
 
-theorem actual_negative_cut_smallA (A : ix n → ix n → ℤ) (r c : ix n → ℤ) (m : ℤ)
+public theorem actual_negative_cut_smallA (A : ix n → ix n → ℤ) (r c : ix n → ℤ) (m : ℤ)
     (hn : (n:ℤ)=3*m) (hsize : 12≤(n:ℤ))
     (hA : ∀ i j, 0≤A i j ∧ A i j≤2)
     (hr : ∀ i, 0≤r i ∧ r i≤2) (hc : ∀ j, 0≤c j ∧ c j≤2)
@@ -3338,30 +3339,30 @@ theorem actual_negative_cut_smallA (A : ix n → ix n → ℤ) (r c : ix n → �
   · omega
 
 end
-end M10ReserveCut
+end MyersonSupportReserveCut
 
-namespace M10ReserveCut
+namespace MyersonSupportReserveCut
 section WeakWitness
 variable {n : ℕ}
 
 -- One weak witness, with the small axis already oriented as rows.
-def defect (v c : ix n → ℤ) : ℤ :=
+@[expose] public def defect (v c : ix n → ℤ) : ℤ :=
   min ((∑ j, raw (v j) 1 (c j))+w (zcount v))
       ((∑ j, raw (v j) 2 (c j))+1)
 
-def outsideMass (v c : ix n → ℤ) : ℤ := ∑ j, I (c j=0)*base (v j)
-def outsideZeros (v c : ix n → ℤ) : ℤ := ∑ j, I (c j=0 ∧ v j=0)
-def G (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : ℤ :=
+@[expose] public def outsideMass (v c : ix n → ℤ) : ℤ := ∑ j, I (c j=0)*base (v j)
+@[expose] public def outsideZeros (v c : ix n → ℤ) : ℤ := ∑ j, I (c j=0 ∧ v j=0)
+@[expose] public def G (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : ℤ :=
   ∑ i, I (r i≠0)*defect (A i) c
-def E (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : ℤ :=
+@[expose] public def E (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : ℤ :=
   ∑ i, I (r i=0)*outsideMass (A i) c
-def Z (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : ℤ :=
+@[expose] public def Z (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : ℤ :=
   ∑ i, I (r i=0)*outsideZeros (A i) c
-def penalty (A : ix n → ix n → ℤ) (r : ix n → ℤ) : ℤ :=
+@[expose] public def penalty (A : ix n → ix n → ℤ) (r : ix n → ℤ) : ℤ :=
   ∑ i, I (r i=0)*(3*k (rz A i))
-def trans (A : ix n → ix n → ℤ) : ix n → ix n → ℤ := fun j i => A i j
+@[expose] public def trans (A : ix n → ix n → ℤ) : ix n → ix n → ℤ := fun j i => A i j
 
-theorem raw_sym (v r c : ℤ) : raw v r c=raw v c r := by
+public theorem raw_sym (v r c : ℤ) : raw v r c=raw v c r := by
   unfold raw
   by_cases h0 : v=0
   · simp [h0]
@@ -3375,7 +3376,7 @@ theorem raw0_small (v s : ℤ) (hv : 0≤v ∧ v≤2) (hs : s=0 ∨ s=2) :
   rcases hh with hv | hv | hv <;> rcases hs with hs | hs <;>
     norm_num [raw,I,base,hv,hs]
 
-theorem defect_nonneg (v c : ix n → ℤ) : 0≤defect v c := by
+public theorem defect_nonneg (v c : ix n → ℤ) : 0≤defect v c := by
   have h1 : 0≤∑ j, raw (v j) 1 (c j) := sum_nonneg (fun j _ => raw_nn _ _ _)
   have h2 : 0≤∑ j, raw (v j) 2 (c j) := sum_nonneg (fun j _ => raw_nn _ _ _)
   have hz : 0≤zcount v := sum_nonneg (fun j _ => (ind_bounds (v j=0)).1)
@@ -3383,7 +3384,7 @@ theorem defect_nonneg (v c : ix n → ℤ) : 0≤defect v c := by
   unfold defect
   omega
 
-theorem row_weak_charge (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
+public theorem row_weak_charge (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
     (hA : ∀ i j, 0≤A i j ∧ A i j≤2)
     (hr : ∀ i, 0≤r i ∧ r i≤2) (hc : ∀ j, c j=0 ∨ c j=2) :
     G A r c+E A r c ≤ (∑ i, ∑ j, raw (A i j) (r i) (c j))+
@@ -3411,7 +3412,7 @@ theorem forward_weak_charge (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
   unfold score
   omega
 
-theorem backward_weak_charge (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
+public theorem backward_weak_charge (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
     (hA : ∀ i j, 0≤A i j ∧ A i j≤2)
     (hr : ∀ i, 0≤r i ∧ r i≤2) (hc : ∀ j, c j=0 ∨ c j=2) :
     G A r c+E A r c+penalty A r ≤ score (trans A) c r+cnt r 2 := by
@@ -3461,7 +3462,7 @@ theorem row_zero_bound (v c : ix n → ℤ) :
     intro j _
     by_cases h : c j=0 <;> by_cases hv : v j=0 <;> simp [I,h,hv]
 
-theorem total_mass_bound (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
+public theorem total_mass_bound (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
     (hA : ∀ i j, 0≤A i j ∧ A i j≤2) :
     cnt r 0*cnt c 0-Z A r c ≤ E A r c ∧
     Z A r c≤cnt r 0*cnt c 0 ∧
@@ -3486,7 +3487,7 @@ theorem total_mass_bound (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
   unfold cnt Z E penalty at *
   exact ⟨h1,h2,h3⟩
 
-theorem G_nonneg (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : 0≤G A r c :=
+public theorem G_nonneg (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : 0≤G A r c :=
   sum_nonneg (fun i _ => mul_nonneg (ind_bounds _).1 (defect_nonneg _ _))
 
 theorem small_forward_budget (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
@@ -3541,20 +3542,20 @@ theorem small_backward_budget (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
     omega
 
 end WeakWitness
-end M10ReserveCut
+end MyersonSupportReserveCut
 
-namespace M10ReserveCut
+namespace MyersonSupportReserveCut
 section WeakMajority
 variable {n : ℕ}
 
-def word (c : ix n → ℤ) (j : ix n) : ℤ := if c j=2 then 2 else 1
-def repeated (v c : ix n → ℤ) : Prop := ∀ j, v j=word c j
-noncomputable def repeatCount (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : ℤ :=
+@[expose] public def word (c : ix n → ℤ) (j : ix n) : ℤ := if c j=2 then 2 else 1
+@[expose] public def repeated (v c : ix n → ℤ) : Prop := ∀ j, v j=word c j
+@[expose] public noncomputable def repeatCount (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : ℤ :=
   by classical exact ∑ i, I (r i≠0 ∧ repeated (A i) c)
-def denseCount (A : ix n → ix n → ℤ) (r : ix n → ℤ) : ℤ :=
+@[expose] public def denseCount (A : ix n → ix n → ℤ) (r : ix n → ℤ) : ℤ :=
   ∑ i, I (r i≠0 ∧ rz A i=0)
 
-theorem word_sum (c : ix n → ℤ) : (∑ j, word c j)=(n:ℤ)+cnt c 2 := by
+public theorem word_sum (c : ix n → ℤ) : (∑ j, word c j)=(n:ℤ)+cnt c 2 := by
   calc
     _ = ∑ j, (1+I (c j=2)) := by
       apply sum_congr rfl
@@ -3580,7 +3581,7 @@ theorem dense_raw2 (v s : ℤ) (hv : 0≤v ∧ v≤2) (hn : v≠0)
   rcases hh with hv | hv <;> rcases hs with hs | hs <;>
     norm_num [hv,hs,raw,I]
 
-theorem defect_zero_iff (v c : ix n → ℤ)
+public theorem defect_zero_iff (v c : ix n → ℤ)
     (hv : ∀ j, 0≤v j ∧ v j≤2) (hc : ∀ j, c j=0 ∨ c j=2) :
     defect v c=0 ↔ repeated v c := by
   have hz : 0≤zcount v := sum_nonneg (fun j _ => (ind_bounds _).1)
@@ -3628,7 +3629,7 @@ theorem defect_zero_iff (v c : ix n → ℤ)
     rw [hw0]
     omega
 
-theorem dense_defect_ge_two (v c : ix n → ℤ)
+public theorem dense_defect_ge_two (v c : ix n → ℤ)
     (hv : ∀ j, 0≤v j ∧ v j≤2) (hc : ∀ j, c j=0 ∨ c j=2)
     (hn : zcount v=0) (hf : 1≤cnt c 2)
     (hmod : (∑ j, v j)%3=((n:ℤ)+cnt c 2)%3)
@@ -3660,7 +3661,7 @@ theorem repeatCount_nonneg (A : ix n → ix n → ℤ) (r c : ix n → ℤ) :
   classical
   exact sum_nonneg (fun i _ => (ind_bounds _).1)
 
-theorem repeatCount_pos_witness (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
+public theorem repeatCount_pos_witness (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
     (hh : 0<repeatCount A r c) : ∃ i, r i≠0 ∧ repeated (A i) c := by
   classical
   by_contra h
@@ -3675,7 +3676,7 @@ theorem repeatCount_pos_witness (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
       simp [I,hr,hn]
   omega
 
-theorem defect_count_bound (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
+public theorem defect_count_bound (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
     (hA : ∀ i j, 0≤A i j ∧ A i j≤2) (hc : ∀ j, c j=0 ∨ c j=2) :
     (n:ℤ)-cnt r 0-repeatCount A r c≤G A r c := by
   classical
@@ -3694,7 +3695,7 @@ theorem defect_count_bound (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
   simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,mul_one] at hs
   exact hs
 
-theorem dense_defect_count_bound (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
+public theorem dense_defect_count_bound (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
     (hA : ∀ i j, 0≤A i j ∧ A i j≤2) (hc : ∀ j, c j=0 ∨ c j=2)
     (hf : 1≤cnt c 2)
     (hmod : ∀ i, (∑ j, A i j)%3=((n:ℤ)+cnt c 2)%3) :
@@ -3755,7 +3756,7 @@ theorem no_empty_support (A : ix n → ix n → ℤ) (r c : ix n → ℤ) (m : �
   change cnt r 0*3≤E A r c at hsum
   omega
 
-theorem penalty_nonneg (A : ix n → ix n → ℤ) (r : ix n → ℤ) :
+public theorem penalty_nonneg (A : ix n → ix n → ℤ) (r : ix n → ℤ) :
     0≤penalty A r := sum_nonneg (fun i _ => mul_nonneg (ind_bounds _).1 (k_w _ (rz_nn A i)).1)
 
 theorem nonempty_support_of_negative (A : ix n → ix n → ℤ) (r c : ix n → ℤ) (m : ℤ)
@@ -3801,14 +3802,14 @@ theorem weak_majority_of_budget (A : ix n → ix n → ℤ) (r c : ix n → ℤ)
   omega
 
 end WeakMajority
-end M10ReserveCut
+end MyersonSupportReserveCut
 
-namespace M10ReserveCut
+namespace MyersonSupportReserveCut
 section WitnessAssembly
 variable {n : ℕ}
-def allDense (A : ix n → ix n → ℤ) : ℤ := ∑ i, I (rz A i=0)
+@[expose] public def allDense (A : ix n → ix n → ℤ) : ℤ := ∑ i, I (rz A i=0)
 
-theorem allDense_le (A : ix n → ix n → ℤ) (r : ix n → ℤ) :
+public theorem allDense_le (A : ix n → ix n → ℤ) (r : ix n → ℤ) :
     allDense A≤denseCount A r+cnt r 0 := by
   unfold allDense denseCount cnt
   rw [←sum_add_distrib]
@@ -3816,7 +3817,7 @@ theorem allDense_le (A : ix n → ix n → ℤ) (r : ix n → ℤ) :
   intro i _
   by_cases h : r i=0 <;> by_cases h0 : rz A i=0 <;> simp [I,h,h0]
 
-def WeakCert (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : Prop :=
+@[expose] public def WeakCert (A : ix n → ix n → ℤ) (r c : ix n → ℤ) : Prop :=
   (∀ i, 0≤r i ∧ r i≤2) ∧ (∀ j, c j=0 ∨ c j=2) ∧ cnt r 0≤1 ∧
   1≤cnt c 2 ∧ cnt c 2%3=1 ∧ G A r c≤(n:ℤ)-3*cnt c 2-1 ∧
   3*cnt c 2≤repeatCount A r c ∧ allDense A<2*repeatCount A r c
@@ -3863,7 +3864,7 @@ theorem weakCert_of_actual_negative_cut (A : ix n → ix n → ℤ) (r c : ix n 
     have hd := allDense_le (trans A) c
     exact ⟨hc,hrs,hp,hf,hm.2.1,hg,hm.1,by omega⟩
 
-def opp (A : ix n → ix n → ℤ) : ix n → ix n → ℤ := fun i j => (-A i j)%3
+@[expose] public def opp (A : ix n → ix n → ℤ) : ix n → ix n → ℤ := fun i j => (-A i j)%3
 
 theorem opp_zero_iff (A : ix n → ix n → ℤ) (i j : ix n)
     (hA : 0≤A i j ∧ A i j≤2) : opp A i j=0 ↔ A i j=0 := by
@@ -3882,7 +3883,7 @@ theorem allDense_opp (A : ix n → ix n → ℤ)
     simp [I,opp_zero_iff A i j (hA i j)]
   rw [h]
 
-theorem repeatCount_le_size (A : ix n → ix n → ℤ) (r c : ix n → ℤ) :
+public theorem repeatCount_le_size (A : ix n → ix n → ℤ) (r c : ix n → ℤ) :
     repeatCount A r c≤(n:ℤ) := by
   classical
   have h : repeatCount A r c≤∑ _i : ix n, (1:ℤ) :=
@@ -4005,9 +4006,9 @@ theorem opposite_axis_nesting (A : ix n → ix n → ℤ) (r c u v : ix n → �
       simp [I,hj,h] at hp
 
 end WitnessAssembly
-end M10ReserveCut
+end MyersonSupportReserveCut
 
-namespace M10ReserveCut
+namespace MyersonSupportReserveCut
 section NestingBudget
 variable {n : ℕ}
 
@@ -4088,7 +4089,7 @@ theorem secondary_defect_of_hit (A : ix n → ix n → ℤ) (r c v : ix n → �
   change 2≤min ((∑ i, raw (B j i) 1 (v i))+w (zcount (B j))) ((∑ i, raw (B j i) 2 (v i))+1)
   omega
 
-noncomputable def hitCount (A : ix n → ix n → ℤ) (c v : ix n → ℤ) : ℤ :=
+@[expose] public noncomputable def hitCount (A : ix n → ix n → ℤ) (c v : ix n → ℤ) : ℤ :=
   by classical exact ∑ j, I (c j≠2 ∧ ∃ i, v i=2 ∧ A i j≠0)
 
 theorem secondary_outside_support_budget (A : ix n → ix n → ℤ) (r c u v : ix n → ℤ)
@@ -4135,27 +4136,27 @@ theorem secondary_outside_support_budget (A : ix n → ix n → ℤ) (r c u v : 
   omega
 
 end NestingBudget
-end M10ReserveCut
+end MyersonSupportReserveCut
 
-namespace M10ReserveCut
+namespace MyersonSupportReserveCut
 section GraphCut
 variable {n : ℕ}
 
 -- Membership of the four vertex groups in an arbitrary source-side cut.
 -- Source is included, sink excluded; no normalized shape is assumed.
-def rowStatus (r r2 : Bool) : ℤ := if r then (if r2 then 2 else 1) else 0
-def colStatus (c c2 : Bool) : ℤ := if c then 0 else (if c2 then 1 else 2)
+@[expose] public def rowStatus (r r2 : Bool) : ℤ := if r then (if r2 then 2 else 1) else 0
+@[expose] public def colStatus (c c2 : Bool) : ℤ := if c then 0 else (if c2 then 1 else 2)
 
-def graphRowCost (m : ℤ) (v : ix n → ℤ) (r r2 : Bool) : ℤ :=
+@[expose] public def graphRowCost (m : ℤ) (v : ix n → ℤ) (r r2 : Bool) : ℤ :=
   I (r=false)*t v+I (r=true ∧ r2=false)*(2*m-t v-k (zcount v))
-def graphColCost (m : ℤ) (v : ix n → ℤ) (c c2 : Bool) : ℤ :=
+@[expose] public def graphColCost (m : ℤ) (v : ix n → ℤ) (c c2 : Bool) : ℤ :=
   I (c=true)*(t v+k (zcount v))+I (c2=true ∧ c=false)*(2*m-t v-k (zcount v))
-def graphCellCost (v : ℤ) (r r2 c c2 : Bool) : ℤ :=
+@[expose] public def graphCellCost (v : ℤ) (r r2 c c2 : Bool) : ℤ :=
   I ((v=1 ∧ r=true ∧ c=false) ∨ (v=2 ∧ r2=true ∧ c2=false))
 
-theorem rowStatus_range (r r2 : Bool) : 0≤rowStatus r r2 ∧ rowStatus r r2≤2 := by
+public theorem rowStatus_range (r r2 : Bool) : 0≤rowStatus r r2 ∧ rowStatus r r2≤2 := by
   cases r <;> cases r2 <;> norm_num [rowStatus]
-theorem colStatus_range (c c2 : Bool) : 0≤colStatus c c2 ∧ colStatus c c2≤2 := by
+public theorem colStatus_range (c c2 : Bool) : 0≤colStatus c c2 ∧ colStatus c c2≤2 := by
   cases c <;> cases c2 <;> norm_num [colStatus]
 
 theorem graph_row_normalization (m : ℤ) (v : ix n → ℤ) (r r2 : Bool) :
@@ -4164,13 +4165,13 @@ theorem graph_row_normalization (m : ℤ) (v : ix n → ℤ) (r r2 : Bool) :
 theorem graph_col_normalization (m : ℤ) (v : ix n → ℤ) (c c2 : Bool) :
     graphColCost m v c c2=capC m v (colStatus c c2) := by
   cases c <;> cases c2 <;> simp [graphColCost,capC,colStatus,I]
-theorem graph_cell_normalization (v : ℤ) (r r2 c c2 : Bool) :
+public theorem graph_cell_normalization (v : ℤ) (r r2 c c2 : Bool) :
     cross v (rowStatus r r2) (colStatus c c2)≤graphCellCost v r r2 c c2 := by
   by_cases h1 : v=1 <;> by_cases h2 : v=2 <;>
     cases r <;> cases r2 <;> cases c <;> cases c2 <;>
     simp_all [cross,graphCellCost,rowStatus,colStatus,I]
 
-def graphCut (A : ix n → ix n → ℤ) (m : ℤ)
+@[expose] public def graphCut (A : ix n → ix n → ℤ) (m : ℤ)
     (r r2 c c2 : ix n → Bool) : ℤ :=
   (∑ i, graphRowCost m (A i) (r i) (r2 i))+
   (∑ j, graphColCost m (fun i => A i j) (c j) (c2 j))+
@@ -4206,11 +4207,11 @@ theorem weakCert_of_graph_cut (A : ix n → ix n → ℤ) (m : ℤ)
     hR hC hRn hCn (by omega)
 
 end GraphCut
-end M10ReserveCut
+end MyersonSupportReserveCut
 
-namespace M10LowerReserve
+namespace MyersonSupportLowerReserve
 
-def reserve (z : ℤ) : ℤ := if z ≤ 1 then 0 else (z+2)/3
+@[expose] public def reserve (z : ℤ) : ℤ := if z ≤ 1 then 0 else (z+2)/3
 def zeroCost (z : ℤ) : ℤ := 2*z-3*reserve z
 
 theorem reserve_bounds (z : ℤ) (hz : 0 ≤ z) :
@@ -4283,7 +4284,7 @@ theorem multiple_three (H : ℤ) (h : -2 ≤ H) (hm : H%3=0) : 0 ≤ H := by ome
 theorem two_column_upper (h a v : ℤ) (hh : 3 ≤ h) (ha : 0 ≤ a)
     (hv : 3*v ≤ h-a+5) : v ≤ h := by omega
 
-theorem near_gap_bounds (f j s b D : ℤ) (hf : 4 ≤ f)
+public theorem near_gap_bounds (f j s b D : ℤ) (hf : 4 ≤ f)
     (hs : 1 ≤ s) (hj : 3*s ≤ j) (hjf : j ≤ f) (hb : 0 ≤ b)
     (hD : 3*f+(j-1)*s-j ≤ D)
     (hDb : 0 < b → 3*f+(j-1)*s+(2*j-1)*b-2*j ≤ D) :
@@ -4337,7 +4338,7 @@ def lineCell (a s : ℤ) : ℤ :=
 def baseCell (a : ℤ) : ℤ := if a=1 then 2 else if a=2 then 1 else 0
 def crossing (a r c : ℤ) : ℤ :=
   if (a=1 ∧ 1≤r ∧ 1≤c) ∨ (a=2 ∧ r=2 ∧ c=2) then 1 else 0
-def normalized (a r c : ℤ) : ℤ :=
+@[expose] public def normalized (a r c : ℤ) : ℤ :=
   if a=0 then 2*(if r=1 then 1 else 0)+2*(if c=1 then 1 else 0)
   else if a=1 then (if 1≤r ∧ 1≤c then 1 else 0)+2*(if r=0 ∧ c=0 then 1 else 0)
   else 2*(if r=2 ∧ c=2 then 1 else 0)+(if r≤1 ∧ c≤1 then 1 else 0)
@@ -4353,41 +4354,41 @@ theorem normalized_identity (a r c : ℤ)
     rcases cc with hC | hC | hC <;> simp [hA,hR,hC,lineCell,baseCell,crossing,normalized] <;> omega
 
 
-end M10LowerReserve
+end MyersonSupportLowerReserve
 
-namespace M10ConcreteReserve
-open Finset BigOperators M10ReserveCut M10LiftBridge
+namespace MyersonSupportConcreteReserve
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge
 
-abbrev V (n : ℕ) := Bool ⊕ (Fin 4 × Fin n)
-abbrev E (n : ℕ) := (Fin 4 × Fin n) ⊕ ((Fin n × Fin n) ⊕ Unit)
-def source {n : ℕ} : V n := Sum.inl true
-def sink {n : ℕ} : V n := Sum.inl false
-def node {n : ℕ} (a : Fin 4) (i : Fin n) : V n := Sum.inr (a,i)
-def edge {n : ℕ} (a : Fin 4) (i : Fin n) : E n := Sum.inl (a,i)
-def cell {n : ℕ} (i j : Fin n) : E n := Sum.inr (Sum.inl (i,j))
-def ret {n : ℕ} : E n := Sum.inr (Sum.inr ())
+public abbrev V (n : ℕ) := Bool ⊕ (Fin 4 × Fin n)
+public abbrev E (n : ℕ) := (Fin 4 × Fin n) ⊕ ((Fin n × Fin n) ⊕ Unit)
+@[expose] public def source {n : ℕ} : V n := Sum.inl true
+@[expose] public def sink {n : ℕ} : V n := Sum.inl false
+@[expose] public def node {n : ℕ} (a : Fin 4) (i : Fin n) : V n := Sum.inr (a,i)
+@[expose] public def edge {n : ℕ} (a : Fin 4) (i : Fin n) : E n := Sum.inl (a,i)
+@[expose] public def cell {n : ℕ} (i j : Fin n) : E n := Sum.inr (Sum.inl (i,j))
+@[expose] public def ret {n : ℕ} : E n := Sum.inr (Sum.inr ())
 variable {n : ℕ}
-def rows (A : ix n → ix n → ℤ) (a : Fin 4) (i : Fin n) : ix n → ℤ :=
+@[expose] public def rows (A : ix n → ix n → ℤ) (a : Fin 4) (i : Fin n) : ix n → ℤ :=
   if a.val < 2 then A i else fun j => A j i
-def src (A : ix n → ix n → ℤ) : E n → V n
+@[expose] public def src (A : ix n → ix n → ℤ) : E n → V n
   | .inl (a,i) => if a=0 then source else if a=1 then node 0 i else if a=2 then node 2 i else node 3 i
   | .inr (.inl (i,j)) => if A i j=2 then node 1 i else node 0 i
   | .inr (.inr _) => sink
-def dst (A : ix n → ix n → ℤ) : E n → V n
+@[expose] public def dst (A : ix n → ix n → ℤ) : E n → V n
   | .inl (a,i) => if a=0 then node 0 i else if a=1 then node 1 i else if a=2 then node 3 i else sink
   | .inr (.inl (i,j)) => if A i j=2 then node 2 j else node 3 j
   | .inr (.inr _) => source
-def loZ (A : ix n → ix n → ℤ) : E n → ℤ
+@[expose] public def loZ (A : ix n → ix n → ℤ) : E n → ℤ
   | .inl (a,i) => if a=0 ∨ a=3 then t (rows A a i) else 0
   | .inr _ => 0
-def D (A : ix n → ix n → ℤ) : ℤ := ∑ i, t (A i)
-def hiZ (A : ix n → ix n → ℤ) (m : ℕ) : E n → ℤ
+@[expose] public def D (A : ix n → ix n → ℤ) : ℤ := ∑ i, t (A i)
+@[expose] public def hiZ (A : ix n → ix n → ℤ) (m : ℕ) : E n → ℤ
   | .inl (a,i) => if a=0 ∨ a=3 then t (rows A a i)+k (zcount (rows A a i))
     else 2*(m:ℤ)-t (rows A a i)-k (zcount (rows A a i))
   | .inr (.inl (i,j)) => I (A i j≠0)
   | .inr (.inr _) => D A+D (trans A)
 
-theorem sum_edges (f : E n → ℤ) :
+public theorem sum_edges (f : E n → ℤ) :
     (∑ e, f e)=(∑ i, f (edge 0 i))+(∑ i, f (edge 1 i))+
        (∑ i, f (edge 2 i))+(∑ i, f (edge 3 i))+
        (∑ i, ∑ j, f (cell i j))+f ret := by
@@ -4395,7 +4396,7 @@ theorem sum_edges (f : E n → ℤ) :
   simp [E,edge,cell,ret,Fintype.sum_sum_type,Fintype.sum_prod_type,h4]
   ring
 
-theorem line_nonneg (v : ix n → ℤ) (m : ℕ) (hn : (n:ℤ)=3*(m:ℤ)+2)
+public theorem line_nonneg (v : ix n → ℤ) (m : ℕ) (hn : (n:ℤ)=3*(m:ℤ)+2)
     (hv : ∀ j, 0≤v j ∧ v j≤2) (hres : (∑ j,v j)%3=0) (hne : ∃ j,v j≠0) :
     0≤t v ∧ 0≤k (zcount v) ∧ 0≤2*(m:ℤ)-t v-k (zcount v) := by
   let a := cnt v 1
@@ -4421,29 +4422,29 @@ theorem line_nonneg (v : ix n → ℤ) (m : ℕ) (hn : (n:ℤ)=3*(m:ℤ)+2)
   have hb : 0≤b := cnt_nn v 2
   have hz : 0≤z := cnt_nn v 0
   have hpos : 0<a+b := by omega
-  have hcap := M10LowerReserve.line_caps a b z (m:ℤ) ha hb hz (by omega) hpos (by omega)
+  have hcap := MyersonSupportLowerReserve.line_caps a b z (m:ℤ) ha hb hz (by omega) hpos (by omega)
   change 0≤((∑ j,base (v j))-3)/3 ∧ 0≤k z ∧ 0≤2*(m:ℤ)-((∑ j,base (v j))-3)/3-k z
   rw [hbase]
   have hk := (k_w z hz).1
-  have he : k z=M10LowerReserve.reserve z := rfl
+  have he : k z=MyersonSupportLowerReserve.reserve z := rfl
   rw [he]
   omega
 
 -- These two assertions are the only numerical capacity premises needed below.
-def Good (A : ix n → ix n → ℤ) (m : ℕ) : Prop :=
+@[expose] public def Good (A : ix n → ix n → ℤ) (m : ℕ) : Prop :=
   (∀ i j, 0≤A i j ∧ A i j≤2) ∧
   (∀ i, 0≤t (A i) ∧ 0≤k (zcount (A i)) ∧ 0≤2*(m:ℤ)-t (A i)-k (zcount (A i))) ∧
   (∀ j, 0≤t (fun i => A i j) ∧ 0≤k (zcount (fun i => A i j)) ∧
     0≤2*(m:ℤ)-t (fun i => A i j)-k (zcount (fun i => A i j)))
 
-theorem good_of_margins (A : ix n → ix n → ℤ) (m : ℕ)
+public theorem good_of_margins (A : ix n → ix n → ℤ) (m : ℕ)
     (hn : (n:ℤ)=3*(m:ℤ)+2) (hA : ∀ i j, 0≤A i j ∧ A i j≤2)
     (hR : ∀ i, (∑ j,A i j)%3=0) (hC : ∀ j, (∑ i,A i j)%3=0)
     (hRn : ∀ i, ∃ j,A i j≠0) (hCn : ∀ j, ∃ i,A i j≠0) : Good A m :=
   ⟨hA,fun i => line_nonneg (A i) m hn (hA i) (hR i) (hRn i),
     fun j => line_nonneg (fun i => A i j) m hn (fun i => hA i j) (hC j) (hCn j)⟩
 
-theorem caps_valid (A : ix n → ix n → ℤ) (m : ℕ) (h : Good A m) (e : E n) :
+public theorem caps_valid (A : ix n → ix n → ℤ) (m : ℕ) (h : Good A m) (e : E n) :
     0≤loZ A e ∧ loZ A e≤hiZ A m e := by
   rcases e with ⟨a,i⟩ | (⟨i,j⟩ | u)
   · have hr := h.2.1 i
@@ -4455,11 +4456,11 @@ theorem caps_valid (A : ix n → ix n → ℤ) (m : ℕ) (h : Good A m) (e : E n
     have h2 : 0≤D (trans A) := sum_nonneg (fun i _ => (h.2.2 i).1)
     simp [loZ,hiZ]; omega
 
-def Net (A : ix n → ix n → ℤ) (m : ℕ) (x : E n → ℤ) : Prop :=
+@[expose] public def Net (A : ix n → ix n → ℤ) (m : ℕ) (x : E n → ℤ) : Prop :=
   (∀ e, loZ A e≤x e ∧ x e≤hiZ A m e) ∧
   ∀ v, balance (src A) (dst A) x v=0
 
-theorem network_or_bad_cut (A : ix n → ix n → ℤ) (m : ℕ) (h : Good A m) :
+public theorem network_or_bad_cut (A : ix n → ix n → ℤ) (m : ℕ) (h : Good A m) :
     (∃ x, Net A m x) ∨
     ∃ S : Finset (V n), inCut (src A) (dst A) (hiZ A m) S <
        outCut (src A) (dst A) (loZ A) S := by
@@ -4479,10 +4480,10 @@ theorem network_or_bad_cut (A : ix n → ix n → ℤ) (m : ℕ) (h : Good A m) 
     push_neg at hh
     exact hh
 
-end M10ConcreteReserve
+end MyersonSupportConcreteReserve
 
-namespace M10ConcreteReserve
-open Finset BigOperators M10ReserveCut M10LiftBridge
+namespace MyersonSupportConcreteReserve
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge
 variable {n : ℕ}
 
 theorem pick_row (p : Fin n → Fin n → Prop) [DecidableRel p] (f : Fin n → Fin n → ℤ) (i : Fin n) :
@@ -4493,12 +4494,12 @@ theorem pick_row (p : Fin n → Fin n → Prop) [DecidableRel p] (f : Fin n → 
   simp_rw [he]
   simp
 
-theorem pick_col (p : Fin n → Fin n → Prop) [DecidableRel p] (f : Fin n → Fin n → ℤ) (j : Fin n) :
+public theorem pick_col (p : Fin n → Fin n → Prop) [DecidableRel p] (f : Fin n → Fin n → ℤ) (j : Fin n) :
     (∑ a, ∑ b, if p a b ∧ b=j then f a b else 0)=∑ a, if p a j then f a j else 0 := by
   rw [sum_comm]
   exact pick_row (fun b a => p a b) (fun b a => f a b) j
 
-theorem row0_balance (A : ix n → ix n → ℤ) (x : E n → ℤ) (i : Fin n) :
+public theorem row0_balance (A : ix n → ix n → ℤ) (x : E n → ℤ) (i : Fin n) :
     balance (src A) (dst A) x (node 0 i) =
       x (edge 1 i)+(∑ j, if A i j=2 then 0 else x (cell i j))-x (edge 0 i) := by
   classical
@@ -4512,7 +4513,7 @@ theorem row0_balance (A : ix n → ix n → ℤ) (x : E n → ℤ) (i : Fin n) :
   all_goals ring
 
 
-theorem row1_balance (A : ix n → ix n → ℤ) (x : E n → ℤ) (i : Fin n) :
+public theorem row1_balance (A : ix n → ix n → ℤ) (x : E n → ℤ) (i : Fin n) :
     balance (src A) (dst A) x (node 1 i) =
       (∑ j, if A i j=2 then x (cell i j) else 0)-x (edge 1 i) := by
   classical
@@ -4526,7 +4527,7 @@ theorem row1_balance (A : ix n → ix n → ℤ) (x : E n → ℤ) (i : Fin n) :
   all_goals ring
 
 
-theorem col2_balance (A : ix n → ix n → ℤ) (x : E n → ℤ) (j : Fin n) :
+public theorem col2_balance (A : ix n → ix n → ℤ) (x : E n → ℤ) (j : Fin n) :
     balance (src A) (dst A) x (node 2 j) =
       x (edge 2 j)-(∑ i, if A i j=2 then x (cell i j) else 0) := by
   classical
@@ -4540,7 +4541,7 @@ theorem col2_balance (A : ix n → ix n → ℤ) (x : E n → ℤ) (j : Fin n) :
   all_goals ring
 
 
-theorem col3_balance (A : ix n → ix n → ℤ) (x : E n → ℤ) (j : Fin n) :
+public theorem col3_balance (A : ix n → ix n → ℤ) (x : E n → ℤ) (j : Fin n) :
     balance (src A) (dst A) x (node 3 j) =
       x (edge 3 j)-x (edge 2 j)-(∑ i, if A i j=2 then 0 else x (cell i j)) := by
   classical
@@ -4554,7 +4555,7 @@ theorem col3_balance (A : ix n → ix n → ℤ) (x : E n → ℤ) (j : Fin n) :
   all_goals ring
 
 
-theorem target_eq_t (v : ix n → ℤ) (m : ℕ) (hv : ∀ i, 0≤v i ∧ v i≤2) :
+public theorem target_eq_t (v : ix n → ℤ) (m : ℕ) (hv : ∀ i, 0≤v i ∧ v i≤2) :
     target v (2*m) (2*m+3)=t v := by
   have he : (∑ i, mass (v i))=∑ i, base (v i) := by
     apply sum_congr rfl
@@ -4567,11 +4568,11 @@ theorem target_eq_t (v : ix n → ℤ) (m : ℕ) (hv : ∀ i, 0≤v i ∧ v i≤
   congr 1
   ring
 
-theorem network_to_signed (A : ix n → ix n → ℤ) (m : ℕ)
+public theorem network_to_signed (A : ix n → ix n → ℤ) (m : ℕ)
     (h : Good A m) (hR : ∀ i, (∑ j,A i j)%3=0) (hC : ∀ j, (∑ i,A i j)%3=0)
     (x : E n → ℤ) (hx : Net A m x) :
     ∃ L R : List (Equiv.Perm (ix n)), L.length=2*m ∧ R.length=2*m+3 ∧
-      ∀ i j, (M10.countEntry L i j-M10.countEntry R i j)%3=A i j := by
+      ∀ i j, (MyersonSupport.countEntry L i j-MyersonSupport.countEntry R i j)%3=A i j := by
   let X (i j : ix n) := x (cell i j)
   have hb (i j : ix n) : Bit (A i j) (X i j) := by
     have hh := hx.1 (cell i j)
@@ -4630,25 +4631,25 @@ theorem network_to_signed (A : ix n → ix n → ℤ) (m : ℕ)
     push_cast
     omega
 
-end M10ConcreteReserve
+end MyersonSupportConcreteReserve
 
-namespace M10ConcreteReserve
-open Finset BigOperators M10ReserveCut M10LiftBridge
+namespace MyersonSupportConcreteReserve
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge
 variable {n : ℕ}
 
-def delta (A : ix n → ix n → ℤ) (m : ℕ) (S : Finset (V n)) (e : E n) : ℤ :=
+@[expose] public def delta (A : ix n → ix n → ℤ) (m : ℕ) (S : Finset (V n)) (e : E n) : ℤ :=
   (if src A e∉S ∧ dst A e∈S then hiZ A m e else 0)-
   (if src A e∈S ∧ dst A e∉S then loZ A e else 0)
 
-def inside (S : Finset (V n)) (a : Fin 4) (i : Fin n) : Bool := decide (node a i∈S)
-def outside (S : Finset (V n)) (a : Fin 4) (i : Fin n) : Bool := decide (node a i∉S)
+@[expose] public def inside (S : Finset (V n)) (a : Fin 4) (i : Fin n) : Bool := decide (node a i∈S)
+@[expose] public def outside (S : Finset (V n)) (a : Fin 4) (i : Fin n) : Bool := decide (node a i∉S)
 
-theorem delta_sum (A : ix n → ix n → ℤ) (m : ℕ) (S : Finset (V n)) :
+public theorem delta_sum (A : ix n → ix n → ℤ) (m : ℕ) (S : Finset (V n)) :
     (∑ e, delta A m S e)=inCut (src A) (dst A) (hiZ A m) S-outCut (src A) (dst A) (loZ A) S := by
   unfold delta inCut outCut
   rw [sum_sub_distrib]
 
-theorem cut_both_inside (A : ix n → ix n → ℤ) (m : ℕ) (S : Finset (V n))
+public theorem cut_both_inside (A : ix n → ix n → ℤ) (m : ℕ) (S : Finset (V n))
     (hA : ∀ i j, 0≤A i j ∧ A i j≤2)
     (hs : source∈S) (ht : sink∈S) :
     (∑ e, delta A m S e) =
@@ -4682,7 +4683,7 @@ theorem cut_both_inside (A : ix n → ix n → ℤ) (m : ℕ) (S : Finset (V n))
   simp only [hx]
   linarith
 
-theorem cut_both_outside (A : ix n → ix n → ℤ) (m : ℕ) (S : Finset (V n))
+public theorem cut_both_outside (A : ix n → ix n → ℤ) (m : ℕ) (S : Finset (V n))
     (hA : ∀ i j, 0≤A i j ∧ A i j≤2)
     (hs : source∉S) (ht : sink∉S) :
     (∑ e, delta A m S e) =
@@ -4713,12 +4714,12 @@ theorem cut_both_outside (A : ix n → ix n → ℤ) (m : ℕ) (S : Finset (V n)
   rw [sum_add_distrib] at hrr
   rw [sum_add_distrib,sum_sub_distrib] at hcc
   rw [sum_edges,hret]
-  unfold graphCut D M10ReserveCut.trans
+  unfold graphCut D MyersonSupportReserveCut.trans
   simp only [hx]
   rw [sum_comm (f:=fun i j => graphCellCost (A i j) (inside S 3 j) (inside S 2 j) (inside S 0 i) (inside S 1 i))]
   linarith
 
-theorem mixed_cut_nonneg (A : ix n → ix n → ℤ) (m : ℕ) (h : Good A m) (S : Finset (V n))
+public theorem mixed_cut_nonneg (A : ix n → ix n → ℤ) (m : ℕ) (h : Good A m) (S : Finset (V n))
     (hmix : (source∈S ∧ sink∉S) ∨ (source∉S ∧ sink∈S)) :
     outCut (src A) (dst A) (loZ A) S ≤ inCut (src A) (dst A) (hiZ A m) S := by
   classical
@@ -4782,9 +4783,9 @@ theorem bad_cut_to_weak (A : ix n → ix n → ℤ) (m : ℕ)
       · exact Or.inr ⟨_,_,h⟩
       · exact Or.inl ⟨_,_,h⟩
 
-def Signed (A : ix n → ix n → ℤ) (P Q : ℕ) : Prop :=
+@[expose] public def Signed (A : ix n → ix n → ℤ) (P Q : ℕ) : Prop :=
   ∃ L R : List (Equiv.Perm (ix n)), L.length=P ∧ R.length=Q ∧
-    ∀ i j, (M10.countEntry L i j-M10.countEntry R i j)%3=A i j
+    ∀ i j, (MyersonSupport.countEntry L i j-MyersonSupport.countEntry R i j)%3=A i j
 
 theorem signed_or_weak (A : ix n → ix n → ℤ) (m : ℕ)
     (hn : (n:ℤ)=3*(m:ℤ)+2) (hsize : 8≤(n:ℤ))
@@ -4797,10 +4798,10 @@ theorem signed_or_weak (A : ix n → ix n → ℤ) (m : ℕ)
   · exact Or.inl (network_to_signed A m hg hR hC x hx)
   · exact Or.inr (bad_cut_to_weak A m hn hsize hA hR hC hRn hCn S hS)
 
-end M10ConcreteReserve
+end MyersonSupportConcreteReserve
 
-namespace M10ConcreteReserve
-open Finset BigOperators M10ReserveCut M10LiftBridge
+namespace MyersonSupportConcreteReserve
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge
 variable {n : ℕ}
 
 theorem opp_margins (v : ix n → ℤ) (hv : ∀ j, 0≤v j ∧ v j≤2)
@@ -4825,14 +4826,14 @@ theorem signed_opp_swap (A : ix n → ix n → ℤ) (P Q : ℕ)
   omega
 
 def NestedPair (A : ix n → ix n → ℤ) : Prop :=
-  ∃ r c u v, WeakCert A r c ∧ WeakCert (M10ReserveCut.trans (opp A)) u v ∧
-    (((∀ j, u j≠0 ∧ repeated (M10ReserveCut.trans (opp A) j) v → c j=2) ∧
+  ∃ r c u v, WeakCert A r c ∧ WeakCert (MyersonSupportReserveCut.trans (opp A)) u v ∧
+    (((∀ j, u j≠0 ∧ repeated (MyersonSupportReserveCut.trans (opp A) j) v → c j=2) ∧
       (∀ i, r i≠0 ∧ repeated (A i) c → v i≠2)) ∨
-    ((∀ j, u j≠0 ∧ repeated (M10ReserveCut.trans (opp A) j) v → c j≠2) ∧
+    ((∀ j, u j≠0 ∧ repeated (MyersonSupportReserveCut.trans (opp A) j) v → c j≠2) ∧
       (∀ i, r i≠0 ∧ repeated (A i) c → v i=2)))
 
 theorem nested_of_weak_pair (A : ix n → ix n → ℤ) (r c u v : ix n → ℤ)
-    (h1 : WeakCert A r c) (h2 : WeakCert (M10ReserveCut.trans (opp A)) u v) :
+    (h1 : WeakCert A r c) (h2 : WeakCert (MyersonSupportReserveCut.trans (opp A)) u v) :
     NestedPair A := ⟨r,c,u,v,h1,h2,opposite_axis_nesting A r c u v h1 h2⟩
 
 theorem signed_or_nested (A : ix n → ix n → ℤ) (m : ℕ)
@@ -4841,7 +4842,7 @@ theorem signed_or_nested (A : ix n → ix n → ℤ) (m : ℕ)
     (hR : ∀ i, (∑ j,A i j)%3=0) (hC : ∀ j, (∑ i,A i j)%3=0)
     (hRn : ∀ i, ∃ j,A i j≠0) (hCn : ∀ j, ∃ i,A i j≠0) :
     Signed A (2*m) (2*m+3) ∨ Signed A (2*m+3) (2*m) ∨
-    NestedPair A ∨ NestedPair (M10ReserveCut.trans A) := by
+    NestedPair A ∨ NestedPair (MyersonSupportReserveCut.trans A) := by
   have hB : ∀ i j, 0≤opp A i j ∧ opp A i j≤2 := by
     intro i j
     unfold opp
@@ -4869,18 +4870,18 @@ theorem signed_or_nested (A : ix n → ix n → ℤ) (m : ℕ)
     rcases signed_or_weak (opp A) m hn hsize hB hBR hBC hBRn hBCn with h|h|h
     · exact Or.inr (Or.inl (signed_opp_swap A _ _ hA h))
     · obtain ⟨u,v,h2⟩ := h
-      exact Or.inr (Or.inr (Or.inr (nested_of_weak_pair (M10ReserveCut.trans A) r c u v h1 h2)))
+      exact Or.inr (Or.inr (Or.inr (nested_of_weak_pair (MyersonSupportReserveCut.trans A) r c u v h1 h2)))
     · obtain ⟨u,v,h2⟩ := h
-      exact False.elim (same_axis_weak_impossible (M10ReserveCut.trans A) r c u v (fun i j => hA j i) (by omega) h1 h2)
+      exact False.elim (same_axis_weak_impossible (MyersonSupportReserveCut.trans A) r c u v (fun i j => hA j i) (by omega) h1 h2)
 
-end M10ConcreteReserve
+end MyersonSupportConcreteReserve
 
-namespace M10FixedFactor
-open Finset BigOperators M10ReserveCut M10LiftBridge M10ConcreteReserve
+namespace MyersonSupportFixedFactor
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge MyersonSupportConcreteReserve
 
 -- All lower and upper bounds are fixed integers. The witness is scaled
 -- by a positive common denominator, not rounded independently per line.
-theorem scaled_circulation {E0 V0 : Type*} [Fintype E0] [Fintype V0] [DecidableEq V0]
+public theorem scaled_circulation {E0 V0 : Type*} [Fintype E0] [Fintype V0] [DecidableEq V0]
     (src dst : E0 → V0) (lo hi x : E0 → ℤ) (s : ℤ) (hs : 0<s)
     (hl : ∀ e, 0≤lo e) (hx : ∀ e, s*lo e≤x e ∧ x e≤s*hi e)
     (hb : ∀ v, balance src dst x v=0) :
@@ -4928,30 +4929,30 @@ def fixedHi (A : ix n → ix n → ℤ) (dr dc br bc : Fin n → ℤ) : E n → 
   | .inl (a,i) => if a=0 then dr i else if a=1 then br i else if a=2 then bc i else dc i
   | .inr (.inl (i,j)) => I (A i j≠0)
   | .inr (.inr _) => ∑ i, dr i
-def scaledWitness (A F : ix n → ix n → ℤ) : E n → ℤ
+@[expose] public def scaledWitness (A F : ix n → ix n → ℤ) : E n → ℤ
   | .inl (a,i) => if a=0 then ∑ j,F i j else if a=1 then ∑ j,two (A i j) (F i j)
       else if a=2 then ∑ j,two (A j i) (F j i) else ∑ j,F j i
   | .inr (.inl (i,j)) => F i j
   | .inr (.inr _) => ∑ i, ∑ j,F i j
 
-theorem scaledWitness_balance (A F : ix n → ix n → ℤ) (v : V n) :
-    balance (M10ConcreteReserve.src A) (M10ConcreteReserve.dst A) (scaledWitness A F) v=0 := by
+public theorem scaledWitness_balance (A F : ix n → ix n → ℤ) (v : V n) :
+    balance (MyersonSupportConcreteReserve.src A) (MyersonSupportConcreteReserve.dst A) (scaledWitness A F) v=0 := by
   classical
   rcases v with b|⟨a,i⟩
   · cases b
-    · change balance (M10ConcreteReserve.src A) (M10ConcreteReserve.dst A) (scaledWitness A F) sink=0
+    · change balance (MyersonSupportConcreteReserve.src A) (MyersonSupportConcreteReserve.dst A) (scaledWitness A F) sink=0
       unfold balance
       rw [sum_edges,sum_edges]
       simp [src,dst,sink,source,node,edge,cell,ret,scaledWitness,ite_eq_iff]
       rw [sum_comm (f:=F)]
       ring
-    · change balance (M10ConcreteReserve.src A) (M10ConcreteReserve.dst A) (scaledWitness A F) source=0
+    · change balance (MyersonSupportConcreteReserve.src A) (MyersonSupportConcreteReserve.dst A) (scaledWitness A F) source=0
       unfold balance
       rw [sum_edges,sum_edges]
       simp [src,dst,sink,source,node,edge,cell,ret,scaledWitness,ite_eq_iff]
   · have ha : a=0 ∨ a=1 ∨ a=2 ∨ a=3 := by omega
     rcases ha with h|h|h|h <;> subst a
-    · change balance (M10ConcreteReserve.src A) (M10ConcreteReserve.dst A) (scaledWitness A F) (node 0 i)=0
+    · change balance (MyersonSupportConcreteReserve.src A) (MyersonSupportConcreteReserve.dst A) (scaledWitness A F) (node 0 i)=0
       rw [row0_balance]
       norm_num [scaledWitness,edge,cell,two]
       have he : (∑ j, if A i j=2 then F i j else 0)+(∑ j, if A i j=2 then 0 else F i j)=∑ j,F i j := by
@@ -4960,13 +4961,13 @@ theorem scaledWitness_balance (A F : ix n → ix n → ℤ) (v : V n) :
         intro j _
         split <;> simp
       omega
-    · change balance (M10ConcreteReserve.src A) (M10ConcreteReserve.dst A) (scaledWitness A F) (node 1 i)=0
+    · change balance (MyersonSupportConcreteReserve.src A) (MyersonSupportConcreteReserve.dst A) (scaledWitness A F) (node 1 i)=0
       rw [row1_balance]
       norm_num [scaledWitness,edge,cell,two]
-    · change balance (M10ConcreteReserve.src A) (M10ConcreteReserve.dst A) (scaledWitness A F) (node 2 i)=0
+    · change balance (MyersonSupportConcreteReserve.src A) (MyersonSupportConcreteReserve.dst A) (scaledWitness A F) (node 2 i)=0
       rw [col2_balance]
       norm_num [scaledWitness,edge,cell,two]
-    · change balance (M10ConcreteReserve.src A) (M10ConcreteReserve.dst A) (scaledWitness A F) (node 3 i)=0
+    · change balance (MyersonSupportConcreteReserve.src A) (MyersonSupportConcreteReserve.dst A) (scaledWitness A F) (node 3 i)=0
       rw [col3_balance]
       norm_num [scaledWitness,edge,cell,two]
       have he : (∑ j, if A j i=2 then F j i else 0)+(∑ j, if A j i=2 then 0 else F j i)=∑ j,F j i := by
@@ -4976,7 +4977,7 @@ theorem scaledWitness_balance (A F : ix n → ix n → ℤ) (v : V n) :
         split <;> simp
       omega
 
-theorem factor_round_scaled (A F : ix n → ix n → ℤ) (s : ℤ) (hs : 0<s)
+public theorem factor_round_scaled (A F : ix n → ix n → ℤ) (s : ℤ) (hs : 0<s)
     (dr dc br bc : ix n → ℤ)
     (hf : ∀ i j, 0≤F i j ∧ F i j≤s ∧ (A i j=0 → F i j=0))
     (hr : ∀ i, (∑ j,F i j)=s*dr i ∧ (∑ j,two (A i j) (F i j))≤s*br i)
@@ -5020,7 +5021,7 @@ theorem factor_round_scaled (A F : ix n → ix n → ℤ) (s : ℤ) (hs : 0<s)
         exact sum_congr rfl (fun i _ => (hr i).1)
       simp [fixedLo,fixedHi,scaledWitness,he]
       exact mul_nonneg hs.le (sum_nonneg (fun i _ => hdr i))
-  obtain ⟨x,hx,hb⟩ := scaled_circulation (M10ConcreteReserve.src A) (M10ConcreteReserve.dst A)
+  obtain ⟨x,hx,hb⟩ := scaled_circulation (MyersonSupportConcreteReserve.src A) (MyersonSupportConcreteReserve.dst A)
       (fixedLo dr dc) (fixedHi A dr dc br bc) (scaledWitness A F) s hs hl hscaled (scaledWitness_balance A F)
   let X (i j : ix n) := x (cell i j)
   have hbit (i j : ix n) : Bit (A i j) (X i j) := by
@@ -5063,7 +5064,7 @@ theorem factor_round_scaled (A F : ix n → ix n → ℤ) (s : ℤ) (hs : 0<s)
     change 0≤x (edge 2 j) ∧ x (edge 2 j)≤bc j at hb1
     omega
 
-theorem fixed_profile_scaled_to_signed (A F : ix n → ix n → ℤ) (s : ℤ) (hs : 0<s)
+public theorem fixed_profile_scaled_to_signed (A F : ix n → ix n → ℤ) (s : ℤ) (hs : 0<s)
     (P Q : ℕ) (ur uc vr vc : ix n → ℤ)
     (ha : ∀ i j, 0≤A i j ∧ A i j≤2)
     (hR : ∀ i, (∑ j,A i j)%3=((P:ℤ)-(Q:ℤ))%3)
@@ -5085,20 +5086,20 @@ theorem fixed_profile_scaled_to_signed (A F : ix n → ix n → ℤ) (s : ℤ) (
     ⟨hb,hn,hu,hv,fun i => (line_iff_adjusted (A i) (X i) (ur i) (vr i) P Q (ha i) (hR i)).2 (hrow i),
      fun j => (line_iff_adjusted (fun i => A i j) (fun i => X i j) (uc j) (vc j) P Q (fun i => ha i j) (hC j)).2 (hcol j)⟩
 
-end M10FixedFactor
+end MyersonSupportFixedFactor
 
-namespace M10BlockFactor
-open Finset BigOperators M10LiftBridge M10FixedFactor
+namespace MyersonSupportBlockFactor
+open Finset BigOperators MyersonSupportLiftBridge MyersonSupportFixedFactor
 
 variable {I J K : Type*} [Fintype I] [Fintype J] [Fintype K]
   [DecidableEq I] [DecidableEq J] [DecidableEq K]
-abbrev BV (I J K : Type*) := Unit ⊕ (I ⊕ (J ⊕ K))
-abbrev BE (I J K : Type*) := I ⊕ ((I × J) ⊕ (J ⊕ K))
-def root : BV I J K := .inl ()
-def row (i : I) : BV I J K := .inr (.inl i)
-def col (j : J) : BV I J K := .inr (.inr (.inl j))
-def block (k : K) : BV I J K := .inr (.inr (.inr k))
-def bs (g : J → K) : BE I J K → BV I J K
+public abbrev BV (I J K : Type*) := Unit ⊕ (I ⊕ (J ⊕ K))
+public abbrev BE (I J K : Type*) := I ⊕ ((I × J) ⊕ (J ⊕ K))
+@[expose] public def root : BV I J K := .inl ()
+@[expose] public def row (i : I) : BV I J K := .inr (.inl i)
+@[expose] public def col (j : J) : BV I J K := .inr (.inr (.inl j))
+@[expose] public def block (k : K) : BV I J K := .inr (.inr (.inr k))
+@[expose] public def bs (g : J → K) : BE I J K → BV I J K
   | .inl _ => root
   | .inr (.inl (i,_)) => row i
   | .inr (.inr (.inl j)) => col j
@@ -5109,7 +5110,7 @@ def bd (g : J → K) : BE I J K → BV I J K
   | .inr (.inr (.inl j)) => block (g j)
   | .inr (.inr (.inr _)) => root
 
-def arcs {R : Type*} (u : I → R) (x : I → J → R) (v : J → R) (w : K → R) : BE I J K → R
+@[expose] public def arcs {R : Type*} (u : I → R) (x : I → J → R) (v : J → R) (w : K → R) : BE I J K → R
   | .inl i => u i
   | .inr (.inl (i,j)) => x i j
   | .inr (.inr (.inl j)) => v j
@@ -5136,9 +5137,9 @@ theorem block_balance (g : J → K) (u : I → ℤ) (x : I → J → ℤ) (v : J
   · intro k
     simp [balance,bs,bd,root,row,col,block,arcs,Fintype.sum_sum_type,Fintype.sum_prod_type]
 
-def rowLoad (F : I → J → ℤ) (i : I) : ℤ := ∑ j,F i j
-def colLoad (F : I → J → ℤ) (j : J) : ℤ := ∑ i,F i j
-def blockLoad (g : J → K) (F : I → J → ℤ) (k : K) : ℤ :=
+@[expose] public def rowLoad (F : I → J → ℤ) (i : I) : ℤ := ∑ j,F i j
+@[expose] public def colLoad (F : I → J → ℤ) (j : J) : ℤ := ∑ i,F i j
+@[expose] public def blockLoad (g : J → K) (F : I → J → ℤ) (k : K) : ℤ :=
   ∑ j,if g j=k then colLoad F j else 0
 
 theorem scaled_block_balance (g : J → K) (F : I → J → ℤ) (v : BV I J K) :
@@ -5159,7 +5160,7 @@ theorem scaled_block_balance (g : J → K) (F : I → J → ℤ) (v : BV I J K) 
 -- A single integral circulation rounds cells, row totals, column totals
 -- and totals of an arbitrary partition of the columns. Bounds need not
 -- have width one; choose floor/ceil to obtain simultaneous brackets.
-theorem round_blocks (g : J → K) (F : I → J → ℤ) (s : ℤ) (hs : 0<s)
+public theorem round_blocks (g : J → K) (F : I → J → ℤ) (s : ℤ) (hs : 0<s)
     (C : I → J → ℤ) (lr ur : I → ℤ) (lc uc : J → ℤ) (lb ub : K → ℤ)
     (hn : (∀ i,0≤lr i) ∧ (∀ j,0≤lc j) ∧ (∀ k,0≤lb k))
     (hf : ∀ i j,0≤F i j ∧ F i j≤s*C i j)
@@ -5260,46 +5261,46 @@ theorem three_boost (B : I → J → ℤ) (active : I → Bool) (s : ℤ)
     (fun k=>by cases k; exact ⟨by simp [blockLoad]; exact sum_nonneg (fun j _=>(hc j).1),htotal⟩)
   exact ⟨X,hX,fun i=>by have hh := hxR i; unfold r at hh; omega,fun j=>(hxC j).2⟩
 
-end M10BlockFactor
+end MyersonSupportBlockFactor
 
-namespace M10BAssembly
-open Finset BigOperators M10ReserveCut M10LiftBridge M10ConcreteReserve
+namespace MyersonSupportBAssembly
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge MyersonSupportConcreteReserve
 variable {n : ℕ}
 
-def Tr (A : ix n → ix n → ℤ) : ix n → ix n → ℤ := fun i j => A j i
-def Residues (A : ix n → ix n → ℤ) : Prop := ∀ i j, 0≤A i j ∧ A i j≤2
-def Margins (A : ix n → ix n → ℤ) (r : ℤ) : Prop :=
+@[expose] public def Tr (A : ix n → ix n → ℤ) : ix n → ix n → ℤ := fun i j => A j i
+@[expose] public def Residues (A : ix n → ix n → ℤ) : Prop := ∀ i j, 0≤A i j ∧ A i j≤2
+@[expose] public def Margins (A : ix n → ix n → ℤ) (r : ℤ) : Prop :=
   (∀ i, (∑ j,A i j)%3=r) ∧ (∀ j, (∑ i,A i j)%3=r)
 def ZeroLine (A : ix n → ix n → ℤ) : Prop :=
   (∃ i, ∀ j, A i j=0) ∨ (∃ j, ∀ i, A i j=0)
-def Within (A : ix n → ix n → ℤ) (K : ℕ) : Prop :=
+@[expose] public def Within (A : ix n → ix n → ℤ) (K : ℕ) : Prop :=
   ∃ P Q : ℕ, P+Q≤K ∧ Signed A P Q
 
 theorem signed_transpose (A : ix n → ix n → ℤ) (P Q : ℕ)
     (hA : Residues A) (h : Signed A P Q) : Signed (Tr A) P Q := by
   have hmod : ∀ i j, A i j%3=A i j := fun i j => by have := hA i j; omega
   have h0 : ∃ L R : List (Equiv.Perm (ix n)), L.length=P ∧ R.length=Q ∧
-      ∀ i j, (M10.countEntry L i j-M10.countEntry R i j)%3=A i j%3 := by
+      ∀ i j, (MyersonSupport.countEntry L i j-MyersonSupport.countEntry R i j)%3=A i j%3 := by
     obtain ⟨L,R,hl,hr,hrep⟩ := h
     exact ⟨L,R,hl,hr,fun i j => (hrep i j).trans (hmod i j).symm⟩
-  obtain ⟨X,Y,hX,hY,hXr,hXc,hYr,hYc,hrep⟩ := (M10.signed_lift_iff A P Q).1 h0
-  have ht := (M10.signed_lift_iff (Tr A) P Q).2
+  obtain ⟨X,Y,hX,hY,hXr,hXc,hYr,hYc,hrep⟩ := (MyersonSupport.signed_lift_iff A P Q).1 h0
+  have ht := (MyersonSupport.signed_lift_iff (Tr A) P Q).2
     ⟨fun i j => X j i,fun i j => Y j i,fun i j => hX j i,fun i j => hY j i,
      hXc,hXr,hYc,hYr,fun i j => hrep j i⟩
   obtain ⟨L,R,hl,hr,hrep⟩ := ht
   exact ⟨L,R,hl,hr,fun i j => (hrep i j).trans (hmod j i)⟩
 
-theorem within_transpose (A : ix n → ix n → ℤ) (K : ℕ)
+public theorem within_transpose (A : ix n → ix n → ℤ) (K : ℕ)
     (hA : Residues A) (h : Within A K) : Within (Tr A) K := by
   obtain ⟨P,Q,hK,hrep⟩ := h
   exact ⟨P,Q,hK,signed_transpose A P Q hA hrep⟩
 
-theorem within_from_opp (A : ix n → ix n → ℤ) (K : ℕ)
+public theorem within_from_opp (A : ix n → ix n → ℤ) (K : ℕ)
     (hA : Residues A) (h : Within (opp A) K) : Within A K := by
   obtain ⟨P,Q,hK,hrep⟩ := h
   exact ⟨Q,P,by omega,signed_opp_swap A P Q hA hrep⟩
 
-theorem opp_residues (A : ix n → ix n → ℤ) : Residues (opp A) := by
+public theorem opp_residues (A : ix n → ix n → ℤ) : Residues (opp A) := by
   intro i j
   unfold opp
   omega
@@ -5318,7 +5319,7 @@ theorem double_opposite_trans (A : ix n → ix n → ℤ) (ha : Residues A) :
 
 -- Canonical orientation J subset C, R disjoint T, with the exact two
 -- quantitative budgets used by HIGH and LOW. No extra cut assumed.
-def Canonical (A : ix n → ix n → ℤ) : Prop :=
+@[expose] public def Canonical (A : ix n → ix n → ℤ) : Prop :=
   ∃ r c u v, WeakCert A r c ∧ WeakCert (Tr (opp A)) u v ∧
     (∀ j, u j≠0 ∧ repeated (Tr (opp A) j) v → c j=2) ∧
     (∀ i, r i≠0 ∧ repeated (A i) c → v i≠2) ∧
@@ -5429,12 +5430,12 @@ theorem classB_from_constructions (m : ℕ) (hm : 2≤m)
       fun j => neg_margin (fun i => A i j) (fun i => ha i j) (hs.2 j)⟩
     exact within_from_opp A (4*m+3) ha (hnonzero (opp A) (opp_residues A) hn)
 
-end M10BAssembly
+end MyersonSupportBAssembly
 
-namespace M10Centered
-open Finset BigOperators M10ReserveCut M10LiftBridge M10ConcreteReserve M10BAssembly
+namespace MyersonSupportCentered
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge MyersonSupportConcreteReserve MyersonSupportBAssembly
 variable {n : ℕ}
-def t0 (v : ix n → ℤ) : ℤ := (∑ j,base (v j))/3
+@[expose] public def t0 (v : ix n → ℤ) : ℤ := (∑ j,base (v j))/3
 def cap0 (m : ℤ) (v : ix n → ℤ) (s : ℤ) : ℤ :=
   I (s=0)*t0 v+I (s=1)*(2*m+1-t0 v)
 def graphRowCost0 (m : ℤ) (v : ix n → ℤ) (r r2 : Bool) : ℤ :=
@@ -5477,7 +5478,7 @@ theorem good_of_margins0 (A : ix n → ix n → ℤ) (m : ℕ)
 def loZ0 (A : ix n → ix n → ℤ) : E n → ℤ
   | .inl (a,i) => if a=0 ∨ a=3 then t0 (rows A a i) else 0
   | .inr _ => 0
-def D0 (A : ix n → ix n → ℤ) : ℤ := ∑ i, t0 (A i)
+@[expose] public def D0 (A : ix n → ix n → ℤ) : ℤ := ∑ i, t0 (A i)
 def hiZ0 (A : ix n → ix n → ℤ) (m : ℕ) : E n → ℤ
   | .inl (a,i) => if a=0 ∨ a=3 then t0 (rows A a i)
     else 2*(m:ℤ)+1-t0 (rows A a i)
@@ -5537,7 +5538,7 @@ theorem network_to_signed0 (A : ix n → ix n → ℤ) (m : ℕ)
     (h : Good0 A m) (hR : ∀ i, (∑ j,A i j)%3=0) (hC : ∀ j, (∑ i,A i j)%3=0)
     (x : E n → ℤ) (hx : Net0 A m x) :
     ∃ L R : List (Equiv.Perm (ix n)), L.length=2*m+1 ∧ R.length=2*m+1 ∧
-      ∀ i j, (M10.countEntry L i j-M10.countEntry R i j)%3=A i j := by
+      ∀ i j, (MyersonSupport.countEntry L i j-MyersonSupport.countEntry R i j)%3=A i j := by
   let X (i j : ix n) := x (cell i j)
   have hb (i j : ix n) : Bit (A i j) (X i j) := by
     have hh := hx.1 (cell i j)
@@ -5670,7 +5671,7 @@ theorem cut_both_outside0 (A : ix n → ix n → ℤ) (m : ℕ) (S : Finset (V n
   rw [sum_add_distrib] at hrr
   rw [sum_add_distrib,sum_sub_distrib] at hcc
   rw [sum_edges,hret]
-  unfold graphCut0 D0 M10ReserveCut.trans
+  unfold graphCut0 D0 MyersonSupportReserveCut.trans
   simp only [hx]
   rw [sum_comm (f:=fun i j => graphCellCost (A i j) (inside S 3 j) (inside S 2 j) (inside S 0 i) (inside S 1 i))]
   linarith
@@ -5802,14 +5803,14 @@ theorem score_rectangle0 (A : ix n → ix n → ℤ) (r c : ix n → ℤ) (hA : 
   exact hsum
 
 theorem score_symmetric0 (A : ix n → ix n → ℤ) (r c : ix n → ℤ) :
-    score0 (M10ReserveCut.trans A) c r=score0 A r c := by
+    score0 (MyersonSupportReserveCut.trans A) c r=score0 A r c := by
   unfold score0
   rw [sum_comm]
   apply sum_congr rfl
   intro i _
   apply sum_congr rfl
   intro j _
-  unfold cellScore M10ReserveCut.trans
+  unfold cellScore MyersonSupportReserveCut.trans
   rw [raw_sym (A i j) (c j) (r i)]
   ring
 
@@ -5918,7 +5919,7 @@ theorem majority_of_negative0 (A : ix n → ix n → ℤ) (r c : ix n → ℤ) (
     (hr : ∀ i,0≤r i ∧ r i≤2) (hc : ∀ j,0≤c j ∧ c j≤2)
     (hR : ∀ i,(∑ j,A i j)%3=0) (hC : ∀ j,(∑ i,A i j)%3=0)
     (hneg : score0 A r c-cnt r 1-cnt c 1≤ -3) :
-    Majority A ∨ Majority (M10ReserveCut.trans A) := by
+    Majority A ∨ Majority (MyersonSupportReserveCut.trans A) := by
   have hrect := score_rectangle0 A r c ha
   have hb := cnt_nn r 1
   have hq := cnt_nn c 1
@@ -5930,7 +5931,7 @@ theorem majority_of_negative0 (A : ix n → ix n → ℤ) (r c : ix n → ℤ) (
   · right
     have hr' (i : ix n) : r i=0 ∨ r i=2 := by have he := hr i; have hh := cnt_zero r 1 h i; omega
     have he := score_symmetric0 A r c
-    exact majority_of_row_score (M10ReserveCut.trans A) c r m hn (fun i j=>ha j i) hC hc hr' (by omega)
+    exact majority_of_row_score (MyersonSupportReserveCut.trans A) c r m hn (fun i j=>ha j i) hC hc hr' (by omega)
   · left
     have hc' (j : ix n) : c j=0 ∨ c j=2 := by have he := hc j; have hh := cnt_zero c 1 h j; omega
     exact majority_of_row_score A r c m hn ha hR hr hc' (by omega)
@@ -5939,7 +5940,7 @@ theorem majority_of_graph0 (A : ix n → ix n → ℤ) (m : ℕ)
     (r r2 c c2 : ix n → Bool) (hn : (n:ℤ)=3*(m:ℤ)+2)
     (ha : Residues A) (hR : ∀ i,(∑ j,A i j)%3=0) (hC : ∀ j,(∑ i,A i j)%3=0)
     (hneg : graphCut0 A m r r2 c c2<D0 A) :
-    Majority A ∨ Majority (M10ReserveCut.trans A) := by
+    Majority A ∨ Majority (MyersonSupportReserveCut.trans A) := by
   have hnorm := graph_normalization0 A m r r2 c c2
   have hident := actual_identity0 A (fun i=>rowStatus (r i) (r2 i)) (fun j=>colStatus (c j) (c2 j)) m hn ha
     (fun i=>rowStatus_range (r i) (r2 i)) (fun j=>colStatus_range (c j) (c2 j)) hR hC
@@ -5949,7 +5950,7 @@ theorem majority_of_graph0 (A : ix n → ix n → ℤ) (m : ℕ)
 theorem centered_or_majority (A : ix n → ix n → ℤ) (m : ℕ)
     (hn : (n:ℤ)=3*(m:ℤ)+2) (ha : Residues A)
     (hR : ∀ i,(∑ j,A i j)%3=0) (hC : ∀ j,(∑ i,A i j)%3=0) :
-    Signed A (2*m+1) (2*m+1) ∨ Majority A ∨ Majority (M10ReserveCut.trans A) := by
+    Signed A (2*m+1) (2*m+1) ∨ Majority A ∨ Majority (MyersonSupportReserveCut.trans A) := by
   classical
   have hg := good_of_margins0 A m hn ha hR hC
   rcases network_or_bad_cut0 A m hg with ⟨x,hx⟩|⟨S,hS⟩
@@ -5966,7 +5967,7 @@ theorem centered_or_majority (A : ix n → ix n → ℤ) (m : ℕ)
       · have hh := mixed_cut_nonneg0 A m hg S (Or.inr ⟨hs,ht⟩)
         omega
       · have he := cut_both_outside0 A m S ha hs ht
-        rcases majority_of_graph0 (M10ReserveCut.trans A) m (inside S 3) (inside S 2) (inside S 0) (inside S 1) hn (fun i j=>ha j i) hC hR (by omega) with h|h
+        rcases majority_of_graph0 (MyersonSupportReserveCut.trans A) m (inside S 3) (inside S 2) (inside S 0) (inside S 1) hn (fun i j=>ha j i) hC hR (by omega) with h|h
         · exact Or.inr h
         · exact Or.inl h
 
@@ -5980,24 +5981,24 @@ theorem zero_row_centered_or_majority (A : ix n → ix n → ℤ) (m : ℕ)
   · exact Or.inr h
   · exfalso
     obtain ⟨c,hc,hf,h3,hd⟩ := h
-    obtain ⟨j,hj,hrep⟩ := repeatCount_pos_witness (M10ReserveCut.trans A) (fun _=>1) c (by omega)
+    obtain ⟨j,hj,hrep⟩ := repeatCount_pos_witness (MyersonSupportReserveCut.trans A) (fun _=>1) c (by omega)
     have he := hrep i0
     change A i0 j=word c i0 at he
     rw [hz j] at he
     unfold word at he
     split at he <;> omega
 
-end M10Centered
+end MyersonSupportCentered
 
-namespace M10ZeroBoost
-open Finset BigOperators M10ReserveCut M10LiftBridge M10ConcreteReserve M10FixedFactor M10BAssembly M10BlockFactor
+namespace MyersonSupportZeroBoost
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge MyersonSupportConcreteReserve MyersonSupportFixedFactor MyersonSupportBAssembly MyersonSupportBlockFactor
 variable {n : ℕ}
 
-theorem sum_indicator (S : Finset (ix n)) : (∑ i, I (i∈S))=(S.card:ℤ) := by
+public theorem sum_indicator (S : Finset (ix n)) : (∑ i, I (i∈S))=(S.card:ℤ) := by
   classical
   simp [I,←Finset.sum_filter]
 
-theorem positive_line (v : ix n → ℤ) (m : ℕ)
+public theorem positive_line (v : ix n → ℤ) (m : ℕ)
     (hn : (n:ℤ)=3*(m:ℤ)+2) (ha : ∀ j,0≤v j ∧ v j≤2)
     (hm : (∑ j,v j)%3=0) :
     3*target v (2*m+3) (2*m)=(∑ j,base (v j))+3 ∧
@@ -6215,10 +6216,10 @@ theorem complete_boost (A B : ix n → ix n → ℤ) (m : ℕ)
       (fun j=>by simpa only [add_zero,sub_zero] using And.intro (hsumC j) (hcapC j))
   exact ⟨2*m+3,2*m,by omega,hsigned⟩
 
-end M10ZeroBoost
+end MyersonSupportZeroBoost
 
-namespace M10ZeroBoost
-open Finset BigOperators M10ReserveCut M10LiftBridge M10BlockFactor M10BAssembly
+namespace MyersonSupportZeroBoost
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge MyersonSupportBlockFactor MyersonSupportBAssembly
 variable {n : ℕ}
 
 -- Replace one selected two by an unselected one in each bad dense row.
@@ -6367,10 +6368,10 @@ theorem correct_dense_boost (A B : ix n → ix n → ℤ) (R : Finset (ix n))
     · simp [C,I,hi]
   exact ⟨C,hC,hsum,hd,htwo,hone,hcol,hset⟩
 
-end M10ZeroBoost
+end MyersonSupportZeroBoost
 
-namespace M10ZeroBoost
-open Finset BigOperators M10ReserveCut M10LiftBridge M10BlockFactor M10BAssembly
+namespace MyersonSupportZeroBoost
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge MyersonSupportBlockFactor MyersonSupportBAssembly
 variable {n : ℕ}
 
 theorem choose_biased (O C : Finset (ix n)) (M : ℕ) (hC : C⊆O) (hM : M≤O.card) :
@@ -6738,10 +6739,10 @@ theorem boost_from_sets (A H : ix n → ix n → ℤ) (m : ℕ)
   rw [hCsum,hCfullsum]
   exact hbias
 
-end M10ZeroBoost
+end MyersonSupportZeroBoost
 
-namespace M10ZeroBoost
-open Finset BigOperators M10ReserveCut M10LiftBridge M10BlockFactor M10BAssembly M10Centered
+namespace MyersonSupportZeroBoost
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge MyersonSupportBlockFactor MyersonSupportBAssembly MyersonSupportCentered
 variable {n : ℕ}
 
 theorem zero_count_card (v : ix n → ℤ) : zcount v=((univ.filter fun i=>v i=0).card:ℤ) := by
@@ -6862,10 +6863,10 @@ theorem repair_sets (A : ix n → ix n → ℤ) (R : Finset (ix n)) (v : ix n �
       exact (hJ2 j).2 hz
   exact ⟨U,J,hd,hbal,fun i hi=>(hU2 i).1 (hUsub hi),fun j hj=>(hJ2 j).1 (hJ hj),hholes⟩
 
-end M10ZeroBoost
+end MyersonSupportZeroBoost
 
-namespace M10ZeroBoost
-open Finset BigOperators M10ReserveCut M10LiftBridge M10BlockFactor M10BAssembly M10Centered
+namespace MyersonSupportZeroBoost
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge MyersonSupportBlockFactor MyersonSupportBAssembly MyersonSupportCentered
 variable {n : ℕ}
 
 theorem count_one_two (v : ix n → ℤ) (ha : ∀ i,0≤v i ∧ v i≤2) :
@@ -7104,16 +7105,16 @@ theorem zero_line_construction (A : ix n → ix n → ℤ) (m : ℕ)
   · have h := row (Tr A) (fun i j=>ha j i) ⟨hm.2,hm.1⟩ j hj
     exact within_transpose (Tr A) (4*m+3) (fun i j=>ha j i) h
 
-end M10ZeroBoost
+end MyersonSupportZeroBoost
 
-namespace M10ShiftOne
-open Finset BigOperators M10ReserveCut M10ConcreteReserve M10BAssembly
+namespace MyersonSupportShiftOne
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportConcreteReserve MyersonSupportBAssembly
 variable {n : ℕ}
 
-def Allowed (A : ix n → ix n → ℤ) (i j : ix n) : Prop :=
+@[expose] public def Allowed (A : ix n → ix n → ℤ) (i j : ix n) : Prop :=
   A i j≠0 ∨ ((∃ j', j'≠j ∧ A i j'=0) ∧ (∃ i', i'≠i ∧ A i' j=0))
 
-theorem allowed_matching (A : ix n → ix n → ℤ)
+public theorem allowed_matching (A : ix n → ix n → ℤ)
     (hR : ∀ i, ∃ j,A i j≠0) (hC : ∀ j, ∃ i,A i j≠0) :
     ∃ σ : Equiv.Perm (ix n), ∀ i, Allowed A i (σ i) := by
   classical
@@ -7167,7 +7168,7 @@ theorem allowed_matching (A : ix n → ix n → ℤ)
   let σ := Equiv.ofBijective f ⟨hf,(Finite.injective_iff_surjective).mp hf⟩
   exact ⟨σ,fun i => (mem_filter.mp (hmem i)).2⟩
 
-theorem cnt_nonneg_line (c : ix n → Fin 3) (k : Fin 3) : 0≤M10.lineCount c k :=
+public theorem cnt_nonneg_line (c : ix n → Fin 3) (k : Fin 3) : 0≤MyersonSupport.lineCount c k :=
   sum_nonneg (fun i _ => by split <;> norm_num)
 
 -- Exact one-line rounding, allowing the unit shift on one cell only.
@@ -7176,21 +7177,21 @@ theorem shifted_profile_cap (v : ix n → ℤ) (w X : ix n → ℤ) (m : ℕ)
     (hw : ∀ i,w i=0 ∨ w i=1) (hs : ∑ i,w i=1)
     (havoid : ∀ i, v i=0 → w i=1 → ∃ j,j≠i ∧ v j=0)
     (hx : ∀ i,X i=0 ∨ X i=1)
-    (hline : ∑ i,(M10.low01 (M10.cat3 (v i))+3*X i)=1)
+    (hline : ∑ i,(MyersonSupport.low01 (MyersonSupport.cat3 (v i))+3*X i)=1)
     (hround : ∀ k : Fin 3,
-      (let g : ℚ := (∑ i, if M10.cat3 (v i)=k then
-          ((w i:ℚ)-(M10.low01 (M10.cat3 (v i)):ℚ))/3 else 0)
-       g-1 < (M10.upperCount (fun i => M10.cat3 (v i)) X k:ℚ) ∧
-       (M10.upperCount (fun i => M10.cat3 (v i)) X k:ℚ)<g+1)) :
-    ∑ i,max (M10.low01 (M10.cat3 (v i))+3*X i) 0 ≤ (2*m+2:ℤ) := by
+      (let g : ℚ := (∑ i, if MyersonSupport.cat3 (v i)=k then
+          ((w i:ℚ)-(MyersonSupport.low01 (MyersonSupport.cat3 (v i)):ℚ))/3 else 0)
+       g-1 < (MyersonSupport.upperCount (fun i => MyersonSupport.cat3 (v i)) X k:ℚ) ∧
+       (MyersonSupport.upperCount (fun i => MyersonSupport.cat3 (v i)) X k:ℚ)<g+1)) :
+    ∑ i,max (MyersonSupport.low01 (MyersonSupport.cat3 (v i))+3*X i) 0 ≤ (2*m+2:ℤ) := by
   classical
-  let c (i : ix n) := M10.cat3 (v i)
-  let k := M10.lineCount c
-  let x := M10.upperCount c X
+  let c (i : ix n) := MyersonSupport.cat3 (v i)
+  let k := MyersonSupport.lineCount c
+  let x := MyersonSupport.upperCount c X
   let a (b : Fin 3) : ℤ := ∑ i, if c i=b then w i else 0
   have hK : k 0+k 1+k 2=(n:ℤ) := by
-    have hh := M10.line_count_total c
-    simpa only [M10.fin3_sum,Fintype.card_fin,k] using hh
+    have hh := MyersonSupport.line_count_total c
+    simpa only [MyersonSupport.fin3_sum,Fintype.card_fin,k] using hh
   have hA : ∀ b, 0≤a b ∧ a b≤1 := by
     intro b
     constructor
@@ -7201,20 +7202,20 @@ theorem shifted_profile_cap (v : ix n → ℤ) (w X : ix n → ℤ) (m : ℕ)
       have hh := hw i
       split <;> omega
   have haSum : a 0+a 1+a 2=1 := by
-    have hh := M10.sum_category c w
-    simpa only [M10.fin3_sum,a,hs] using hh
+    have hh := MyersonSupport.sum_category c w
+    simpa only [MyersonSupport.fin3_sum,a,hs] using hh
   have hcnt : ∀ i, c i=0 ↔ v i=0 := by
     intro i
-    have h := M10.cat3_val (v i)
+    have h := MyersonSupport.cat3_val (v i)
     have hi := hv i
     constructor
     · intro hh
-      change M10.cat3 (v i)=0 at hh
+      change MyersonSupport.cat3 (v i)=0 at hh
       rw [hh] at h
       norm_num at h
       omega
     · intro hh
-      simp [c,hh,M10.cat3]
+      simp [c,hh,MyersonSupport.cat3]
   have havoid' : k 0=1 → a 0=0 := by
     intro hk
     apply sum_eq_zero
@@ -7233,28 +7234,28 @@ theorem shifted_profile_cap (v : ix n → ℤ) (w X : ix n → ℤ) (m : ℕ)
         omega
     · simp [hi]
   have hfrac (b : Fin 3) :
-      (∑ i, if c i=b then ((w i:ℚ)-(M10.low01 (c i):ℚ))/3 else 0) =
-      ((a b:ℚ)-(M10.low01 b:ℚ)*(k b:ℚ))/3 := by
-    have hdiv (i : ix n) : (if c i=b then ((w i:ℚ)-(M10.low01 (c i):ℚ))/3 else 0)=(if c i=b then (w i:ℚ)-(M10.low01 (c i):ℚ) else 0)/3 := by by_cases h : c i=b <;> simp [h]
+      (∑ i, if c i=b then ((w i:ℚ)-(MyersonSupport.low01 (c i):ℚ))/3 else 0) =
+      ((a b:ℚ)-(MyersonSupport.low01 b:ℚ)*(k b:ℚ))/3 := by
+    have hdiv (i : ix n) : (if c i=b then ((w i:ℚ)-(MyersonSupport.low01 (c i):ℚ))/3 else 0)=(if c i=b then (w i:ℚ)-(MyersonSupport.low01 (c i):ℚ) else 0)/3 := by by_cases h : c i=b <;> simp [h]
     simp_rw [hdiv]
     simp only [div_eq_mul_inv,←sum_mul]
-    have hterm (i : ix n) : (if c i=b then (w i:ℚ)-(M10.low01 (c i):ℚ) else 0)=
-        (if c i=b then (w i:ℚ) else 0)-(M10.low01 b:ℚ)*(if c i=b then 1 else 0) := by
+    have hterm (i : ix n) : (if c i=b then (w i:ℚ)-(MyersonSupport.low01 (c i):ℚ) else 0)=
+        (if c i=b then (w i:ℚ) else 0)-(MyersonSupport.low01 b:ℚ)*(if c i=b then 1 else 0) := by
       by_cases hh : c i=b <;> simp [hh]
-    simp only [hterm,sum_sub_distrib,←mul_sum,a,k,M10.lineCount]
+    simp only [hterm,sum_sub_distrib,←mul_sum,a,k,MyersonSupport.lineCount]
     push_cast
     ring
   have hround' (b : Fin 3) :
-      ((a b:ℚ)-(M10.low01 b:ℚ)*(k b:ℚ))/3-1 < (x b:ℚ) ∧
-      (x b:ℚ)<((a b:ℚ)-(M10.low01 b:ℚ)*(k b:ℚ))/3+1 := by
+      ((a b:ℚ)-(MyersonSupport.low01 b:ℚ)*(k b:ℚ))/3-1 < (x b:ℚ) ∧
+      (x b:ℚ)<((a b:ℚ)-(MyersonSupport.low01 b:ℚ)*(k b:ℚ))/3+1 := by
     have hh := hround b
-    change (∑ i, if c i=b then ((w i:ℚ)-(M10.low01 (c i):ℚ))/3 else 0)-1 < (x b:ℚ) ∧
-      (x b:ℚ)<(∑ i, if c i=b then ((w i:ℚ)-(M10.low01 (c i):ℚ))/3 else 0)+1 at hh
+    change (∑ i, if c i=b then ((w i:ℚ)-(MyersonSupport.low01 (c i):ℚ))/3 else 0)-1 < (x b:ℚ) ∧
+      (x b:ℚ)<(∑ i, if c i=b then ((w i:ℚ)-(MyersonSupport.low01 (c i):ℚ))/3 else 0)+1 at hh
     rwa [hfrac] at hh
   have h0 := hround' 0
   have h1 := hround' 1
   have h2 := hround' 2
-  norm_num [M10.low01] at h0 h1 h2
+  norm_num [MyersonSupport.low01] at h0 h1 h2
   have he0 : 3*x 0<a 0+3 := by
     have hh : (3:ℚ)*(x 0:ℚ)<(a 0:ℚ)+3 := by linarith [h0.2]
     exact_mod_cast hh
@@ -7267,14 +7268,14 @@ theorem shifted_profile_cap (v : ix n → ℤ) (w X : ix n → ℤ) (m : ℕ)
   have hk0 := cnt_nonneg_line c 0
   have hk1 := cnt_nonneg_line c 1
   have hk2 := cnt_nonneg_line c 2
-  have hx0 := M10.line_count_bounds c X hx 0
-  have hx1 := M10.line_count_bounds c X hx 1
-  have hx2 := M10.line_count_bounds c X hx 2
-  have hp := M10.profiles01 c X hx
-  change (∑ i,(M10.low01 (c i)+3*X i))=3*(x 0+x 1+x 2)-2*k 1-k 2 ∧
-    (∑ i,max (M10.low01 (c i)+3*X i) 0)=3*x 0+x 1+2*x 2 at hp
-  change (∑ i,(M10.low01 (c i)+3*X i))=1 at hline
-  change (∑ i,max (M10.low01 (c i)+3*X i) 0)≤(2*m+2:ℤ)
+  have hx0 := MyersonSupport.line_count_bounds c X hx 0
+  have hx1 := MyersonSupport.line_count_bounds c X hx 1
+  have hx2 := MyersonSupport.line_count_bounds c X hx 2
+  have hp := MyersonSupport.profiles01 c X hx
+  change (∑ i,(MyersonSupport.low01 (c i)+3*X i))=3*(x 0+x 1+x 2)-2*k 1-k 2 ∧
+    (∑ i,max (MyersonSupport.low01 (c i)+3*X i) 0)=3*x 0+x 1+2*x 2 at hp
+  change (∑ i,(MyersonSupport.low01 (c i)+3*X i))=1 at hline
+  change (∑ i,max (MyersonSupport.low01 (c i)+3*X i) 0)≤(2*m+2:ℤ)
   rw [hp.2]
   rw [hline] at hp
   have hkn : (n:ℤ)=3*(m:ℤ)+2 := by exact_mod_cast hn
@@ -7304,33 +7305,33 @@ theorem nonzero_classB (m : ℕ) (A : ix (3*m+2) → ix (3*m+2) → ℤ)
     have hh := hm.2 j
     simp [h] at hh
   obtain ⟨σ,hσ⟩ := allowed_matching A row_nz col_nz
-  let W := M10.entry σ
-  let c (i j : ix (3*m+2)) := M10.cat3 (A i j)
-  let L := M10.low01
+  let W := MyersonSupport.entry σ
+  let c (i j : ix (3*m+2)) := MyersonSupport.cat3 (A i j)
+  let L := MyersonSupport.low01
   let F (i j : ix (3*m+2)) : ℤ := W i j-L (c i j)
   let f (i j : ix (3*m+2)) : ℚ := (F i j:ℚ)/3
-  have hW (i j : ix (3*m+2)) : W i j=0 ∨ W i j=1 := by unfold W M10.entry; split <;> simp
+  have hW (i j : ix (3*m+2)) : W i j=0 ∨ W i j=1 := by unfold W MyersonSupport.entry; split <;> simp
   have hlow (i j : ix (3*m+2)) : L (c i j)%3=A i j%3 := by
-    have hh : ((c i j).val:ℤ)=A i j%3 := M10.cat3_val (A i j)
-    rcases M10.fin3_cases (c i j) with h|h|h <;> rw [h] at hh ⊢ <;> norm_num [L,M10.low01] at hh ⊢ <;> omega
+    have hh : ((c i j).val:ℤ)=A i j%3 := MyersonSupport.cat3_val (A i j)
+    rcases MyersonSupport.fin3_cases (c i j) with h|h|h <;> rw [h] at hh ⊢ <;> norm_num [L,MyersonSupport.low01] at hh ⊢ <;> omega
   have hf (i j : ix (3*m+2)) : 0≤f i j ∧ f i j≤1 := by
     have hw := hW i j
-    rcases M10.fin3_cases (c i j) with h|h|h <;> rcases hw with hw|hw <;> simp [f,F,L,h,hw,M10.low01] <;> norm_num
+    rcases MyersonSupport.fin3_cases (c i j) with h|h|h <;> rcases hw with hw|hw <;> simp [f,F,L,h,hw,MyersonSupport.low01] <;> norm_num
   let r (i : ix (3*m+2)) : ℤ := (1-∑ j,L (c i j))/3
   let s (j : ix (3*m+2)) : ℤ := (1-∑ i,L (c i j))/3
   have hrd (i : ix (3*m+2)) : 3*r i=1-∑ j,L (c i j) := by
-    have hh := M10.sum_mod_three (fun j=>L (c i j)) (A i) (hlow i)
+    have hh := MyersonSupport.sum_mod_three (fun j=>L (c i j)) (A i) (hlow i)
     have hr := hm.1 i
     dsimp [r]
     omega
   have hsd (j : ix (3*m+2)) : 3*s j=1-∑ i,L (c i j) := by
-    have hh := M10.sum_mod_three (fun i=>L (c i j)) (fun i=>A i j) (fun i=>hlow i j)
+    have hh := MyersonSupport.sum_mod_three (fun i=>L (c i j)) (fun i=>A i j) (fun i=>hlow i j)
     have hc := hm.2 j
     dsimp [s]
     omega
   have hr (i : ix (3*m+2)) : ∑ j,f i j=(r i:ℚ) := by
     have he : (∑ j,F i j)=3*r i := by
-      simp only [F,sum_sub_distrib,W,M10.entry_row]
+      simp only [F,sum_sub_distrib,W,MyersonSupport.entry_row]
       have hh := hrd i
       omega
     simp only [f,div_eq_mul_inv,←sum_mul]
@@ -7339,7 +7340,7 @@ theorem nonzero_classB (m : ℕ) (A : ix (3*m+2) → ix (3*m+2) → ℤ)
     ring
   have hc (j : ix (3*m+2)) : ∑ i,f i j=(s j:ℚ) := by
     have he : (∑ i,F i j)=3*s j := by
-      simp only [F,sum_sub_distrib,W,M10.entry_col]
+      simp only [F,sum_sub_distrib,W,MyersonSupport.entry_col]
       have hh := hsd j
       omega
     simp only [f,div_eq_mul_inv,←sum_mul]
@@ -7368,16 +7369,16 @@ theorem nonzero_classB (m : ℕ) (A : ix (3*m+2) → ix (3*m+2) → ℤ)
       ((rn i k/3:ℤ):ℚ)≤(∑ j, if c i j=k then f i j else 0) ∧
       (∑ j, if c i j=k then f i j else 0)≤((rn i k/3:ℤ):ℚ)+1 := by
     rw [hrf]
-    have hh := M10.quotient_bracket (rn i k) 3 (by norm_num)
+    have hh := MyersonSupport.quotient_bracket (rn i k) 3 (by norm_num)
     exact ⟨hh.1,hh.2.le⟩
   have hcl (j : ix (3*m+2)) (k : Fin 3) :
       ((cn j k/3:ℤ):ℚ)≤(∑ i, if c i j=k then f i j else 0) ∧
       (∑ i, if c i j=k then f i j else 0)≤((cn j k/3:ℤ):ℚ)+1 := by
     rw [hcf]
-    have hh := M10.quotient_bracket (cn j k) 3 (by norm_num)
+    have hh := MyersonSupport.quotient_bracket (cn j k) 3 (by norm_num)
     exact ⟨hh.1,hh.2.le⟩
   obtain ⟨X,hX,hX0,hX1,hXr,hXc,hXl,hXh⟩ :=
-    M10.category_round c f r s (fun i k=>rn i k/3) (fun j k=>cn j k/3) hf hr hc hrl hcl
+    MyersonSupport.category_round c f r s (fun i k=>rn i k/3) (fun j k=>cn j k/3) hf hr hc hrl hcl
   let B (i j : ix (3*m+2)) := L (c i j)+3*X i j
   have hBr (i : ix (3*m+2)) : ∑ j,B i j=1 := by
     simp only [B,sum_add_distrib,←mul_sum,hXr]
@@ -7388,46 +7389,46 @@ theorem nonzero_classB (m : ℕ) (A : ix (3*m+2) → ix (3*m+2) → ℤ)
     have hh := hsd j
     omega
   have hpr (i : ix (3*m+2)) : ∑ j,max (B i j) 0≤(2*m+2:ℤ) := by
-    refine shifted_profile_cap (A i) (W i) (X i) m rfl (ha i) (hW i) (M10.entry_row σ i) ?_ (hX i) (hBr i) ?_
+    refine shifted_profile_cap (A i) (W i) (X i) m rfl (ha i) (hW i) (MyersonSupport.entry_row σ i) ?_ (hX i) (hBr i) ?_
     · intro j hj hw
-      have he : σ i=j := by by_contra h; simp [W,M10.entry,h] at hw
+      have he : σ i=j := by by_contra h; simp [W,MyersonSupport.entry,h] at hw
       have hh := hσ i
       rw [he] at hh
       exact (hh.resolve_left (by simp [hj])).1
     · intro k
-      have hh := M10.quotient_bracket (rn i k) 3 (by norm_num)
+      have hh := MyersonSupport.quotient_bracket (rn i k) 3 (by norm_num)
       have hb := hXl i k
       dsimp only at hb
-      have he := M10.bracket_error (M10.upperCount (c i) (X i) k) (rn i k/3) ((rn i k:ℚ)/3) hh hb.1 (by intro h; apply hb.2.1; rw [hrf]; exact h)
+      have he := MyersonSupport.bracket_error (MyersonSupport.upperCount (c i) (X i) k) (rn i k/3) ((rn i k:ℚ)/3) hh hb.1 (by intro h; apply hb.2.1; rw [hrf]; exact h)
       rw [←hrf] at he
       simpa only [f,F,L,c,Int.cast_sub] using he
   have hpc (j : ix (3*m+2)) : ∑ i,max (B i j) 0≤(2*m+2:ℤ) := by
-    refine shifted_profile_cap (fun i=>A i j) (fun i=>W i j) (fun i=>X i j) m rfl (fun i=>ha i j) (fun i=>hW i j) (M10.entry_col σ j) ?_ (fun i=>hX i j) (hBc j) ?_
+    refine shifted_profile_cap (fun i=>A i j) (fun i=>W i j) (fun i=>X i j) m rfl (fun i=>ha i j) (fun i=>hW i j) (MyersonSupport.entry_col σ j) ?_ (fun i=>hX i j) (hBc j) ?_
     · intro i hi hw
-      have he : σ i=j := by by_contra h; simp [W,M10.entry,h] at hw
+      have he : σ i=j := by by_contra h; simp [W,MyersonSupport.entry,h] at hw
       have hh := hσ i
       rw [he] at hh
       exact (hh.resolve_left (by simp [hi])).2
     · intro k
-      have hh := M10.quotient_bracket (cn j k) 3 (by norm_num)
+      have hh := MyersonSupport.quotient_bracket (cn j k) 3 (by norm_num)
       have hb := hXh j k
       dsimp only at hb
-      have he := M10.bracket_error (M10.upperCount (fun i=>c i j) (fun i=>X i j) k) (cn j k/3) ((cn j k:ℚ)/3) hh hb.1 (by intro h; apply hb.2.1; rw [hcf]; exact h)
+      have he := MyersonSupport.bracket_error (MyersonSupport.upperCount (fun i=>c i j) (fun i=>X i j) k) (cn j k/3) ((cn j k:ℚ)/3) hh hb.1 (by intro h; apply hb.2.1; rw [hcf]; exact h)
       rw [←hcf] at he
       simpa only [f,F,L,c,Int.cast_sub] using he
-  obtain ⟨P,Q,hP,hQ,hrep⟩ := M10.padded_lift_decompose B 1 (2*m+2) (2*m+1)
+  obtain ⟨P,Q,hP,hQ,hrep⟩ := MyersonSupport.padded_lift_decompose B 1 (2*m+2) (2*m+1)
       (by push_cast; ring) hBr hBc (by push_cast; exact hpr) (by push_cast; exact hpc)
   refine ⟨2*m+2,2*m+1,by omega,P,Q,hP,hQ,fun i j=>?_⟩
   have he := hrep i j
-  change M10.countEntry P i j-M10.countEntry Q i j=B i j at he
+  change MyersonSupport.countEntry P i j-MyersonSupport.countEntry Q i j=B i j at he
   have hl := hlow i j
   have hv := ha i j
   unfold B at he
   omega
-end M10ShiftOne
+end MyersonSupportShiftOne
 
-namespace M10ShiftOne
-open Finset BigOperators M10ReserveCut M10ConcreteReserve M10BAssembly
+namespace MyersonSupportShiftOne
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportConcreteReserve MyersonSupportBAssembly
 variable {n : ℕ}
 
 theorem canonical_size (A : ix n → ix n → ℤ) (h : Canonical A) : 12≤(n:ℤ) := by
@@ -7481,35 +7482,35 @@ theorem classB_small_zero_only (m : ℕ) (hm : 2≤m) (hsmall : m≤3)
 theorem field_upper_from_two_constructions (m : ℕ) (hm : 2≤m)
     (hzero : ∀ A : ix (3*m+2) → ix (3*m+2) → ℤ, Residues A → Margins A 0 → ZeroLine A → Within A (4*m+3))
     (hnested : ∀ A : ix (3*m+2) → ix (3*m+2) → ℤ, Residues A → Margins A 0 → Canonical A → Within A (4*m+3))
-    (A : ix (3*m+2) → ix (3*m+2) → ZMod 3) (ha : M10.SemiMagicF3 A) :
+    (A : ix (3*m+2) → ix (3*m+2) → ZMod 3) (ha : MyersonSupport.SemiMagicF3 A) :
     ∃ S : Finset (Equiv.Perm (ix (3*m+2))), ∃ c : Equiv.Perm (ix (3*m+2)) → ZMod 3,
       S.card ≤ 4*m+3 ∧ (∀ σ∈S,c σ≠0) ∧
       ∀ i j,A i j=∑ σ∈S,c σ*(if σ i=j then 1 else 0) := by
-  obtain ⟨B,⟨s,hr,hc⟩,hcast⟩ := M10.field_integer_lift A ha
+  obtain ⟨B,⟨s,hr,hc⟩,hcast⟩ := MyersonSupport.field_integer_lift A ha
   let C (i j : ix (3*m+2)) := B i j%3
   have hC : Residues C := fun i j => by unfold C; omega
   have hmC : Margins C s := by
     constructor
     · intro i
-      have he := M10.sum_mod_three (C i) (B i) (fun j => by unfold C; omega)
+      have he := MyersonSupport.sum_mod_three (C i) (B i) (fun j => by unfold C; omega)
       exact he.trans (hr i)
     · intro j
-      have he := M10.sum_mod_three (fun i => C i j) (fun i => B i j) (fun i => by unfold C; omega)
+      have he := MyersonSupport.sum_mod_three (fun i => C i j) (fun i => B i j) (fun i => by unfold C; omega)
       exact he.trans (hc j)
   obtain ⟨P,Q,hK,L,R,hL,hR,hrep⟩ := classB_two_constructions m hm hzero hnested C hC ⟨s,hmC⟩
-  have hrepB : M10.Represents3 B L R := by
+  have hrepB : MyersonSupport.Represents3 B L R := by
     intro i j
     exact hrep i j
-  obtain ⟨S,c,hcard,hc0,hS⟩ := M10.signed_to_field_support A B hcast L R hrepB
+  obtain ⟨S,c,hcard,hc0,hS⟩ := MyersonSupport.signed_to_field_support A B hcast L R hrepB
   exact ⟨S,c,by omega,hc0,hS⟩
 
-end M10ShiftOne
+end MyersonSupportShiftOne
 open Finset
-namespace M10WorkerB
-open M10
+namespace MyersonSupportWorkerB
+open MyersonSupport
 variable {I : Type*} [Fintype I] [DecidableEq I]
 
-theorem split_support (S : Finset (Equiv.Perm I)) (c : Equiv.Perm I → ZMod 3)
+public theorem split_support (S : Finset (Equiv.Perm I)) (c : Equiv.Perm I → ZMod 3)
     (hc : ∀ σ∈S,c σ≠0) :
     ∃ L R : List (Equiv.Perm I), L.length+R.length = S.card ∧
       ∀ i j, ((countEntry L i j-countEntry R i j:ℤ):ZMod 3) =
@@ -7543,7 +7544,7 @@ theorem split_support (S : Finset (Equiv.Perm I)) (c : Equiv.Perm I → ZMod 3)
         rw [← he i j]
         simp [sub_eq_add_neg,add_assoc,add_left_comm,add_comm]
 
-theorem field_lower (n : ℕ) (hn : 6 ≤ n) :
+public theorem field_lower (n : ℕ) (hn : 6 ≤ n) :
     ∃ A : Fin n → Fin n → ZMod 3, SemiMagicF3 A ∧
       ∀ (S : Finset (Equiv.Perm (Fin n))) (c : Equiv.Perm (Fin n) → ZMod 3),
         (∀ σ∈S,c σ≠0) →
@@ -7574,10 +7575,10 @@ theorem field_lower (n : ℕ) (hn : 6 ≤ n) :
     apply (ZMod.intCast_eq_intCast_iff' _ _ 3).mp
     exact (hLR i j).trans (hrep i j).symm
 
-end M10WorkerB
+end MyersonSupportWorkerB
 
-namespace M10Nested
-open Finset BigOperators M10ReserveCut M10BAssembly
+namespace MyersonSupportNested
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportBAssembly
 variable {n : ℕ}
 
 -- If the small defect is attained on its first arm, the outside
@@ -7830,11 +7831,11 @@ theorem canonical_small_dense (A : ix n → ix n → ℤ)
   have h := canonical_small_data A hn ha hm r c u v h1 h2 hJ hR hf hhit
   exact ⟨h.1,h.2.1⟩
 
-end M10Nested
+end MyersonSupportNested
 
 
-namespace M10Nested
-open Finset BigOperators M10ReserveCut M10BAssembly M10LiftBridge
+namespace MyersonSupportNested
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportBAssembly MyersonSupportLiftBridge
 theorem sum_two_exceptions (tau eta : ix 17) (hne : tau≠eta) (a b d : ℤ) :
     (∑ i : ix 17, (if i=tau then a else if i=eta then b else d))=a+b+15*d := by
   classical
@@ -7872,14 +7873,14 @@ theorem canonical17_profile (A : ix 17 → ix 17 → ℤ)
   let J : Finset (ix 17) := univ.filter (fun j=>u j≠0 ∧ repeated (Tr (opp A) j) v)
   have hmem (j : ix 17) : j∈J ↔ u j≠0 ∧ repeated (Tr (opp A) j) v := by simp [J]
   have hjcard : repeatCount (Tr (opp A)) u v=(J.card:ℤ) := by
-    rw [←M10ZeroBoost.sum_indicator J]
+    rw [←MyersonSupportZeroBoost.sum_indicator J]
     unfold repeatCount
     apply sum_congr rfl
     intro j _
     simp [hmem]
   have hJC (j : ix 17) (hj : j∈J) : c j=2 := hJ j ((hmem j).1 hj)
   have hsub : (J.card:ℤ)≤cnt c 2 := by
-    rw [←M10ZeroBoost.sum_indicator J]
+    rw [←MyersonSupportZeroBoost.sum_indicator J]
     unfold cnt
     apply sum_le_sum
     intro j _
@@ -7942,7 +7943,7 @@ theorem canonical17_profile (A : ix 17 → ix 17 → ℤ)
     rw [hconst] at hsum
     omega
   have hraw1 : (J.card:ℤ)≤∑ j,raw (A tau j) 1 (c j) := by
-    rw [←M10ZeroBoost.sum_indicator J]
+    rw [←MyersonSupportZeroBoost.sum_indicator J]
     apply sum_le_sum
     intro j _
     by_cases e : j∈J
@@ -7953,7 +7954,7 @@ theorem canonical17_profile (A : ix 17 → ix 17 → ℤ)
     · norm_num [I,e,hTone j e,hJC j e,raw]
     · simpa [I,e] using raw_nn (A tau j) 2 (c j)
   have hraw2sum : (J.card:ℤ)≤∑ j,raw (A tau j) 2 (c j) := by
-    rw [←M10ZeroBoost.sum_indicator J]
+    rw [←MyersonSupportZeroBoost.sum_indicator J]
     exact sum_le_sum (fun j _=>hraw2 j)
   have hw := (k_w _ (show 0≤zcount (A tau) by omega)).2.2.2.1
   have hg' : (∑ j,raw (A tau j) 2 (c j))=3 := by
@@ -7961,7 +7962,7 @@ theorem canonical17_profile (A : ix 17 → ix 17 → ℤ)
     omega
   have hj3 : J.card=3 := by omega
   have hdiff : (∑ j,(raw (A tau j) 2 (c j)-I (j∈J)))=0 := by
-    rw [sum_sub_distrib,hg',M10ZeroBoost.sum_indicator,hj3]
+    rw [sum_sub_distrib,hg',MyersonSupportZeroBoost.sum_indicator,hj3]
     norm_num
   have hrawExact (j : ix 17) : raw (A tau j) 2 (c j)=I (j∈J) := by
     have hh := single_le_sum (s:=univ) (fun k _=>sub_nonneg.mpr (hraw2 k)) (mem_univ j)
@@ -7993,7 +7994,7 @@ theorem canonical17_profile (A : ix 17 → ix 17 → ℤ)
       · simp [I,e,L,d]
   have hTauTotal : (∑ j,A tau j)=3+∑ j,L j := by
     simp_rw [hTauSplit]
-    rw [sum_add_distrib,M10ZeroBoost.sum_indicator,hj3]
+    rw [sum_add_distrib,MyersonSupportZeroBoost.sum_indicator,hj3]
     norm_num
   have hnn : 0≤∑ j,L j := sum_nonneg (fun j _=>hL0 j)
   have hmod := hm.1 tau
@@ -8057,10 +8058,10 @@ theorem canonical17_profile (A : ix 17 → ix 17 → ℤ)
     by_cases e : j∈J <;> simp [I,e] at hsum ⊢ <;> omega
   exact ⟨c,J,tau,eta,hne,hf4,hj3,hJC,hT,hE,hRR⟩
 
-end M10Nested
+end MyersonSupportNested
 
-namespace M10Nested
-open Finset BigOperators M10ReserveCut M10LiftBridge M10BAssembly M10FixedFactor
+namespace MyersonSupportNested
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge MyersonSupportBAssembly MyersonSupportFixedFactor
 -- Uniform scaled profile for the sole small canonical shape.  The marked
 -- negative word is selected at weight 2/3, so no choice of two columns is needed.
 theorem small_pattern_lift (A : ix 17 → ix 17 → ℤ) (c : ix 17 → ℤ)
@@ -8078,7 +8079,7 @@ theorem small_pattern_lift (A : ix 17 → ix 17 → ℤ) (c : ix 17 → ℤ)
   let F (i j : ix 17) := if i=tau then 45*B j else if i=eta then 30*B j else D j
   have hc : (∑ j,C j)=4 := hC
   have hj : (∑ j,B j)=3 := by
-    rw [show (∑ j,B j)=(J.card:ℤ) from M10ZeroBoost.sum_indicator J,hJ]
+    rw [show (∑ j,B j)=(J.card:ℤ) from MyersonSupportZeroBoost.sum_indicator J,hJ]
     norm_num
   have hbt (j : ix 17) : 0≤B j ∧ B j≤1 := ind_bounds _
   have hct (j : ix 17) : 0≤C j ∧ C j≤1 := ind_bounds _
@@ -8218,70 +8219,70 @@ theorem canonical17_lift (A : ix 17 → ix 17 → ℤ)
   obtain ⟨c,J,tau,eta,hne,hC,hJ,hJC,hT,hE,hR⟩ := canonical17_profile A ha hm hcan
   exact small_pattern_lift A c J tau eta hne hC hJ hJC ha hm hT hE hR
 
-end M10Nested
+end MyersonSupportNested
 
-namespace M10ClassB
-open Finset BigOperators M10ReserveCut M10BAssembly
+namespace MyersonSupportClassB
+open Finset BigOperators MyersonSupportReserveCut MyersonSupportBAssembly
 
 -- The exact original worst-case minimum distinct nonzero field support.
 -- Upper for every semimagic matrix, lower attained by an actual matrix.
-def Sharp (m : ℕ) : Prop :=
-  (∀ A : ix (3*m+2) → ix (3*m+2) → ZMod 3, M10.SemiMagicF3 A →
+@[expose] public def Sharp (m : ℕ) : Prop :=
+  (∀ A : ix (3*m+2) → ix (3*m+2) → ZMod 3, MyersonSupport.SemiMagicF3 A →
     ∃ S : Finset (Equiv.Perm (ix (3*m+2))), ∃ c : Equiv.Perm (ix (3*m+2)) → ZMod 3,
       S.card ≤ 4*m+3 ∧ (∀ σ∈S,c σ≠0) ∧
       ∀ i j,A i j=∑ σ∈S,c σ*(if σ i=j then 1 else 0)) ∧
-  (∃ A : ix (3*m+2) → ix (3*m+2) → ZMod 3, M10.SemiMagicF3 A ∧
+  (∃ A : ix (3*m+2) → ix (3*m+2) → ZMod 3, MyersonSupport.SemiMagicF3 A ∧
     ∀ (S : Finset (Equiv.Perm (ix (3*m+2)))) (c : Equiv.Perm (ix (3*m+2)) → ZMod 3),
       (∀ σ∈S,c σ≠0) →
       (∀ i j,A i j=∑ σ∈S,c σ*(if σ i=j then 1 else 0)) →
       4*m+3≤S.card)
 
-theorem sharp_from_nested (m : ℕ) (hm : 2≤m)
+public theorem sharp_from_nested (m : ℕ) (hm : 2≤m)
     (hnested : ∀ A : ix (3*m+2) → ix (3*m+2) → ℤ,
       Residues A → Margins A 0 → Canonical A → Within A (4*m+3)) : Sharp m := by
   constructor
-  · exact M10ShiftOne.field_upper_from_two_constructions m hm
-      (fun A ha hM hz => M10ZeroBoost.zero_line_construction A m (by push_cast; ring)
+  · exact MyersonSupportShiftOne.field_upper_from_two_constructions m hm
+      (fun A ha hM hz => MyersonSupportZeroBoost.zero_line_construction A m (by push_cast; ring)
         (by omega) ha hM hz) hnested
-  · obtain ⟨A,ha,hL⟩ := M10WorkerB.field_lower (3*m+2) (by omega)
+  · obtain ⟨A,ha,hL⟩ := MyersonSupportWorkerB.field_lower (3*m+2) (by omega)
     refine ⟨A,ha,?_⟩
     intro S c hc hrep
     have h := hL S c hc hrep
     omega
 
-theorem sharp_small (m : ℕ) (hm : 2≤m) (hsmall : m≤3) : Sharp m := by
+public theorem sharp_small (m : ℕ) (hm : 2≤m) (hsmall : m≤3) : Sharp m := by
   apply sharp_from_nested m hm
   intro A ha hM hCan
-  have h := M10ShiftOne.canonical_size A hCan
+  have h := MyersonSupportShiftOne.canonical_size A hCan
   omega
 
-theorem sharp_m4 : Sharp 4 := by
+public theorem sharp_m4 : Sharp 4 := by
   apply sharp_from_nested 4 (by decide)
   intro A ha hm hcan
   obtain ⟨r,c,u,v,h1,h2,hJ,hR,hf,hF,hhit⟩ := hcan
-  have h := M10Nested.canonical_small_dense A (Or.inl rfl) ha hm r c u v h1 h2 hJ hR hf hhit
+  have h := MyersonSupportNested.canonical_small_dense A (Or.inl rfl) ha hm r c u v h1 h2 hJ hR hf hhit
   omega
 
-theorem sharp_m5 : Sharp 5 := by
+public theorem sharp_m5 : Sharp 5 := by
   apply sharp_from_nested 5 (by decide)
-  exact M10Nested.canonical17_lift
+  exact MyersonSupportNested.canonical17_lift
 
-end M10ClassB
-#print axioms M10ConcreteReserve.good_of_margins
-#print axioms M10ConcreteReserve.network_or_bad_cut
-#print axioms M10ConcreteReserve.network_to_signed
-#print axioms M10ConcreteReserve.bad_cut_to_weak
-#print axioms M10ConcreteReserve.signed_or_weak
-#print axioms M10ConcreteReserve.signed_or_nested
-#print axioms M10BlockFactor.round_blocks
-#print axioms M10BlockFactor.three_boost
-#print axioms M10ZeroBoost.zero_line_construction
-#print axioms M10ShiftOne.field_upper_from_two_constructions
-#print axioms M10WorkerB.field_lower
-#print axioms M10ClassB.sharp_from_nested
-#print axioms M10ClassB.sharp_small
-#print axioms M10ClassB.sharp_m4
-#print axioms M10Nested.canonical17_profile
-#print axioms M10Nested.small_pattern_lift
-#print axioms M10Nested.canonical17_lift
-#print axioms M10ClassB.sharp_m5
+end MyersonSupportClassB
+#print axioms MyersonSupportConcreteReserve.good_of_margins
+#print axioms MyersonSupportConcreteReserve.network_or_bad_cut
+#print axioms MyersonSupportConcreteReserve.network_to_signed
+#print axioms MyersonSupportConcreteReserve.bad_cut_to_weak
+#print axioms MyersonSupportConcreteReserve.signed_or_weak
+#print axioms MyersonSupportConcreteReserve.signed_or_nested
+#print axioms MyersonSupportBlockFactor.round_blocks
+#print axioms MyersonSupportBlockFactor.three_boost
+#print axioms MyersonSupportZeroBoost.zero_line_construction
+#print axioms MyersonSupportShiftOne.field_upper_from_two_constructions
+#print axioms MyersonSupportWorkerB.field_lower
+#print axioms MyersonSupportClassB.sharp_from_nested
+#print axioms MyersonSupportClassB.sharp_small
+#print axioms MyersonSupportClassB.sharp_m4
+#print axioms MyersonSupportNested.canonical17_profile
+#print axioms MyersonSupportNested.small_pattern_lift
+#print axioms MyersonSupportNested.canonical17_lift
+#print axioms MyersonSupportClassB.sharp_m5
