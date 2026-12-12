@@ -25,6 +25,7 @@ sources:
 - title: Sharp permutation-matrix support of semi-magic matrices over the field of
     three elements
   authors: *id001
+  id: https://doi.org/10.5281/zenodo.25085193
   type: article
   relationship: formalizes
 classification:
@@ -53,4 +54,12 @@ status:
     file: ExactSupportSolution.lean
     comparator_config: verification/comparator-exact-support.json
 fidelity:
-  divergences: No new mathematical claims are introduced by metadata projection.
+  divergences: >-
+    Myerson.exact_support compares the universal upper bound and the existence of
+    an extremal matrix attaining the matching lower bound over F_3 for every integer
+    order n >= 6. The article's classical cut-inequality exposition is a different
+    proof presentation; its supporting lemmas and the all-positive-order bound
+    ceil(3n/2) are not separate Comparator targets. No assertion is made for the
+    sharp formula in orders below six. The recorded LeanChecker and NanoDa acceptance
+    is for the unchanged version 4 proof sources and configuration, not a new Palomar
+    verification or human peer review.
