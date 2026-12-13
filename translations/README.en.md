@@ -1,6 +1,6 @@
 # Sharp permutation-matrix support of semi-magic matrices over the field of three elements
 
-Version 4 · 12 December 2026 · DOI: [10.5281/zenodo.25085193](https://doi.org/10.5281/zenodo.25085193).
+13 December 2026 · Previous publication: [DOI](https://doi.org/10.5281/zenodo.25085193) · [DOI](https://doi.org/10.5281/zenodo.25166345).
 
 Statement reader of the accompanying English paper; not a separate publication.
 

@@ -25,7 +25,7 @@ sources:
 - title: Sharp permutation-matrix support of semi-magic matrices over the field of
     three elements
   authors: *id001
-  id: https://doi.org/10.5281/zenodo.25085193
+  id: https://doi.org/10.5281/zenodo.25166345
   type: article
   relationship: formalizes
 classification:

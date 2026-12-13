@@ -1,5 +1,7 @@
 # Sharp permutation-matrix support of semi-magic matrices over the field of three elements
 
+**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [DOI](https://doi.org/10.5281/zenodo.25166345) · [Research page](https://timurautomation.github.io/mathematical-proofs/myerson/) · [Release v4.0.1](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4.0.1)
+
 For every integer n ≥ 6, the maximum, over semi-magic matrices of order n over F₃, of the minimum number of distinct permutation matrices with nonzero coefficients needed to represent the matrix equals ceil(4n/3). This answers and sharpens [Myerson's question](https://mathoverflow.net/a/499014). His bound ceil(3n/2) holds for every positive order; the sharp formula is asserted only for n ≥ 6.
 
 ## Read the mathematics
@@ -21,7 +23,7 @@ Full Russian translation: [article](translations/Article.ru.pdf) (13 pages), [ma
 
 ## Normalized proof — 11 December 2026
 
-Version 4 (12 December 2026). Concept DOI: [10.5281/zenodo.24794301](https://doi.org/10.5281/zenodo.24794301); previous published version: [10.5281/zenodo.24794302](https://doi.org/10.5281/zenodo.24794302). DOI: [10.5281/zenodo.25085193](https://doi.org/10.5281/zenodo.25085193). No mathematical statement changed.
+Version 4.0.1 (13 December 2026). Concept [DOI](https://doi.org/10.5281/zenodo.24794301); previous published version: [DOI](https://doi.org/10.5281/zenodo.25085193). [DOI](https://doi.org/10.5281/zenodo.25166345). No mathematical statement changed.
 
 FULL_VERIFICATION_PASS: 142/142 locked Lean sources; 1 configured formal target(s); three Comparator outcomes (positive accepted, wrong statement and admitted proof rejected). The existing stock and NanoDa acceptance is reused without a new replay. The challenge/control holes are intentional and are not dependencies of the proved entry point.
 
@@ -30,13 +32,15 @@ FULL_VERIFICATION_PASS: 142/142 locked Lean sources; 1 configured formal target(
 - Configuration: [verification/comparator-exact-support.json](verification/comparator-exact-support.json)
 - [Exact source lock](source-lock.json)
 - [Verification receipt and export manifest](verification-summary.json)
-- Companion archive: Myerson-Proof-Exports-v4.zip (SHA-256 28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5).
+- Companion archive: [Proof exports](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Myerson-Proof-Exports-v4.zip) (SHA-256 28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5).
 
-Publication metadata updated for version 4; the exact accepted Lean source lock and Comparator configurations remain unchanged. Historical independent-kernel and dependency-graph results are not newly claimed for this packet.
+Publication metadata updated for version 4.0.1; the exact accepted Lean source lock and Comparator configurations remain unchanged. Historical independent-kernel and dependency-graph results are not newly claimed for this packet.
 
 ## Citation
 
-Cite version 4 using CITATION.cff or CITATION.bib; DOI: [10.5281/zenodo.25085193](https://doi.org/10.5281/zenodo.25085193). The normalized proof is identified separately by its exact source lock and verification receipt.
+Cite version 4.0.1 using [CITATION.cff](CITATION.cff) or [BibTeX](CITATION.bib); [DOI](https://doi.org/10.5281/zenodo.25166345). The normalized proof is identified separately by its exact source lock and verification receipt.
+
+[Source archive](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Myerson-Source-v4.0.1.zip) · [Zenodo](https://zenodo.org/records/25166345)
 
 ## Attribution and licenses
 

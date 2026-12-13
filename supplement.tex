@@ -3,7 +3,7 @@
 \usepackage[margin=23mm,top=20mm,bottom=20mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Mathematical supplement: Sharp permutation-matrix support of semi-magic matrices over the field of three elements},pdfsubject={DOI: 10.5281/zenodo.25085193; Exact worst-case permutation matrix decomposition modulo 3; Myerson's problem},pdfkeywords={semi-magic matrices, permutation matrix decomposition, finite fields, modulo 3, sparse linear combinations, Myerson's problem},pdfauthor={Timur Bakhodirkhodzhaev}}
+\hypersetup{pdftitle={Mathematical supplement: Sharp permutation-matrix support of semi-magic matrices over the field of three elements},pdfsubject={DOI: 10.5281/zenodo.25166345; Exact worst-case permutation matrix decomposition modulo 3; Myerson's problem},pdfkeywords={semi-magic matrices, permutation matrix decomposition, finite fields, modulo 3, sparse linear combinations, Myerson's problem},pdfauthor={Timur Bakhodirkhodzhaev}}
 \DeclareMathSizes{12}{12}{9}{7}
 \DeclareMathSizes{10}{10}{8}{8}
 \DeclareMathSizes{11}{11}{8}{8}
@@ -26,9 +26,9 @@
 
 \title{Mathematical supplement: Sharp permutation-matrix support of semi-magic matrices over the field of three elements}
 \author{Timur Bakhodirkhodzhaev}
-\date{Revised 12 December 2026}
+\date{13 December 2026}
 \begin{document}
-\begin{center}\vspace*{-3mm}{\fontsize{18}{22}\selectfont\bfseries Mathematical supplement: Sharp permutation-matrix support of semi-magic matrices over the field of three elements\par}\vspace{2mm}{\normalsize Timur Bakhodirkhodzhaev\par}\vspace{1mm}{\normalsize\href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID: 0009-0009-0068-8582}}\par}\vspace{1mm}{\small Revised 12 December 2026\quad\href{https://doi.org/10.5281/zenodo.25085193}{\underline{DOI: 10.5281/zenodo.25085193}}\par}\end{center}\vspace{1mm}
+\begin{center}\vspace*{-3mm}{\fontsize{18}{22}\selectfont\bfseries Mathematical supplement: Sharp permutation-matrix support of semi-magic matrices over the field of three elements\par}\vspace{2mm}{\normalsize Timur Bakhodirkhodzhaev\par}\vspace{1mm}{\small \href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID}}\quad 13 December 2026\quad\href{https://doi.org/10.5281/zenodo.25166345}{\underline{DOI}}\par}\end{center}\vspace{1mm}
 This supplement contains the detailed proofs for the two upper-bound
 lemmas of the accompanying article. We use its definitions of
 semi-magic matrices over \(\F\), signed lists with budgets \(P,Q\),
@@ -43,7 +43,7 @@ reserve-network certificates used by both.
 
 \noindent\textbf{Proof roadmap.} Companion article: \href{Article.en.pdf}{\texttt{Article.en.pdf}}. For the common definitions and repair profile see Section 3 of the article. Start with \hyperref[sec:cut-data]{Section C} (certificate derivation), then read \hyperref[sec:supp-modtwo]{Section A} (Lemma 10) or \hyperref[sec:supp-modzero]{Section B} (Lemma 11). In B the common flow conditions precede the forward and backward constructions; the \hyperref[sec:backward-common]{factor preparation} and \hyperref[sec:complement]{complementary-cut lemma} connect the terminal cases. 
 
-\noindent This work was carried out with substantial assistance from GPT-6.2.
+This work was carried out with substantial assistance from GPT-6.2.
 \noindent\textit{License:} \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0 International}.
 
 \appendix
@@ -571,7 +571,7 @@ For a short row, the rounding bounds yield
 \(3(t-Y)\ge 2a+1\).
 If trimming occurs, \(F+2y>P\), and \(Y=\lfloor(P-F)/2\rfloor\).
 Since \(y\ge Y+1\), we get \(t-Y\le P-y-Y\le F\).
-In addition \(t-y<F\), hence
+In addition, \(t-y<F\), hence
 \(2a+1\le3(t-y)\le3F-3\).
 It follows that \(a-F\le F-2\). In particular trimming implies
 \(x=F\) and \(U=0\).
@@ -2979,6 +2979,7 @@ For this multiple-column case let
 The single-column case below will supply its
 own inside corrections with the same interface.
 
+\newpage
 \subsection{Common complementary-cut lemma}\label{sec:complement}
 Retain the same matrix and actual deficient
 positive subset \(T_*\), \(q\ge7\).

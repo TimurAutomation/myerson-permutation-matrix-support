@@ -1,6 +1,6 @@
 # Cota exacta del soporte de matrices de permutación en matrices semimágicas sobre el cuerpo de tres elementos
 
-Versión 4 · 12 de diciembre de 2026 · DOI: [10.5281/zenodo.25085193](https://doi.org/10.5281/zenodo.25085193).
+13 de diciembre de 2026 · Publicación anterior: [DOI](https://doi.org/10.5281/zenodo.25085193) · [DOI](https://doi.org/10.5281/zenodo.25166345).
 
 Traducción del título, resumen y todos los enunciados del artículo en inglés; no es una publicación independiente.
 

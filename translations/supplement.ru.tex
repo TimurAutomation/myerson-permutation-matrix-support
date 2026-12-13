@@ -16,7 +16,7 @@
 \usepackage[margin=23mm,top=20mm,bottom=20mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Математическое приложение: точная оценка числа перестановочных матриц в разложении полумагических матриц над полем из трёх элементов},pdfsubject={DOI: 10.5281/zenodo.25085193; Exact worst-case permutation matrix decomposition modulo 3; Myerson's problem},pdfkeywords={semi-magic matrices, permutation matrix decomposition, finite fields, modulo 3, sparse linear combinations, Myerson's problem},pdfauthor={Timur Bakhodirkhodzhaev}}
+\hypersetup{pdftitle={Математическое приложение: точная оценка числа перестановочных матриц в разложении полумагических матриц над полем из трёх элементов},pdfsubject={DOI: 10.5281/zenodo.25166345; Exact worst-case permutation matrix decomposition modulo 3; Myerson's problem},pdfkeywords={semi-magic matrices, permutation matrix decomposition, finite fields, modulo 3, sparse linear combinations, Myerson's problem},pdfauthor={Timur Bakhodirkhodzhaev}}
 \DeclareMathSizes{12}{12}{9}{7}
 \DeclareMathSizes{10}{10}{8}{8}
 \DeclareMathSizes{11}{11}{8}{8}
@@ -44,16 +44,16 @@
 \renewcommand{\refname}{Литература}
 \title{Математическое приложение: точная оценка числа перестановочных матриц в разложении полумагических матриц над полем из трёх элементов}
 \author{Timur Bakhodirkhodzhaev}
-\date{Редакция от 12 декабря 2026 г.}
+\date{13 декабря 2026 г.}
 \begin{document}
-\begin{center}\vspace*{-3mm}{\fontsize{18}{22}\selectfont\bfseries Математическое приложение: точная оценка числа перестановочных матриц в разложении полумагических матриц над полем из трёх элементов\par}\vspace{2mm}{\normalsize Тимур Баходирходжаев\par}\vspace{1mm}{\normalsize\href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID: 0009-0009-0068-8582}}\par}\vspace{1mm}{\small Редакция от 12 декабря 2026 г.\quad\href{https://doi.org/10.5281/zenodo.25085193}{\underline{DOI: 10.5281/zenodo.25085193}}\par}\end{center}\vspace{1mm}
+\begin{center}\vspace*{-3mm}{\fontsize{18}{22}\selectfont\bfseries Математическое приложение: точная оценка числа перестановочных матриц в разложении полумагических матриц над полем из трёх элементов\par}\vspace{2mm}{\normalsize Тимур Баходирходжаев\par}\vspace{1mm}{\small \href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID}}\quad 13 декабря 2026 г.\quad\href{https://doi.org/10.5281/zenodo.25166345}{\underline{DOI}}\par}\end{center}\vspace{1mm}
 
 В этом приложении приведены подробные доказательства двух лемм о верхней оценке из сопровождающей статьи. Используем введённые в ней определения полумагических матриц над \(\F\), знаковых списков с числами вхождений \(P,Q\), округления по категориям, точного профиля поправок и дополнения повторяющихся строк. Ссылки на нумерованные леммы, формулы (1) и (C), раздел 3 и рисунок 3 относятся к статье. Ссылки на разделы A--C и обозначенные формулы разрезов относятся к данному приложению.
 В статье доказан случай ненулевой общей суммы для порядка \(3m+2\); раздел A завершает случай нулевой суммы, раздел B доказывает направленную оценку для порядка \(3m\), а раздел C выводит сертификаты резервной сети, используемые в обоих случаях.
 
 \noindent\textbf{Маршрут доказательства.} Основная статья: \href{Article.ru.pdf}{\texttt{Article.ru.pdf}}. Общие определения и профиль поправок --- раздел 3 статьи. Начните с \hyperref[sec:cut-data]{раздела C} (вывод сертификатов), затем перейдите к \hyperref[sec:supp-modtwo]{разделу A} (лемма 10) или \hyperref[sec:supp-modzero]{разделу B} (лемма 11). В разделе B общие условия потока предшествуют прямым и обратным построениям; \hyperref[sec:backward-common]{подготовка фактора} и \hyperref[sec:complement]{лемма о дополнительных разрезах} связывают заключительные случаи. 
 
-\noindent Работа выполнена при существенной помощи GPT-6.2.
+Работа выполнена при существенной помощи GPT-6.2.
 \noindent\textit{Лицензия:} \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0 International}.
 
 \appendix
@@ -2005,6 +2005,7 @@ q_0>(h+3)/2\); в обязательном случае \(z_C\ge q\ge7\) и \(q>
 \]
 Необходимо различать величины \(S(A;r,c)\) и \(S(A^{\mathrm T};c,r)\): затраты строк и столбцов несимметричны.
 
+\newpage
 \subsection{Вывод сертификата из нарушенного разреза}\label{sec:certificate-derivation}
 Для множества вершин \(H\) обозначим разность суммы верхних границ входящих дуг и нижних границ исходящих дуг через \(\Delta(H)\). Недопустимость циркуляции даёт \(\Delta(H)<0\) (используем дополнение множества в (C)). Если \(H\) содержит исток, но не сток, обратная дуга входит в \(H\) с пропускной способностью \(2\sum_i t_i\), которая не меньше суммы всех исходящих нижних границ. Если \(H\) содержит сток, но не исток, из \(H\) не выходит ни одной дуги с положительной нижней границей. Поэтому отрицательный разрез содержит либо обе терминальные вершины, либо ни одной.
 

@@ -4,7 +4,7 @@
   "name": "Sharp permutation-matrix support of semi-magic matrices over the field of three elements",
   "description": "Normalized Lean formalization accompanying version 4.",
   "codeRepository": "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
-  "version": "4",
+  "version": "4.0.1",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "programmingLanguage": [
     "Lean",
@@ -21,7 +21,7 @@
   "referencePublication": {
     "@type": "ScholarlyArticle",
     "name": "Sharp permutation-matrix support of semi-magic matrices over the field of three elements",
-    "version": "4",
+    "version": "4.0.1",
     "author": [
       {
         "@type": "Person",
@@ -36,8 +36,9 @@
       "ru"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "identifier": "10.5281/zenodo.25085193",
-    "url": "https://doi.org/10.5281/zenodo.25085193"
+    "identifier": "10.5281/zenodo.25166345",
+    "url": "https://doi.org/10.5281/zenodo.25166345"
   },
-  "dateModified": "2026-12-12"
+  "dateModified": "2026-12-13",
+  "developmentStatus": "active"
 }

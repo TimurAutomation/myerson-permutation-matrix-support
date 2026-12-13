@@ -91,14 +91,14 @@
     "scope": "Earlier immutable public release; not evidence of additional kernel runs for this candidate."
   },
   "published_manuscript": {
-    "version": "1.0.3",
-    "doi": "10.5281/zenodo.24794302",
+    "version": "4",
+    "doi": "10.5281/zenodo.25085193",
     "concept_doi": "10.5281/zenodo.24794301",
     "pdf_tex_unchanged": false
   },
   "manuscript": {
-    "version": "4",
-    "doi": "10.5281/zenodo.25085193",
+    "version": "4.0.1",
+    "doi": "10.5281/zenodo.25166345",
     "concept_doi": "10.5281/zenodo.24794301",
     "manuscript_artifacts": [
       {
@@ -106,56 +106,32 @@
         "tex": "article.tex",
         "pdf": "Article.en.pdf",
         "pages": 11,
-        "changed_render_pages": [
-          1
-        ],
-        "changed_text_pages": [
-          1
-        ],
-        "tex_sha256": "18d1cb518dcfd23f63d12c307589e1e6b2a8434002c87bf70aa048a46003bb9c",
-        "pdf_sha256": "e139ce1cbf18943a7148296b25e94c4965f4c4e61f2700e8d16fe661d1033345"
+        "tex_sha256": "17e0bb56766510c3a3831eb6a741345ffdc7f25564932c5232108becd78894d1",
+        "pdf_sha256": "1cd7593b5ec619f24599302630552770958d6ab9bda30a8cfcf6d81168545364"
       },
       {
         "work": "Myerson",
         "tex": "supplement.tex",
         "pdf": "Supplement.en.pdf",
         "pages": 48,
-        "changed_render_pages": [
-          1
-        ],
-        "changed_text_pages": [
-          1
-        ],
-        "tex_sha256": "1976d33f7aad7fa8c898b18f7322411495c353d8dcabf0e3c4405bf947ac3826",
-        "pdf_sha256": "cd62eba78e35dffc339c27c4c82b5f8e046fe5e31a2b42f60af4a8a480a124bd"
+        "tex_sha256": "4853614a6974f3cdd6b9c76874519d7753dbcf8f2435ba8bf6c9ef6d0b126abb",
+        "pdf_sha256": "aaefb8edd955824d1b5095d5eb7c719ac160649dea261f14e37b4f6e9c78a659"
       },
       {
         "work": "Myerson",
         "tex": "translations/article.ru.tex",
         "pdf": "translations/Article.ru.pdf",
         "pages": 13,
-        "changed_render_pages": [
-          1
-        ],
-        "changed_text_pages": [
-          1
-        ],
-        "tex_sha256": "42f3bf8b35f1d5ab8814d3a340a29e4e4c79e34485575358f4c4c17329c109f9",
-        "pdf_sha256": "23b6003c0adda171a01a9cad3c3356d71005fafe1161558fdebc14ec984a9cb6"
+        "tex_sha256": "da02d98d063950a3da47f72f98dd037d93944bfc8cb0daa7aaa51fcbdc1a3c9a",
+        "pdf_sha256": "9c63c00e0a1ec80ca664bc8d003efc3120ad6e351943ed5012730ea7587020fe"
       },
       {
         "work": "Myerson",
         "tex": "translations/supplement.ru.tex",
         "pdf": "translations/Supplement.ru.pdf",
         "pages": 55,
-        "changed_render_pages": [
-          1
-        ],
-        "changed_text_pages": [
-          1
-        ],
-        "tex_sha256": "1dd1090b8df0fcd001cdf8dce5c5682c4fc8be536f4436c4e150020f42690643",
-        "pdf_sha256": "f1aaa3d164875d0eeca40f824547bc79f331831f0774f37a23413b3290ffde53"
+        "tex_sha256": "1c10caacbd3912236ee22113e6df56c2a93457273a6dffd6605ff1c91466c118",
+        "pdf_sha256": "d857f40ec187f7049c41d6ad099741aa46abfd83505acc6386a4bbc594b3dc57"
       }
     ]
   }

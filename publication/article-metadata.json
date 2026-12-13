@@ -40,15 +40,15 @@
     "source": "article.tex",
     "source_license": "CC-BY-4.0",
     "abstract": "For a semi-magic matrix over the three-element field F₃, all row and column sums have a common value. Let β(A) denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is A. We determine the worst-case value β(n,3) exactly for every order n ≥ 6: β(n,3) = ⌈4n/3⌉. Explicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound 2n and answers Myerson's question: β(A) ≤ ⌈3n/2⌉ in every positive order.",
-    "article_date": "2026-12-12",
-    "version": "4",
-    "doi": "10.5281/zenodo.25085193",
-    "previous_version_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.2",
+    "article_date": "2026-12-13",
+    "version": "4.0.1",
+    "doi": "10.5281/zenodo.25166345",
+    "previous_version_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4",
     "proof_commit": null,
     "proof_style": "Classical article and full linked mathematical supplement; accepted formal proof and exact exports.",
     "ai_assistance": "This work was carried out with substantial assistance from GPT-6.2.",
     "native_parent_id": "24794301",
-    "native_version_index": 2,
+    "native_version_index": 3,
     "languages": [
       "eng",
       "rus",
@@ -162,7 +162,7 @@
       "original_all_positive_order_bound": "Analytic corollary; not a separate accepted formal target."
     },
     "ai_assistance_scope": "This work was carried out with substantial assistance from GPT-6.2.",
-    "manuscript_revision_date": "2026-12-12",
+    "manuscript_revision_date": "2026-12-13",
     "discovery": {
       "scholar": {
         "landing_url_planned": "https://timurautomation.github.io/mathematical-proofs/myerson/",
@@ -280,7 +280,7 @@
         ]
       }
     },
-    "version_delta": "Version 4 incorporates the normalized, independently verified Lean proof and exact exports. The mathematical article and supplement bodies are unchanged; version and citation header updated.",
+    "version_delta": "Version 4.0.1 corrects editorial presentation, links, metadata and packaging. The mathematical statements and accepted version 4 proof source remain unchanged.",
     "normalized_proof_update": {
       "status": "FULL_VERIFICATION_PASS",
       "previous_registered_doi": "10.5281/zenodo.24794302",
@@ -290,18 +290,18 @@
       "proof": "ExactSupportSolution.lean",
       "statement": "ExactSupportChallenge.lean",
       "formal_targets": 1,
-      "manuscript_bytes": "Version 4 PDF/TeX with exact version DOI; scientific body unchanged",
+      "manuscript_bytes": "Version 4 proof snapshot retained; current version 4.0.1 PDF/TeX has unchanged scientific body.",
       "historical_proof_commit": "b1d1a4f1acd0dc540c913b27926575a30f75965c",
       "previous_metadata_sha256": "ee7347898269b983f518ae13d6980a83cd45d9b7cd06278cbfb8a04fcd75a415"
     },
     "concept_doi": "10.5281/zenodo.24794301",
-    "previous_version_doi": "10.5281/zenodo.24794302",
-    "citation": "Timur Bakhodirkhodzhaev. Sharp permutation-matrix support of semi-magic matrices over the field of three elements. Version 4, 12 December 2026. DOI: 10.5281/zenodo.25085193.",
-    "bibtex": "@unpublished{Bakhodirkhodzhaev2026Myerson,\n  author = {Bakhodirkhodzhaev, Timur},\n  title = {{Sharp permutation-matrix support of semi-magic matrices over the field of three elements}},\n  year = {2026},\n  note = {Version 4, 12 December 2026},\n  doi = {10.5281/zenodo.25085193},\n  url = {https://doi.org/10.5281/zenodo.25085193}\n}\n",
-    "release_tag": null,
-    "release_url": null,
-    "pdf_sha256": "e139ce1cbf18943a7148296b25e94c4965f4c4e61f2700e8d16fe661d1033345",
-    "tex_sha256": "18d1cb518dcfd23f63d12c307589e1e6b2a8434002c87bf70aa048a46003bb9c",
+    "previous_version_doi": "10.5281/zenodo.25085193",
+    "citation": "Timur Bakhodirkhodzhaev. Sharp permutation-matrix support of semi-magic matrices over the field of three elements. Version 4.0.1, 13 December 2026. DOI: 10.5281/zenodo.25166345.",
+    "bibtex": "@unpublished{Bakhodirkhodzhaev2026Myerson,\n  author = {Bakhodirkhodzhaev, Timur},\n  title = {{Sharp permutation-matrix support of semi-magic matrices over the field of three elements}},\n  year = {2026},\n  note = {Version 4.0.1, 13 December 2026},\n  doi = {10.5281/zenodo.25166345},\n  url = {https://doi.org/10.5281/zenodo.25166345}\n}\n",
+    "release_tag": "v4.0.1",
+    "release_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4.0.1",
+    "pdf_sha256": "1cd7593b5ec619f24599302630552770958d6ab9bda30a8cfcf6d81168545364",
+    "tex_sha256": "17e0bb56766510c3a3831eb6a741345ffdc7f25564932c5232108becd78894d1",
     "pages": 11,
     "manuscript_artifacts": [
       {
@@ -309,57 +309,34 @@
         "tex": "article.tex",
         "pdf": "Article.en.pdf",
         "pages": 11,
-        "changed_render_pages": [
-          1
-        ],
-        "changed_text_pages": [
-          1
-        ],
-        "tex_sha256": "18d1cb518dcfd23f63d12c307589e1e6b2a8434002c87bf70aa048a46003bb9c",
-        "pdf_sha256": "e139ce1cbf18943a7148296b25e94c4965f4c4e61f2700e8d16fe661d1033345"
+        "tex_sha256": "17e0bb56766510c3a3831eb6a741345ffdc7f25564932c5232108becd78894d1",
+        "pdf_sha256": "1cd7593b5ec619f24599302630552770958d6ab9bda30a8cfcf6d81168545364"
       },
       {
         "work": "Myerson",
         "tex": "supplement.tex",
         "pdf": "Supplement.en.pdf",
         "pages": 48,
-        "changed_render_pages": [
-          1
-        ],
-        "changed_text_pages": [
-          1
-        ],
-        "tex_sha256": "1976d33f7aad7fa8c898b18f7322411495c353d8dcabf0e3c4405bf947ac3826",
-        "pdf_sha256": "cd62eba78e35dffc339c27c4c82b5f8e046fe5e31a2b42f60af4a8a480a124bd"
+        "tex_sha256": "4853614a6974f3cdd6b9c76874519d7753dbcf8f2435ba8bf6c9ef6d0b126abb",
+        "pdf_sha256": "aaefb8edd955824d1b5095d5eb7c719ac160649dea261f14e37b4f6e9c78a659"
       },
       {
         "work": "Myerson",
         "tex": "translations/article.ru.tex",
         "pdf": "translations/Article.ru.pdf",
         "pages": 13,
-        "changed_render_pages": [
-          1
-        ],
-        "changed_text_pages": [
-          1
-        ],
-        "tex_sha256": "42f3bf8b35f1d5ab8814d3a340a29e4e4c79e34485575358f4c4c17329c109f9",
-        "pdf_sha256": "23b6003c0adda171a01a9cad3c3356d71005fafe1161558fdebc14ec984a9cb6"
+        "tex_sha256": "da02d98d063950a3da47f72f98dd037d93944bfc8cb0daa7aaa51fcbdc1a3c9a",
+        "pdf_sha256": "9c63c00e0a1ec80ca664bc8d003efc3120ad6e351943ed5012730ea7587020fe"
       },
       {
         "work": "Myerson",
         "tex": "translations/supplement.ru.tex",
         "pdf": "translations/Supplement.ru.pdf",
         "pages": 55,
-        "changed_render_pages": [
-          1
-        ],
-        "changed_text_pages": [
-          1
-        ],
-        "tex_sha256": "1dd1090b8df0fcd001cdf8dce5c5682c4fc8be536f4436c4e150020f42690643",
-        "pdf_sha256": "f1aaa3d164875d0eeca40f824547bc79f331831f0774f37a23413b3290ffde53"
+        "tex_sha256": "1c10caacbd3912236ee22113e6df56c2a93457273a6dffd6605ff1c91466c118",
+        "pdf_sha256": "d857f40ec187f7049c41d6ad099741aa46abfd83505acc6386a4bbc594b3dc57"
       }
-    ]
+    ],
+    "publication_date": "2026-12-13"
   }
 }

@@ -14,9 +14,45 @@
     "15B33",
     "15B36"
   ],
-  "version": "4",
+  "version": "4.0.1",
   "concept_doi": "10.5281/zenodo.24794301",
-  "doi": "10.5281/zenodo.25085193",
-  "previous_version_doi": "10.5281/zenodo.24794302",
-  "publication_status": "preprint"
+  "doi": "10.5281/zenodo.25166345",
+  "previous_version_doi": "10.5281/zenodo.25085193",
+  "publication_status": "preprint",
+  "manuscript_revision_date": "2026-12-13",
+  "manuscript_artifacts": [
+    {
+      "work": "Myerson",
+      "tex": "article.tex",
+      "pdf": "Article.en.pdf",
+      "pages": 11,
+      "tex_sha256": "17e0bb56766510c3a3831eb6a741345ffdc7f25564932c5232108becd78894d1",
+      "pdf_sha256": "1cd7593b5ec619f24599302630552770958d6ab9bda30a8cfcf6d81168545364"
+    },
+    {
+      "work": "Myerson",
+      "tex": "supplement.tex",
+      "pdf": "Supplement.en.pdf",
+      "pages": 48,
+      "tex_sha256": "4853614a6974f3cdd6b9c76874519d7753dbcf8f2435ba8bf6c9ef6d0b126abb",
+      "pdf_sha256": "aaefb8edd955824d1b5095d5eb7c719ac160649dea261f14e37b4f6e9c78a659"
+    },
+    {
+      "work": "Myerson",
+      "tex": "translations/article.ru.tex",
+      "pdf": "translations/Article.ru.pdf",
+      "pages": 13,
+      "tex_sha256": "da02d98d063950a3da47f72f98dd037d93944bfc8cb0daa7aaa51fcbdc1a3c9a",
+      "pdf_sha256": "9c63c00e0a1ec80ca664bc8d003efc3120ad6e351943ed5012730ea7587020fe"
+    },
+    {
+      "work": "Myerson",
+      "tex": "translations/supplement.ru.tex",
+      "pdf": "translations/Supplement.ru.pdf",
+      "pages": 55,
+      "tex_sha256": "1c10caacbd3912236ee22113e6df56c2a93457273a6dffd6605ff1c91466c118",
+      "pdf_sha256": "d857f40ec187f7049c41d6ad099741aa46abfd83505acc6386a4bbc594b3dc57"
+    }
+  ],
+  "publication_date": "2026-12-13"
 }
