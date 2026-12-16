@@ -61,7 +61,7 @@ Suppose $x_{ij}\in[0,1]$ are rational, their row and column sums are integers, a
 
 ### 4. Lemma — Zero common sum
 
-[Article page 4](../Article.en.pdf#page=5)
+[Article page 4](../Article.en.pdf#page=4)
 
 If the common sum is zero, then $\beta(A)\le2\left\lceil 2n/3\right\rceil$.
 
@@ -69,7 +69,7 @@ If the common sum is zero, then $\beta(A)\le2\left\lceil 2n/3\right\rceil$.
 
 ### 5. Lemma — Exact repair profile
 
-[Article page 4](../Article.en.pdf#page=5)
+[Article page 4](../Article.en.pdf#page=4)
 
 The signed lists of lengths $P,Q$ exist if and only if there are such a selection and nonnegative integer line profiles $U,V$, each separately balanced between rows and columns, satisfying
 
@@ -83,7 +83,7 @@ $$
 
 ### 6. Lemma — Repeated-row completion
 
-[Article page 5](../Article.en.pdf#page=6)
+[Article page 5](../Article.en.pdf#page=5)
 
 Suppose $h>0$ rows share the same nonzero word, equal to two on a column set $C$ and one on its complement. Fix balanced integral repair profiles with zero repairs on these $h$ rows. Suppose the marked (other) rows have fractional selections meeting their line constraints, and let $D_j$ be the remaining column selection degree after subtracting their contributions from the required degree in (1). If $0\le D_j\le h$, the marked selections plus the remaining residue-two loads fit the column caps, and
 
@@ -99,7 +99,7 @@ where $t_R$ is the common repeated-row target, then a signed representation with
 
 ### 7. Proposition — Sharp lower-bound witnesses
 
-[Article page 5](../Article.en.pdf#page=6)
+[Article page 5](../Article.en.pdf#page=5)
 
 For every $n\ge6$ there is a semi-magic matrix with $\beta(A)\ge\left\lceil 4n/3\right\rceil$.
 
@@ -107,7 +107,7 @@ For every $n\ge6$ there is a semi-magic matrix with $\beta(A)\ge\left\lceil 4n/3
 
 ### 8. Lemma — Two matchings
 
-[Article page 7](../Article.en.pdf#page=8)
+[Article page 7](../Article.en.pdf#page=7)
 
 Suppose $n\ge4$ and the common sum is one. There are permutations $\sigma,\tau$ such that $W=P_\sigma+P_\tau$, as an integer matrix, satisfies $W_{ij}\le1$ on residue-two cells. If $W_{ij}>0$ at a zero cell, both its row and its column have another zero.
 
@@ -115,7 +115,7 @@ Suppose $n\ge4$ and the common sum is one. There are permutations $\sigma,\tau$ 
 
 ### 9. Proposition — Upper bound in residue class one
 
-[Article page 7](../Article.en.pdf#page=8)
+[Article page 7](../Article.en.pdf#page=7)
 
 If $n=3m+1$ with $m\ge2$, then every semi-magic $A$ satisfies $\beta(A)\le4m+2$.
 
@@ -123,7 +123,7 @@ If $n=3m+1$ with $m\ge2$, then every semi-magic $A$ satisfies $\beta(A)\le4m+2$.
 
 ### 10. Lemma — Order $3m+2$
 
-[Article page 8](../Article.en.pdf#page=9)
+[Article page 8](../Article.en.pdf#page=8)
 
 For $m\ge2$, every semi-magic matrix of order $3m+2$ has a signed list of length at most $4m+3$.
 
@@ -131,7 +131,7 @@ For $m\ge2$, every semi-magic matrix of order $3m+2$ has a signed list of length
 
 ### 11. Lemma — Order divisible by three, common sum one
 
-[Article page 9](../Article.en.pdf#page=10)
+[Article page 9](../Article.en.pdf#page=9)
 
 For $m\ge2$, every matrix of order $3m$ whose common sum is one has a signed representation of length at most $4m$.
 
@@ -139,7 +139,7 @@ For $m\ge2$, every matrix of order $3m$ whose common sum is one has a signed rep
 
 ### 12. Corollary — Myerson's bound in all positive orders
 
-[Article page 11](../Article.en.pdf#page=12)
+[Article page 11](../Article.en.pdf#page=11)
 
 For every positive integer $n$ and every semi-magic matrix $A$ of order $n$ over $\mathbb{F}_3$, $\beta(A)\le\left\lceil 3n/2\right\rceil$.
 
@@ -149,7 +149,7 @@ For every positive integer $n$ and every semi-magic matrix $A$ of order $n$ over
 
 Let $A$ be a matrix of order $n=3k+2$ over $\mathbb F_3$, with $k\ge2$ and zero common sum. If at most four rows and columns in total have no zero entry, then $\beta(A)\le4k+2$. In particular, if $\beta(A)=4k+3$, at least five such lines are necessary.
 
-[Article statement](../Article.en.pdf#page=12) · [Classical proof in the mathematical supplement](../Supplement.en.pdf#full-line-proof)
+[Article statement](../Article.en.pdf#page=11) · [Classical proof in the mathematical supplement](../Supplement.en.pdf#full-line-proof)
 
 This work was carried out with substantial assistance from GPT-6.2.
 
@@ -163,4 +163,4 @@ Let $n=3k+2$, $k\ge2$. The rows of $A$ are $a$ copies of $(1,\ldots,1,2)$, $b$ c
 
 Let $n=3k+1$, $k\ge2$, and let $A$ consist of $(1,\ldots,1,0)$, $(2,\ldots,2,0)$ and $n-2$ zero rows. Then $\beta(A)=4k$. If $B$ attains the exact maximum at order $n$ (with any common sum), the maximum Hamming distance of corresponding rows and columns satisfies $d_{\mathrm{line}}(A,B)\ge\lceil(n-1)/2\rceil$.
 
-[Article statement](../Article.en.pdf#page=13) · [Classical proof in the mathematical supplement](../Supplement.en.pdf#inverse-line-proof)
+[Article statement](../Article.en.pdf#page=12) · [Classical proof in the mathematical supplement](../Supplement.en.pdf#inverse-line-proof)

@@ -61,7 +61,7 @@ $$
 
 ### 4. 引理 — 共同和為零
 
-[論文頁碼 4](../Article.en.pdf#page=5)
+[論文頁碼 4](../Article.en.pdf#page=4)
 
 若共同和為零，則 $\beta(A)\le2\left\lceil 2n/3\right\rceil$。
 
@@ -69,7 +69,7 @@ $$
 
 ### 5. 引理 — 精確修補剖面
 
-[論文頁碼 4](../Article.en.pdf#page=5)
+[論文頁碼 4](../Article.en.pdf#page=4)
 
 長度分別為 $P,Q$ 的帶符號串列存在，若且唯若存在前述選擇以及非負整數的橫列與直行修補剖面 $U,V$，各剖面的橫列總量與直行總量分別相等，並滿足
 
@@ -83,7 +83,7 @@ $$
 
 ### 6. 引理 — 重複橫列的補全
 
-[論文頁碼 5](../Article.en.pdf#page=6)
+[論文頁碼 5](../Article.en.pdf#page=5)
 
 設 $h>0$ 個橫列具有相同且無零元素的字，在直行集合 $C$ 上取二，在其補集上取一。固定平衡的整數修補剖面，使這 $h$ 個橫列上的修補量為零。設標記橫列（其餘橫列）具有滿足各自橫列限制的分數選擇，令 $D_j$ 為從 (1) 中所需直行選擇度扣除這些貢獻後剩餘的直行選擇度。若 $0\le D_j\le h$，標記選擇與剩餘的餘數二負載符合直行容量上界，且
 
@@ -99,7 +99,7 @@ $$
 
 ### 7. 命題 — 達到精確下界的例子
 
-[論文頁碼 5](../Article.en.pdf#page=6)
+[論文頁碼 5](../Article.en.pdf#page=5)
 
 對每個 $n\ge6$，存在滿足 $\beta(A)\ge\left\lceil 4n/3\right\rceil$ 的半幻方矩陣。
 
@@ -107,7 +107,7 @@ $$
 
 ### 8. 引理 — 兩個匹配
 
-[論文頁碼 7](../Article.en.pdf#page=8)
+[論文頁碼 7](../Article.en.pdf#page=7)
 
 設 $n\ge4$ 且共同和為一。存在置換 $\sigma,\tau$，使整數矩陣 $W=P_\sigma+P_\tau$ 在餘數為二的儲存格上滿足 $W_{ij}\le1$。若零儲存格上 $W_{ij}>0$，則該儲存格所在的橫列及直行都另有一個零。
 
@@ -115,7 +115,7 @@ $$
 
 ### 9. 命題 — 餘數類一的上界
 
-[論文頁碼 7](../Article.en.pdf#page=8)
+[論文頁碼 7](../Article.en.pdf#page=7)
 
 若 $n=3m+1$ 且 $m\ge2$，則每個半幻方矩陣 $A$ 均滿足 $\beta(A)\le4m+2$。
 
@@ -123,7 +123,7 @@ $$
 
 ### 10. 引理 — 階數 3m+2
 
-[論文頁碼 8](../Article.en.pdf#page=9)
+[論文頁碼 8](../Article.en.pdf#page=8)
 
 對 $m\ge2$，每個 $3m+2$ 階半幻方矩陣均有長度至多為 $4m+3$ 的帶符號串列。
 
@@ -131,7 +131,7 @@ $$
 
 ### 11. 引理 — 階數為三的倍數且共同和為一
 
-[論文頁碼 9](../Article.en.pdf#page=10)
+[論文頁碼 9](../Article.en.pdf#page=9)
 
 對 $m\ge2$，每個共同和為一的 $3m$ 階矩陣均具有長度至多為 $4m$ 的帶符號表示。
 
@@ -139,7 +139,7 @@ $$
 
 ### 12. 推論 — 所有正整數階數的 Myerson 上界
 
-[論文頁碼 11](../Article.en.pdf#page=12)
+[論文頁碼 11](../Article.en.pdf#page=11)
 
 對每個正整數 $n$ 和每個半幻方矩陣 $A$（階數 $n$，定義於體 $\mathbb{F}_3$ 上），均有 $\beta(A)\le\left\lceil 3n/2\right\rceil$。
 
@@ -149,7 +149,7 @@ $$
 
 設 $A$ 是 $\mathbb F_3$ 上階數為 $n=3k+2$ 的矩陣，其中 $k\ge2$，並且行和與列和的共同值為零。如果不含零元素的行與列合計至多四條，則 $\beta(A)\le4k+2$。特別地，如果 $\beta(A)=4k+3$，這類行與列合計至少五條。
 
-[論文中的定理](../Article.en.pdf#page=12) · [數學補充材料中的經典證明](../Supplement.en.pdf#full-line-proof)
+[論文中的定理](../Article.en.pdf#page=11) · [數學補充材料中的經典證明](../Supplement.en.pdf#full-line-proof)
 
 本研究在 GPT-6.2 的大量協助下完成。
 
@@ -163,4 +163,4 @@ $$
 
 設 $n=3k+1$, $k\ge2$，並令 $A$ 由 $(1,\ldots,1,0)$、$(2,\ldots,2,0)$ 和 $n-2$ 個零行組成。則 $\beta(A)=4k$。對任意達到 $n$ 階精確最大值的矩陣 $B$，不論共同總和為何，對應行與列的最大漢明距離滿足 $d_{\mathrm{line}}(A,B)\ge\lceil(n-1)/2\rceil$。
 
-[英文論文中的陳述](../Article.en.pdf#page=13) · [英文補充資料中的經典證明](../Supplement.en.pdf#inverse-line-proof)
+[英文論文中的陳述](../Article.en.pdf#page=12) · [英文補充資料中的經典證明](../Supplement.en.pdf#inverse-line-proof)

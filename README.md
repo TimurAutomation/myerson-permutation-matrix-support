@@ -8,7 +8,7 @@ At orders n = 3k+2, k >= 2, matrices with zero common sum and no more than four 
 
 ## Read the mathematics
 
-- [Article](Article.en.pdf) — 14 pages, including the main theorem, extremal constructions, common proof tools and proof outlines.
+- [Article](Article.en.pdf) — 13 pages, including the main theorem, extremal constructions, common proof tools and proof outlines.
 - [Mathematical supplement](Supplement.en.pdf) — 53 pages, completing the detailed classical arguments. Both documents are parts of one scientific work.
 - [TeX article](article.tex) and [TeX supplement](supplement.tex).
 - [Arithmetic checker](verify-small-cuts.py): from this directory run `python3 verify-small-cuts.py` (or pass the TeX path explicitly) to verify the displayed bounded arithmetic table. This is not a test of the universal theorem.
