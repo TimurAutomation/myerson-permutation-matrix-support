@@ -4,7 +4,7 @@
 
 For every integer n ≥ 6, the maximum, over semi-magic matrices of order n over F₃, of the minimum number of distinct permutation matrices with nonzero coefficients needed to represent the matrix equals ceil(4n/3). This answers and sharpens [Myerson's question](https://mathoverflow.net/a/499014). His bound ceil(3n/2) holds for every positive order; the sharp formula is asserted only for n ≥ 6.
 
-At orders n = 3k+2, k >= 2, matrices with zero common sum and no more than four entirely nonzero rows and columns in total have beta(A) <= 4k+2; hence extremizers in this class have at least five such lines. The new result has a classical proof in the supplement and is not included in the existing formal verification.
+At orders n = 3k+2, k >= 2, matrices with zero common sum and no more than four entirely nonzero rows and columns in total have beta(A) <= 4k+2; thus, a zero-common-sum matrix of this order with beta(A) = 4k+3 must have at least five such lines. The new result has a classical proof in the supplement and is not included in the existing formal verification.
 
 ## Read the mathematics
 
