@@ -8,8 +8,8 @@ At orders n = 3k+2, k >= 2, matrices with zero common sum and no more than four 
 
 ## Read the mathematics
 
-- [Article](Article.en.pdf) — 12 pages, including the main theorem, extremal constructions, common proof tools and proof outlines.
-- [Mathematical supplement](Supplement.en.pdf) — 51 pages, completing the detailed classical arguments. Both documents are parts of one scientific work.
+- [Article](Article.en.pdf) — 14 pages, including the main theorem, extremal constructions, common proof tools and proof outlines.
+- [Mathematical supplement](Supplement.en.pdf) — 53 pages, completing the detailed classical arguments. Both documents are parts of one scientific work.
 - [TeX article](article.tex) and [TeX supplement](supplement.tex).
 - [Arithmetic checker](verify-small-cuts.py): from this directory run `python3 verify-small-cuts.py` (or pass the TeX path explicitly) to verify the displayed bounded arithmetic table. This is not a test of the universal theorem.
 
@@ -21,7 +21,7 @@ Use Tectonic (XeTeX) with the standard LaTeX packages amsmath, amssymb, amsthm, 
 
 ## Languages
 
-Full Russian translation: [article](translations/Article.ru.pdf) (14 pages), [mathematical supplement](translations/Supplement.ru.pdf) (58 pages), and [TeX sources](translations/article.ru.tex) / [supplement source](translations/supplement.ru.tex). The English text remains the canonical manuscript. All six statement readers include the abstract and all thirteen statements: [English](translations/README.en.md), [Русский](translations/README.ru.md), [日本語](translations/README.ja.md), [Español](translations/README.es.md), [简体中文](translations/README.zh-Hans.md), [繁體中文](translations/README.zh-Hant.md). Japanese, Spanish and the two Chinese variants are statement readers, not full paper translations.
+Full Russian translation: [article](translations/Article.ru.pdf) (15 pages), [mathematical supplement](translations/Supplement.ru.pdf) (61 pages), and [TeX sources](translations/article.ru.tex) / [supplement source](translations/supplement.ru.tex). The English text remains the canonical manuscript. All six statement readers include the abstract and all fifteen statements: [English](translations/README.en.md), [Русский](translations/README.ru.md), [日本語](translations/README.ja.md), [Español](translations/README.es.md), [简体中文](translations/README.zh-Hans.md), [繁體中文](translations/README.zh-Hant.md). Japanese, Spanish and the two Chinese variants are statement readers, not full paper translations.
 
 ## Normalized proof — 11 December 2026
 
@@ -47,3 +47,9 @@ Cite version 5.0.0 using [CITATION.cff](CITATION.cff) or [BibTeX](CITATION.bib);
 ## Attribution and licenses
 
 Original problem: Gerry Myerson. Manuscript author and repository maintainer: [Timur Bakhodirkhodzhaev](https://orcid.org/0009-0009-0068-8582). This work was carried out with substantial assistance from GPT-6.2. The proof and supporting code are under [Apache-2.0](LICENSE); the article and supplement, including their scientific figures, are under [CC BY 4.0](LICENSE-ARTICLE.txt). External dependencies retain their own licenses; see [LICENSING.md](LICENSING.md).
+
+## Further exact results
+
+For the specified mixed-row family of order n = 3k+2, the minimum is 4k+3 exactly when there are no zero rows or the larger nonzero row type occurs more than 2k+1 times; otherwise it is 4k+2. For n = 3k+1 an explicit matrix of defect two has max-line Hamming distance at least ceil((n−1)/2) from every extremizer. These are classical results, outside the existing formal verification.
+
+[Mixed-row proof](Supplement.en.pdf#mixed-row-proof) · [Inverse-stability obstruction](Supplement.en.pdf#inverse-line-proof)

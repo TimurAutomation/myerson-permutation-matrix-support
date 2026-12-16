@@ -32,7 +32,7 @@ En los enunciados M(n)=β(n,3). Una línea es una fila o columna. Las listas con
 
 ### 1. Teorema — soporte máximo exacto sobre F₃
 
-[Página del artículo 1](../Article.en.pdf#page=1)
+[Página del artículo 1](../Article.en.pdf#page=2)
 
 Para todo entero $n\ge6$,
 
@@ -61,7 +61,7 @@ Supongamos que $x_{ij}\in[0,1]$ son racionales, que sus sumas de filas y columna
 
 ### 4. Lema — suma común nula
 
-[Página del artículo 4](../Article.en.pdf#page=4)
+[Página del artículo 4](../Article.en.pdf#page=5)
 
 Si la suma común es cero, entonces $\beta(A)\le2\left\lceil 2n/3\right\rceil$.
 
@@ -69,7 +69,7 @@ Si la suma común es cero, entonces $\beta(A)\le2\left\lceil 2n/3\right\rceil$.
 
 ### 5. Lema — perfil exacto de reparación
 
-[Página del artículo 4](../Article.en.pdf#page=4)
+[Página del artículo 4](../Article.en.pdf#page=5)
 
 Las listas con signo de longitudes $P,Q$ existen si y solo si existen la selección descrita anteriormente y perfiles enteros no negativos de filas y columnas $U,V$, equilibrados cada uno por separado entre filas y columnas, que satisfacen
 
@@ -83,7 +83,7 @@ $$
 
 ### 6. Lema — completado de filas repetidas
 
-[Página del artículo 5](../Article.en.pdf#page=5)
+[Página del artículo 5](../Article.en.pdf#page=6)
 
 Supongamos que $h>0$ filas comparten la misma palabra sin entradas nulas, igual a dos en un conjunto de columnas $C$ y a uno en su complemento. Fijemos perfiles de reparación enteros equilibrados con reparaciones nulas en esas $h$ filas. Supongamos que las filas marcadas (las demás) tienen selecciones fraccionarias que cumplen sus restricciones de fila, y sea $D_j$ el grado de selección restante de la columna tras restar sus contribuciones del grado requerido en (1). Si $0\le D_j\le h$, las selecciones marcadas junto con las cargas restantes de residuo dos respetan las cotas de columna, y
 
@@ -99,7 +99,7 @@ donde $t_R$ es el objetivo común de las filas repetidas, entonces existe una re
 
 ### 7. Proposición — testigos de la cota inferior exacta
 
-[Página del artículo 5](../Article.en.pdf#page=5)
+[Página del artículo 5](../Article.en.pdf#page=6)
 
 Para todo $n\ge6$ existe una matriz semimágica con $\beta(A)\ge\left\lceil 4n/3\right\rceil$.
 
@@ -107,7 +107,7 @@ Para todo $n\ge6$ existe una matriz semimágica con $\beta(A)\ge\left\lceil 4n/3
 
 ### 8. Lema — dos emparejamientos
 
-[Página del artículo 7](../Article.en.pdf#page=7)
+[Página del artículo 7](../Article.en.pdf#page=8)
 
 Supongamos $n\ge4$ y suma común uno. Existen permutaciones $\sigma,\tau$ tales que $W=P_\sigma+P_\tau$, como matriz entera, satisface $W_{ij}\le1$ en las celdas de residuo dos. Si $W_{ij}>0$ en una celda nula, tanto su fila como su columna contienen otro cero.
 
@@ -115,7 +115,7 @@ Supongamos $n\ge4$ y suma común uno. Existen permutaciones $\sigma,\tau$ tales 
 
 ### 9. Proposición — cota superior en la clase de residuo uno
 
-[Página del artículo 7](../Article.en.pdf#page=7)
+[Página del artículo 7](../Article.en.pdf#page=8)
 
 Si $n=3m+1$ con $m\ge2$, entonces toda matriz semimágica $A$ satisface $\beta(A)\le4m+2$.
 
@@ -123,7 +123,7 @@ Si $n=3m+1$ con $m\ge2$, entonces toda matriz semimágica $A$ satisface $\beta(A
 
 ### 10. Lema — orden 3m+2
 
-[Página del artículo 8](../Article.en.pdf#page=8)
+[Página del artículo 8](../Article.en.pdf#page=9)
 
 Para $m\ge2$, toda matriz semimágica de orden $3m+2$ admite una lista con signo de longitud a lo sumo $4m+3$.
 
@@ -131,7 +131,7 @@ Para $m\ge2$, toda matriz semimágica de orden $3m+2$ admite una lista con signo
 
 ### 11. Lema — orden divisible por tres, suma común uno
 
-[Página del artículo 9](../Article.en.pdf#page=9)
+[Página del artículo 9](../Article.en.pdf#page=10)
 
 Para $m\ge2$, toda matriz de orden $3m$ cuya suma común sea uno admite una representación con signo de longitud a lo sumo $4m$.
 
@@ -139,7 +139,7 @@ Para $m\ge2$, toda matriz de orden $3m$ cuya suma común sea uno admite una repr
 
 ### 12. Corolario — cota de Myerson en todos los órdenes positivos
 
-[Página del artículo 11](../Article.en.pdf#page=11)
+[Página del artículo 11](../Article.en.pdf#page=12)
 
 Para todo entero positivo $n$ y toda matriz semimágica $A$ de orden $n$ sobre $\mathbb{F}_3$, se cumple $\beta(A)\le\left\lceil 3n/2\right\rceil$.
 
@@ -149,6 +149,18 @@ Para todo entero positivo $n$ y toda matriz semimágica $A$ de orden $n$ sobre $
 
 Sea $A$ una matriz de orden $n=3k+2$ sobre $\mathbb F_3$, con $k\ge2$ y suma común nula. Si en total a lo sumo cuatro filas y columnas no contienen ceros, entonces $\beta(A)\le4k+2$. En particular, si $\beta(A)=4k+3$, hacen falta al menos cinco de esas líneas.
 
-[Enunciado en el artículo](../Article.en.pdf#page=11) · [Demostración clásica en el suplemento matemático](../Supplement.en.pdf#full-line-proof)
+[Enunciado en el artículo](../Article.en.pdf#page=12) · [Demostración clásica en el suplemento matemático](../Supplement.en.pdf#full-line-proof)
 
 Este trabajo se realizó con ayuda sustancial de GPT-6.2.
+
+### 14. Teorema — Filas mixtas de orden 3k+2
+
+Sea $n=3k+2$, $k\ge2$. Las filas de $A$ son $a$ copias de $(1,\ldots,1,2)$, $b$ copias de $(2,\ldots,2,1)$ y $z$ filas nulas, con $a,b>0$, $a+b+z=n$ y $a\equiv b\pmod3$. Entonces $\beta(A)=4k+3$ si $z=0$ o $\max(a,b)>2k+1$, y $\beta(A)=4k+2$ en caso contrario. Las permutaciones de filas y columnas, la transposición y el cambio global de signo conservan la afirmación.
+
+[Enunciado en el artículo inglés](../Article.en.pdf#page=12) · [Demostración clásica en el suplemento inglés](../Supplement.en.pdf#mixed-row-proof)
+
+### 15. Teorema — Estabilidad inversa y distancia de Hamming por líneas
+
+Sean $n=3k+1$, $k\ge2$, y $A$ la matriz formada por $(1,\ldots,1,0)$, $(2,\ldots,2,0)$ y $n-2$ filas nulas. Entonces $\beta(A)=4k$. Para toda matriz $B$ que alcanza el máximo exacto de orden $n$, con cualquier suma común, la distancia de Hamming máxima entre filas y columnas correspondientes satisface $d_{\mathrm{line}}(A,B)\ge\lceil(n-1)/2\rceil$.
+
+[Enunciado en el artículo inglés](../Article.en.pdf#page=13) · [Demostración clásica en el suplemento inglés](../Supplement.en.pdf#inverse-line-proof)

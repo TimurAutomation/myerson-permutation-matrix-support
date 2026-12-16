@@ -1,6 +1,6 @@
 {
   "title": "Sharp permutation-matrix support of semi-magic matrices over the field of three elements",
-  "abstract": "Let beta(A) be the minimum number of distinct permutation matrices with nonzero coefficients needed to represent a semi-magic matrix A over the field of three elements F_3; all row and column sums of A have a common value. We prove that the maximum beta(n,3) of beta(A) over matrices of order n equals ceil(4n/3) for every n >= 6. Explicit extremal matrices give the lower bound. For the upper bound we turn signed permutation lists into integer lifts, then into bipartite factors with integral capacities. Category-preserving rounding treats the elementary cases; in the other cases a deficient cut constrains the repeated rows and guides an alternative signed construction. The cut-admission arguments for both remaining order classes are developed in classical form, including explicit bounded arithmetic certificates for the exceptional small subsets. The accompanying Lean formalization establishes the same exact field theorem using its verified construction; the printed argument uses explicit classical cut inequalities. We also obtain Myerson's bound beta(A) <= ceil(3n/2) in every positive order. At orders n = 3k+2, k >= 2, matrices with zero common sum and no more than four entirely nonzero rows and columns in total have beta(A) <= 4k+2; hence extremizers in this class have at least five such lines. The new result has a classical proof in the supplement and is not included in the existing formal verification.",
+  "abstract": "Let beta(A) be the minimum number of distinct permutation matrices with nonzero coefficients needed to represent a semi-magic matrix A over the field of three elements F_3; all row and column sums of A have a common value. We prove that the maximum beta(n,3) of beta(A) over matrices of order n equals ceil(4n/3) for every n >= 6. Explicit extremal matrices give the lower bound. For the upper bound we turn signed permutation lists into integer lifts, then into bipartite factors with integral capacities. Category-preserving rounding treats the elementary cases; in the other cases a deficient cut constrains the repeated rows and guides an alternative signed construction. The cut-admission arguments for both remaining order classes are developed in classical form, including explicit bounded arithmetic certificates for the exceptional small subsets. The accompanying Lean formalization establishes the same exact field theorem using its verified construction; the printed argument uses explicit classical cut inequalities. We also obtain Myerson's bound beta(A) <= ceil(3n/2) in every positive order. At orders n = 3k+2, k >= 2, matrices with zero common sum and no more than four entirely nonzero rows and columns in total have beta(A) <= 4k+2; hence extremizers in this class have at least five such lines. Within a specified mixed-row family of order n = 3k+2, we also classify the exact value. At order n = 3k+1 we exhibit defect-two matrices whose max-line Hamming distance from every extremizer grows linearly with n, regardless of common sum. These additions have classical proofs in the supplement and are not included in the existing formal verification.",
   "authors": [
     {
       "name": "Timur Bakhodirkhodzhaev"
@@ -25,33 +25,33 @@
       "work": "Myerson",
       "tex": "article.tex",
       "pdf": "Article.en.pdf",
-      "pages": 12,
-      "tex_sha256": "bb43cd095a6ea871dae8abaf1b727e1e1312ea7f388e8a370ae156889a2177c4",
-      "pdf_sha256": "947a4a8c1584b49963b91d1c9fbd85e2e31d2c0bca0f1ab03c08cd428af44f97"
+      "pages": 14,
+      "tex_sha256": "e99d588d101bd8eed995bf0d830e3cff7da1cf4806c0aaf1098da4fe57af8b3a",
+      "pdf_sha256": "5f21dc1c1fd014b18c654e54f6032380cdb14c8dc426c6fbe3782768a2dc86da"
     },
     {
       "work": "Myerson",
       "tex": "supplement.tex",
       "pdf": "Supplement.en.pdf",
-      "pages": 51,
-      "tex_sha256": "8efa79062f152f42f20570b19b2305f4165b9cb6d413c1fa3a2fe002bf8b8b89",
-      "pdf_sha256": "26a95f07250a2267795b8461deb92dd8cacd6964afafb2b5c53169dd5775126b"
+      "pages": 53,
+      "tex_sha256": "5dc1c0aa681197144962e3410b0a07737292d0c94db0bb80880d197353b01f4a",
+      "pdf_sha256": "927d9a4e2f5fc304dd0f0ce8c10b49c912964abcd978ff9514ccc42c4c298f55"
     },
     {
       "work": "Myerson",
       "tex": "translations/article.ru.tex",
       "pdf": "translations/Article.ru.pdf",
-      "pages": 14,
-      "tex_sha256": "849f6c76d374dd55635df46d3b9aee01794923f401e2ef5e2371d5556799ec6d",
-      "pdf_sha256": "7272363e943c6f2af9c93a305a1af99e4c5335f5760b580af5e82c83d7f2cc1b"
+      "pages": 15,
+      "tex_sha256": "2c03c60bdee983f0408c7320873ce181241f10f7a48c589f2aec5cd5eb7a8a29",
+      "pdf_sha256": "e48970cc91b5f1a0c363d00ec32827ddfaa3a43c5fcb237901ed5670685a4e19"
     },
     {
       "work": "Myerson",
       "tex": "translations/supplement.ru.tex",
       "pdf": "translations/Supplement.ru.pdf",
-      "pages": 58,
-      "tex_sha256": "d2b59203d6783f913938e1135bd0aca3d5ec6c0da58a77897fa6f97e63906fa4",
-      "pdf_sha256": "d3f14858b3b3f83e0be034f8e9eb1ce6bfe456eb8b42c1c0e143fab00100438e"
+      "pages": 61,
+      "tex_sha256": "af0f0fcad28ae5916f6c217b3a25c6ba82db5e7ba2df8fe307ebb787f9e4b0b7",
+      "pdf_sha256": "8b498164deaa9dc4dcc9156f68d8ababe3d2286d895eddda6ba0608adaacd653"
     }
   ],
   "publication_date": "2026-12-16"

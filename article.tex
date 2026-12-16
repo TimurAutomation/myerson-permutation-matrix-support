@@ -41,7 +41,7 @@ For a semi-magic matrix over the three-element field \(\F\), all row and column 
  \beta(n,3)=\ceil{\frac{4n}{3}}.
 \]
 Explicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound \(2n\) and answers Myerson's question: \(\beta(A)\le\ceil{3n/2}\) in every positive order.
-The new full-line obstruction shows that if \(n=3k+2\), \(k\ge2\), and the common sum is zero, a matrix with at most four lines containing no zero entry satisfies \(\beta(A)\le4k+2\). Thus every extremizer with zero common sum in these orders has at least five such lines.
+The new full-line obstruction shows that if \(n=3k+2\), \(k\ge2\), and the common sum is zero, a matrix with at most four lines containing no zero entry satisfies \(\beta(A)\le4k+2\). Thus every extremizer with zero common sum in these orders has at least five such lines. We also classify equality in a mixed-row family of order \(3k+2\) and exhibit defect-two matrices of order \(3k+1\) whose max-line Hamming distance from every extremizer grows linearly with the order.
 
 \par\endgroup\smallskip
 
@@ -649,6 +649,24 @@ The exact maximum does not by itself describe the matrices attaining it. In orde
 Let \(A\in\F^{n\times n}\) have order \(n=3k+2\), \(k\ge2\), and common sum zero. If \(A\) has at most four full lines in total, then \(\beta(A)\le4k+2\). Consequently any such zero-common-sum matrix with \(\beta(A)=4k+3\) has at least five full lines.
 \end{theorem}
 The proof constructs two integer occurrence matrices with common line sum \(2k+1\), using balanced bipartite flow when feasible and repairing the three- and four-template-row obstructions otherwise. See the complete classical proof in \href{Supplement.en.pdf#full-line-proof}{\mbox{the mathematical supplement}}. This gives a necessary condition, not a classification, and it makes no claim that five full lines suffice. The accompanying formal verification applies to the earlier exact maximum theorem; this new obstruction is proved in the supplement and is not included in that verification.
+
+\section{Equality in a mixed-row family and an inverse-stability obstruction}
+The next result gives equality on a specified family rather than on the entire space. In the following statement \(2\) is the class \(-1\) in \(\F\).
+\begin{theorem}[Mixed rows of order \(3k+2\)]\label{thm:mixed-hub}
+Let \(n=3k+2\), \(k\ge2\). Form \(A\) from \(a\) rows \((1,\ldots,1,2)\), \(b\) rows \((2,\ldots,2,1)\), and \(z\) zero rows, where \(a,b>0\), \(a+b+z=n\), and \(a\equiv b\pmod3\). Then \(\beta(A)=4k+3\) if \(z=0\) or \(\max(a,b)>2k+1\), and \(\beta(A)=4k+2\) otherwise.
+The same conclusion holds after row and column permutations, transposition, and global negation.
+\end{theorem}
+The case \(a=b=1\) and the two-row matrix in the next theorem are the respective cases of \"Ozt\"urk's single-hit lower-bound construction~\cite[Section~3]{ozturk}. Here we classify the entire stated mixed-row family and bound the distance of the second matrix from all extremizers.
+
+For a second application let \(\mathcal E_n\) be the set of matrices attaining the exact maximum (over all common sums). Write \(d_{\mathrm{line}}(A,B)\) for the maximum Hamming distance of corresponding rows and corresponding columns.
+\begin{theorem}[Inverse stability fails in max-line Hamming distance]\label{thm:inverse-line}
+For \(n=3k+1\), \(k\ge2\), let \(A\) have rows \((1,\ldots,1,0)\), \((2,\ldots,2,0)\), and \(n-2\) zero rows. Its support is two terms below the unrestricted maximum: \(\beta(A)=4k\). Nevertheless
+\[
+ \min_{B\in\mathcal E_n} d_{\mathrm{line}}(A,B)
+ \ \ge\ \left\lceil\frac{n-1}{2}\right\rceil .
+\]
+\end{theorem}
+Thus a dimension-independent bound depending only on the support defect is impossible in this metric. Even \(d_{\mathrm{line}}/n\) need not tend to zero when the normalized support defect tends to zero. This does not address total-entry Hamming distance or other notions of inverse stability. See the classical proofs of the \href{Supplement.en.pdf#mixed-row-proof}{mixed-row classification} and the \href{Supplement.en.pdf#inverse-line-proof}{inverse obstruction}. These extensions are not part of the accompanying formal verification.
 
 \paragraph{Availability.} Source archive: both languages, supplement, formal proof, checker and reproduction instructions; see the \href{https://github.com/TimurAutomation/myerson-permutation-matrix-support}{companion repository}~\cite{myerson-formal-software}.
 
