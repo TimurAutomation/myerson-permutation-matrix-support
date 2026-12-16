@@ -1,6 +1,6 @@
 # Cota exacta del soporte de matrices de permutación en matrices semimágicas sobre el cuerpo de tres elementos
 
-13 de diciembre de 2026 · Publicación anterior: [DOI](https://doi.org/10.5281/zenodo.25085193) · [DOI](https://doi.org/10.5281/zenodo.25166345).
+16 de diciembre de 2026 · Publicación anterior: [DOI](https://doi.org/10.5281/zenodo.25166345) · [DOI](https://doi.org/10.5281/zenodo.25262539).
 
 Traducción del título, resumen y todos los enunciados del artículo en inglés; no es una publicación independiente.
 
@@ -144,5 +144,11 @@ Para $m\ge2$, toda matriz de orden $3m$ cuya suma común sea uno admite una repr
 Para todo entero positivo $n$ y toda matriz semimágica $A$ de orden $n$ sobre $\mathbb{F}_3$, se cumple $\beta(A)\le\left\lceil 3n/2\right\rceil$.
 
 [`myerson_upper`](../LowerBase22.lean#L1922) — Fuente relacionada; no es una declaración del export aceptado
+
+### 13. Obstrucción por líneas sin ceros
+
+Sea $A$ una matriz de orden $n=3k+2$ sobre $\mathbb F_3$, con $k\ge2$ y suma común nula. Si en total a lo sumo cuatro filas y columnas no contienen ceros, entonces $\beta(A)\le4k+2$. En particular, si $\beta(A)=4k+3$, hacen falta al menos cinco de esas líneas.
+
+[Enunciado en el artículo](../Article.en.pdf#page=11) · [Demostración clásica en el suplemento matemático](../Supplement.en.pdf#full-line-proof)
 
 Este trabajo se realizó con ayuda sustancial de GPT-6.2.

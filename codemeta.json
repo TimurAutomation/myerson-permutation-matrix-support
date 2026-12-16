@@ -21,7 +21,7 @@
   "referencePublication": {
     "@type": "ScholarlyArticle",
     "name": "Sharp permutation-matrix support of semi-magic matrices over the field of three elements",
-    "version": "4.0.1",
+    "version": "5.0.0",
     "author": [
       {
         "@type": "Person",
@@ -36,8 +36,8 @@
       "ru"
     ],
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "identifier": "10.5281/zenodo.25166345",
-    "url": "https://doi.org/10.5281/zenodo.25166345"
+    "identifier": "10.5281/zenodo.25262539",
+    "url": "https://doi.org/10.5281/zenodo.25262539"
   },
   "dateModified": "2026-12-13",
   "developmentStatus": "active"

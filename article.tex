@@ -3,7 +3,7 @@
 \usepackage[margin=23mm,top=20mm,bottom=20mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Sharp permutation-matrix support of semi-magic matrices over the field of three elements},pdfsubject={DOI: 10.5281/zenodo.25166345; Exact worst-case permutation matrix decomposition modulo 3; Myerson's problem},pdfkeywords={semi-magic matrices, permutation matrix decomposition, finite fields, modulo 3, sparse linear combinations, Myerson's problem},pdfauthor={Timur Bakhodirkhodzhaev}}
+\hypersetup{pdftitle={Sharp permutation-matrix support of semi-magic matrices over the field of three elements},pdfsubject={DOI: 10.5281/zenodo.25262539; Exact worst-case permutation matrix decomposition modulo 3; Myerson's problem},pdfkeywords={semi-magic matrices, permutation matrix decomposition, finite fields, modulo 3, sparse linear combinations, Myerson's problem},pdfauthor={Timur Bakhodirkhodzhaev}}
 \DeclareMathSizes{12}{12}{9}{7}
 \DeclareMathSizes{10}{10}{8}{8}
 \DeclareMathSizes{11}{11}{8}{8}
@@ -25,7 +25,7 @@
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 \title{Sharp permutation-matrix support of semi-magic matrices over the field of three elements}
 \author{Timur Bakhodirkhodzhaev}
-\date{13 December 2026}
+\date{16 December 2026}
 \makeatletter\long\def\@makecaption#1#2{\vskip\abovecaptionskip{\noindent\fontsize{11}{13}\selectfont\raggedright\textbf{#1.} #2\par}\vskip\belowcaptionskip}\makeatother
 \begin{document}
 \makeatletter
@@ -33,7 +33,7 @@
 \def\@title{\bfseries\oml@title}
 \makeatother
 \renewenvironment{abstract}{\par\smallskip\noindent{\large\bfseries\abstractname}\par\smallskip\normalsize\noindent}{\par\medskip}
-\begin{center}\vspace*{-3mm}{\fontsize{21}{25}\selectfont\bfseries \makebox[0pt][c]{\raisebox{-12.5pt}[0pt][0pt]{\setbox0=\hbox{{Sharp permutation-matrix support of}}\ifdim\wd0>\linewidth\setbox2=\hbox{\special{pdf:btrans}\special{x:scale 0.85 1.08}\box0\special{pdf:etrans}}\wd2=0.85\wd2\box2\else\hbox{\special{pdf:btrans}\special{x:scale 1 1.08}\box0\special{pdf:etrans}}\fi}}\vphantom{Sharp permutation-matrix support}\\\vphantom{of semi-magic matrices over}\\\makebox[0pt][c]{\raisebox{12.5pt}[0pt][0pt]{\setbox0=\hbox{{semi-magic matrices over the field of three elements}}\ifdim\wd0>\linewidth\setbox2=\hbox{\special{pdf:btrans}\special{x:scale 0.85 1.08}\box0\special{pdf:etrans}}\wd2=0.85\wd2\box2\else\hbox{\special{pdf:btrans}\special{x:scale 1 1.08}\box0\special{pdf:etrans}}\fi}}\vphantom{the field of three elements}\par}\vspace{2mm}{\normalsize Timur Bakhodirkhodzhaev\par}\vspace{1mm}{\small \href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID}}\quad 13 December 2026\quad\href{https://doi.org/10.5281/zenodo.25166345}{\underline{DOI}}\par}\end{center}\vspace{1mm}
+\begin{center}\vspace*{-3mm}{\fontsize{21}{25}\selectfont\bfseries \makebox[0pt][c]{\raisebox{-12.5pt}[0pt][0pt]{\setbox0=\hbox{{Sharp permutation-matrix support of}}\ifdim\wd0>\linewidth\setbox2=\hbox{\special{pdf:btrans}\special{x:scale 0.85 1.08}\box0\special{pdf:etrans}}\wd2=0.85\wd2\box2\else\hbox{\special{pdf:btrans}\special{x:scale 1 1.08}\box0\special{pdf:etrans}}\fi}}\vphantom{Sharp permutation-matrix support}\\\vphantom{of semi-magic matrices over}\\\makebox[0pt][c]{\raisebox{12.5pt}[0pt][0pt]{\setbox0=\hbox{{semi-magic matrices over the field of three elements}}\ifdim\wd0>\linewidth\setbox2=\hbox{\special{pdf:btrans}\special{x:scale 0.85 1.08}\box0\special{pdf:etrans}}\wd2=0.85\wd2\box2\else\hbox{\special{pdf:btrans}\special{x:scale 1 1.08}\box0\special{pdf:etrans}}\fi}}\vphantom{the field of three elements}\par}\vspace{2mm}{\normalsize Timur Bakhodirkhodzhaev\par}\vspace{1mm}{\small \href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID}}\quad 16 December 2026\quad\href{https://doi.org/10.5281/zenodo.25262539}{\underline{DOI}}\par}\end{center}\vspace{1mm}
 \par\smallskip\begingroup\leftskip=4mm\rightskip=4mm plus 1.5em\relax\fontsize{11}{13.5}\selectfont\noindent{\fontsize{12}{14}\selectfont\bfseries Abstract}\par\smallskip\noindent
 
 For a semi-magic matrix over the three-element field \(\F\), all row and column sums have a common value. Let \(\beta(A)\) denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is \(A\). We determine the worst-case value \(\beta(n,3)\) exactly for every order \(n\ge6\):
@@ -41,6 +41,8 @@ For a semi-magic matrix over the three-element field \(\F\), all row and column 
  \beta(n,3)=\ceil{\frac{4n}{3}}.
 \]
 Explicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound \(2n\) and answers Myerson's question: \(\beta(A)\le\ceil{3n/2}\) in every positive order.
+The new full-line obstruction shows that if \(n=3k+2\), \(k\ge2\), and the common sum is zero, a matrix with at most four lines containing no zero entry satisfies \(\beta(A)\le4k+2\). Thus every extremizer with zero common sum in these orders has at least five such lines.
+
 \par\endgroup\smallskip
 
 
@@ -641,7 +643,14 @@ For every positive integer \(n\) and every semi-magic matrix \(A\) of order \(n\
 For \(n\ge6\) use the main theorem. For \(n=1,2\) use the single permutation or the two permutations, respectively (an order-two semi-magic matrix has the form \(\left(\begin{smallmatrix}a&b\\b&a\end{smallmatrix}\right)\)). For \(n=3,4,5\) with common sum zero, Lemma~\ref{lem:zero} gives \(4,6,8\). Negation reduces the other sums to one. For \(n=3\) use lower representatives \(0,-2,-1\) and the fractional target \(1/n\) in each cell: choose \(x=(1/n-L_a)/3\). By category rounding the line sum of the lift is one. The total upper count is \(T=(2k_1+k_2+1)/3\). If \(u_0=0\), the positive subtotal is \(T+u_2\le3\): the possible residue counts for common sum one have \((k_1,k_2)=(1,0),(2,1),(0,2)\). In the middle case \(u_2\le1\); in the last case \(T=1\) and \(u_2\le1\). If \(u_0=1\), the possibilities are \((1,0)\) or \((0,2)\), \(T=1\), \(u_2=0\); the positive subtotal \(T+u_2+2u_0\) is at most three. Budget \(3,2\) suffices. For \(n=4\) choose integer line sum \(4\) and lower representatives \(0,1,-1\). The fractional target is \(1\), so the lower-choice probabilities on twos are \(1/3\). There are at most three twos on any line; the rounded negative count is at most one. Pad to budgets \(5,1\). For \(n=5\) choose line sum \(-2\), lower representatives \(-3,-2,-1\), fractional choices \((-2/5-L_a)/3\). The number \(v\) of lower zero choices is at most one, and \(v=0\) if \(k_0=0\). The positive subtotal is \((2k_1+k_2-2)/3+v+u_2\), with \(u_2\le\ceil{k_2/3}\). Since \(\ceil{k_2/3}\le(k_2+2)/3\), this is at most \(2(5-k_0)/3+v\le11/3\), hence at most three. Pad to budgets \(3,5\).
 \end{proof}
 
-\paragraph{Availability.} Source archive: both languages, supplement, formal proof, checker and reproduction instructions; see the \href{https://github.com/TimurAutomation/myerson-permutation-matrix-support}{companion repository}.
+\section{A full-line obstruction for zero common sum}\label{sec:full-line-obstruction}
+The exact maximum does not by itself describe the matrices attaining it. In orders \(n=3k+2\) it equals \(4k+3\). A \emph{full line} is a row or column containing no zero entry; each row and each column is counted once.
+\begin{theorem}\label{thm:full-line-obstruction}
+Let \(A\in\F^{n\times n}\) have order \(n=3k+2\), \(k\ge2\), and common sum zero. If \(A\) has at most four full lines in total, then \(\beta(A)\le4k+2\). Consequently any such zero-common-sum matrix with \(\beta(A)=4k+3\) has at least five full lines.
+\end{theorem}
+The proof constructs two integer occurrence matrices with common line sum \(2k+1\), using balanced bipartite flow when feasible and repairing the three- and four-template-row obstructions otherwise. See the complete classical proof in \href{Supplement.en.pdf#full-line-proof}{\mbox{the mathematical supplement}}. This gives a necessary condition, not a classification, and it makes no claim that five full lines suffice. The accompanying formal verification applies to the earlier exact maximum theorem; this new obstruction is proved in the supplement and is not included in that verification.
+
+\paragraph{Availability.} Source archive: both languages, supplement, formal proof, checker and reproduction instructions; see the \href{https://github.com/TimurAutomation/myerson-permutation-matrix-support}{companion repository}~\cite{myerson-formal-software}.
 
 This work was carried out with substantial assistance from GPT-6.2.
 \par\noindent\textit{License:} \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0 International}.
@@ -652,7 +661,7 @@ This work was carried out with substantial assistance from GPT-6.2.
 
 \begingroup\small
 \par\noindent\begin{minipage}{\linewidth}
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \setlength{\itemsep}{3pt}
 \setlength{\parskip}{1pt}
 \raggedright
@@ -665,6 +674,7 @@ This work was carried out with substantial assistance from GPT-6.2.
 \bibitem{guterman} A. E. Guterman, O. V. Markova and S. D. Sochnev, Algebra of semimagic matrices and its length, \emph{J. Math. Sci. (N. Y.)} \textbf{199} (2014), 400--413; Russian original, Zap. Nauchn. Sem. POMI 419 (2013), 52--76. \href{https://doi.org/10.1007/s10958-014-1868-1}{\underline{DOI}}.
 \bibitem{dahl} R. A. Brualdi and G. Dahl, Alternating sign matrices, extensions and related cones, \emph{Advances in Applied Mathematics} \textbf{86} (2017), 19--49. \href{https://doi.org/10.1016/j.aam.2016.12.001}{\underline{DOI}}.
 \bibitem{ozturk} M. \"Ozt\"urk, Permutation length of semimagic matrices modulo \(m\), preprint, 6 December 2026. \href{https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf}{\underline{Full preprint (PDF)}}.
+\bibitem{myerson-formal-software} T. Bakhodirkhodzhaev, \emph{Sharp permutation-matrix support of semi-magic matrices over the field of three elements}, version 4.0.1 [software source code and formalization], GitHub. \href{https://github.com/TimurAutomation/myerson-permutation-matrix-support}{\underline{Repository}}.
 \end{thebibliography}
 \end{minipage}\par
 \endgroup

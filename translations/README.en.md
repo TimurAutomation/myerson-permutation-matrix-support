@@ -1,6 +1,6 @@
 # Sharp permutation-matrix support of semi-magic matrices over the field of three elements
 
-13 December 2026 · Previous publication: [DOI](https://doi.org/10.5281/zenodo.25085193) · [DOI](https://doi.org/10.5281/zenodo.25166345).
+16 December 2026 · Previous publication: [DOI](https://doi.org/10.5281/zenodo.25166345) · [DOI](https://doi.org/10.5281/zenodo.25262539).
 
 Statement reader of the accompanying English paper; not a separate publication.
 
@@ -144,5 +144,11 @@ For $m\ge2$, every matrix of order $3m$ whose common sum is one has a signed rep
 For every positive integer $n$ and every semi-magic matrix $A$ of order $n$ over $\mathbb{F}_3$, $\beta(A)\le\left\lceil 3n/2\right\rceil$.
 
 [`myerson_upper`](../LowerBase22.lean#L1922) — Related source only; not a declaration in the accepted solution export
+
+### 13. Full-line obstruction
+
+Let $A$ be a matrix of order $n=3k+2$ over $\mathbb F_3$, with $k\ge2$ and zero common sum. If at most four rows and columns in total have no zero entry, then $\beta(A)\le4k+2$. In particular, if $\beta(A)=4k+3$, at least five such lines are necessary.
+
+[Article statement](../Article.en.pdf#page=11) · [Classical proof in the mathematical supplement](../Supplement.en.pdf#full-line-proof)
 
 This work was carried out with substantial assistance from GPT-6.2.
