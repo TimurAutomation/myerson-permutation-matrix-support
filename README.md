@@ -1,6 +1,6 @@
 # Sharp permutation-matrix support of semi-magic matrices over the field of three elements
 
-**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [DOI](https://doi.org/10.5281/zenodo.25262539) · [Research page](https://timurautomation.github.io/mathematical-proofs/myerson/) · [Release v5.0.0](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v5.0.0)
+**Timur Bakhodirkhodzhaev** · [ORCID](https://orcid.org/0009-0009-0068-8582) · [DOI](https://doi.org/10.5281/zenodo.25262539) · [Research page](https://timurautomation.github.io/mathematical-proofs/myerson/) · [Release v4.0.2](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4.0.2)
 
 For every integer n ≥ 6, the maximum, over semi-magic matrices of order n over F₃, of the minimum number of distinct permutation matrices with nonzero coefficients needed to represent the matrix equals ceil(4n/3). This answers and sharpens [Myerson's question](https://mathoverflow.net/a/499014). His bound ceil(3n/2) holds for every positive order; the sharp formula is asserted only for n ≥ 6.
 
@@ -25,7 +25,7 @@ Full Russian translation: [article](translations/Article.ru.pdf) (15 pages), [ma
 
 ## Normalized proof — 11 December 2026
 
-Version 5.0.0 (16 December 2026). Concept [DOI](https://doi.org/10.5281/zenodo.24794301); preceding edition: [DOI](https://doi.org/10.5281/zenodo.25166345). Current edition: [DOI](https://doi.org/10.5281/zenodo.25262539). The exact maximum theorem is unchanged; Theorem 13 adds a structural obstruction.
+Version 4.0.2 (16 December 2026). Concept [DOI](https://doi.org/10.5281/zenodo.24794301); preceding edition: [DOI](https://doi.org/10.5281/zenodo.25166345). Current edition: [DOI](https://doi.org/10.5281/zenodo.25262539). The exact maximum theorem is unchanged; Theorem 13 adds a structural obstruction.
 
 FULL_VERIFICATION_PASS: 142/142 locked Lean sources; 1 configured formal target(s); three Comparator outcomes (positive accepted, wrong statement and admitted proof rejected). The existing stock and NanoDa acceptance is reused without a new replay. The challenge/control holes are intentional and are not dependencies of the proved entry point.
 
@@ -40,9 +40,9 @@ The new classical theorem does not change the formal verification scope; the exa
 
 ## Citation
 
-Cite version 5.0.0 using [CITATION.cff](CITATION.cff) or [BibTeX](CITATION.bib); [DOI](https://doi.org/10.5281/zenodo.25262539). The normalized proof is identified separately by its exact source lock and verification receipt.
+Cite version 4.0.2 using [CITATION.cff](CITATION.cff) or [BibTeX](CITATION.bib); [DOI](https://doi.org/10.5281/zenodo.25262539). The normalized proof is identified separately by its exact source lock and verification receipt.
 
-[Source archive](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v5.0.0/Myerson-Source-v5.0.0.zip) · [Zenodo](https://zenodo.org/records/25262539)
+[Source archive](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Myerson-Source-v4.0.2.zip) · [Zenodo](https://zenodo.org/records/25262539)
 
 ## Attribution and licenses
 
