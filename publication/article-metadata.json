@@ -325,8 +325,8 @@
         "tex": "translations/article.ru.tex",
         "pdf": "translations/Article.ru.pdf",
         "pages": 15,
-        "tex_sha256": "2c03c60bdee983f0408c7320873ce181241f10f7a48c589f2aec5cd5eb7a8a29",
-        "pdf_sha256": "e48970cc91b5f1a0c363d00ec32827ddfaa3a43c5fcb237901ed5670685a4e19"
+        "tex_sha256": "ae956c2b76e9f746c47bf630e4e4026900edbc9f739dd3256ed2ec6b1501b77a",
+        "pdf_sha256": "805983efa909750080b20c332f3529469f1d24a200f27231b34d2c6a579184b6"
       },
       {
         "work": "Myerson",
